@@ -1,0 +1,23 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-runtime-orchestrator",
+  "owner": "Runtime Orchestrator",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T00:41:09.999754+00:00",
+  "ended_at_utc": "2026-11-27T00:41:10.094368+00:00",
+  "cwd": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator",
+  "python_executable": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "result": {
+    "verdict": "BLOCKED",
+    "detail": "Dépendance Python ou environnement de test indisponible.",
+    "source": "execution",
+    "exit_code": 1,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T004032Z-6e2565d8\\native-runtime-orchestrator.log"
+}

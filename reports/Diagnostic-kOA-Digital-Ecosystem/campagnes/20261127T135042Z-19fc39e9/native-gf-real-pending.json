@@ -1,0 +1,30 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-gf-real-pending",
+  "owner": "GF Wordbench",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T13:51:33.010839+00:00",
+  "ended_at_utc": "2026-11-27T13:51:35.630944+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench",
+  "python_executable": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "tests/integration/gf",
+    "-m",
+    "gf",
+    "-ra",
+    "--tb=short"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 12,
+      "deselected": 1
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T135042Z-19fc39e9\\native-gf-real-pending.log"
+}

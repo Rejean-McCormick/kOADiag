@@ -1,0 +1,13 @@
+{
+  "format": "koa.alignment.baseline.v1",
+  "baseline_id": "fixture-candidate-001",
+  "run_id": "fixture-001",
+  "status": "CANDIDATE",
+  "scope": [
+    "demo/provider",
+    "demo/consumer"
+  ],
+  "report_sha256": "1177dc6e304e6fc62bb0fea9c730c5d921961badd53f0b043e3927d6bcfc5df2",
+  "evidence_ids": [],
+  "review": null
+}

@@ -1,0 +1,457 @@
+{
+  "format": "koa.diag.native-validations/2",
+  "roots": {
+    "Doc Server": "DocServer/kOA-Doc-Server",
+    "C0": "kOA_Digital_Ecosystem/kOA_Digital_Ecosystem",
+    "GF Observatory": "Grammatical-Framework/GF_Observatory",
+    "GF Albanian": "Grammatical-Framework/Grammatical_Framework-Albanian",
+    "GF Wordbench": "Grammatical-Framework/GF_Wordbench",
+    "Defluens": "Grammatical-Framework/ars-magna-defluens",
+    "diK": "diK/diK",
+    "Phrase Ops": "Konstellation/SemantiK_Phrase_Ops_Console",
+    "SemantiK Architect": "SemantiK_Architect/SemantiK_Architect",
+    "Runtime Orchestrator": "SemantiK_Architect/SemantiK_Runtime_Orchestrator",
+    "Spek": "Spek_Semantic-publishing/Spek",
+    "Kristal": "Kristal/Kristal-Framework",
+    "Konstellation": "Konstellation/Konstellation"
+  },
+  "entries": [
+    {
+      "id": "native-doc-tests",
+      "owner": "Doc Server",
+      "label": "Suite unittest courante",
+      "kind": "unittest",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "required": "tests",
+      "timeout": 300,
+      "modes": [
+        "developpement",
+        "intermediaire",
+        "approfondie",
+        "documentaire"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-doc-sources",
+      "owner": "Doc Server",
+      "label": "Résolution du catalogue courant",
+      "kind": "sources",
+      "args": [],
+      "required": "koa_docserver/core.py",
+      "timeout": 90,
+      "modes": [
+        "developpement",
+        "intermediaire",
+        "approfondie",
+        "documentaire"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-c0-inventory",
+      "owner": "C0",
+      "label": "Synchronisation de l’inventaire courant",
+      "kind": "script",
+      "args": [
+        "scripts/render_repository_inventory.py",
+        "--check"
+      ],
+      "required": "scripts/render_repository_inventory.py",
+      "timeout": 60,
+      "modes": [
+        "developpement",
+        "intermediaire",
+        "approfondie",
+        "documentaire"
+      ],
+      "after": [],
+      "marker": "PASS: repository inventory rendering is synchronized"
+    },
+    {
+      "id": "native-gf-observatory",
+      "owner": "GF Observatory",
+      "label": "Suite unittest courante",
+      "kind": "unittest",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "required": "tests",
+      "timeout": 300,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": [],
+      "src_path": "src"
+    },
+    {
+      "id": "native-gf-albanian",
+      "owner": "GF Albanian",
+      "label": "CI légère propriétaire (sans compilation GF)",
+      "kind": "script",
+      "args": [
+        "tools/ci_lightweight.py"
+      ],
+      "required": "tools/ci_lightweight.py",
+      "timeout": 120,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": [],
+      "marker": "PASS: lightweight repository checks are healthy"
+    },
+    {
+      "id": "native-gf-wordbench",
+      "owner": "GF Wordbench",
+      "label": "Wordbench Python — contrats ciblés et noyau (non exhaustif)",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "-v",
+        "tests/contracts/test_dependency_directions.py",
+        "tests/contracts/test_windows_contract.py",
+        "tests/unit/kernel",
+        "--tb=short",
+        "--maxfail=10"
+      ],
+      "required": "tests/contracts/test_dependency_directions.py",
+      "timeout": 300,
+      "modes": [
+        "developpement"
+      ],
+      "after": [],
+      "required_more": [
+        "tests/contracts/test_windows_contract.py",
+        "tests/unit/kernel"
+      ],
+      "src_path": "src",
+      "import_package": "gf_wordbench"
+    },
+    {
+      "id": "native-gf-wordbench-exhaustive",
+      "owner": "GF Wordbench",
+      "label": "Wordbench Python — suite large (arrêt après 10 échecs)",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "-v",
+        "tests/contracts",
+        "tests/components",
+        "tests/unit",
+        "--maxfail=10",
+        "--tb=short"
+      ],
+      "required": "tests/contracts",
+      "timeout": 1800,
+      "modes": [
+        "approfondie"
+      ],
+      "after": [],
+      "required_more": [
+        "tests/components",
+        "tests/unit"
+      ],
+      "src_path": "src",
+      "import_package": "gf_wordbench"
+    },
+    {
+      "id": "native-defluens-console",
+      "owner": "Defluens",
+      "label": "Suite unittest courante",
+      "kind": "unittest",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_console.py",
+        "-v"
+      ],
+      "required": "tests/test_console.py",
+      "timeout": 300,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-dik",
+      "owner": "diK",
+      "label": "Tests pytest documentés",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "required": "tests",
+      "timeout": 420,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": [],
+      "src_path": "src",
+      "import_package": "dik"
+    },
+    {
+      "id": "native-phrase-ops",
+      "owner": "Phrase Ops",
+      "label": "Suite unittest courante",
+      "kind": "unittest",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "required": "tests",
+      "timeout": 300,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-semantik-phrase",
+      "owner": "SemantiK Architect",
+      "label": "Tests pytest documentés",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "-q",
+        "tests/integration/test_phrase_prototype.py"
+      ],
+      "required": "tests/integration/test_phrase_prototype.py",
+      "timeout": 420,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": [],
+      "src_path": "src"
+    },
+    {
+      "id": "native-runtime-orchestrator",
+      "owner": "Runtime Orchestrator",
+      "label": "Suite pytest courante (résumé explicite)",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra"
+      ],
+      "required": "tests",
+      "timeout": 420,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-spek",
+      "owner": "Spek",
+      "label": "Suite pytest courante (CI propriétaire)",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "--tb=short"
+      ],
+      "required": "tests",
+      "timeout": 300,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-kristal-v11",
+      "owner": "Kristal",
+      "label": "Suite unittest courante",
+      "kind": "unittest",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_v11_*.py",
+        "-v"
+      ],
+      "required": "tools/tests",
+      "timeout": 300,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-gf-real-pending",
+      "owner": "GF Wordbench",
+      "label": "Tests GF réels (opt-in local)",
+      "kind": "pytest",
+      "args": [
+        "-m",
+        "pytest",
+        "tests/integration/gf",
+        "-m",
+        "gf",
+        "-ra",
+        "--tb=short"
+      ],
+      "required": "tests/integration/gf",
+      "timeout": 300,
+      "modes": [
+        "developpement"
+      ],
+      "after": [],
+      "src_path": "src",
+      "requires_gf": true
+    },
+    {
+      "id": "native-multilingual-e2e-pending",
+      "owner": "SemantiK Architect",
+      "label": "Parcours multilingue privé existant — UNESCO mt1.10",
+      "kind": "pending",
+      "args": [],
+      "required": "README.md",
+      "timeout": 1,
+      "modes": [
+        "developpement"
+      ],
+      "after": [],
+      "reason": "Recettes propriétaires UNESCO/Defluens existantes ; parcours intégré non raccordé à kOADiag, runtime local et entrées de test non sélectionnés. Ne pas confondre exécution privée et autorisation de publication."
+    },
+    {
+      "id": "native-konstellation-koreograph",
+      "owner": "Konstellation",
+      "label": "Koreograph — tests propriétaires ciblés",
+      "kind": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/koreograph.test.mjs"
+      ],
+      "required": "tests/koreograph.test.mjs",
+      "timeout": 180,
+      "modes": [
+        "developpement"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konstellation-tests",
+      "owner": "Konstellation",
+      "label": "Konstellation — suite Node propriétaire complète",
+      "kind": "node",
+      "args": [
+        "--test",
+        "--test-reporter=tap",
+        "tests/*.test.mjs"
+      ],
+      "required": "tests",
+      "timeout": 420,
+      "modes": [
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konstellation-security",
+      "owner": "Konstellation",
+      "label": "Konstellation — sécurité front-end",
+      "kind": "node",
+      "args": [
+        "scripts/check-frontend-security.mjs"
+      ],
+      "required": "scripts/check-frontend-security.mjs",
+      "timeout": 90,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konstellation-svelte",
+      "owner": "Konstellation",
+      "label": "Konstellation — structure Svelte",
+      "kind": "node",
+      "args": [
+        "scripts/check-svelte-structure.mjs"
+      ],
+      "required": "scripts/check-svelte-structure.mjs",
+      "timeout": 90,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konstellation-docs",
+      "owner": "Konstellation",
+      "label": "Konstellation — liens documentaires",
+      "kind": "node",
+      "args": [
+        "scripts/check-docs.mjs"
+      ],
+      "required": "scripts/check-docs.mjs",
+      "timeout": 90,
+      "modes": [
+        "developpement",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konstellation-build",
+      "owner": "Konstellation",
+      "label": "Konstellation — build Astro local",
+      "kind": "node",
+      "args": [
+        "node_modules/astro/astro.js",
+        "build"
+      ],
+      "required": "node_modules/astro/astro.js",
+      "timeout": 300,
+      "modes": [
+        "approfondie"
+      ],
+      "after": []
+    }
+  ]
+}

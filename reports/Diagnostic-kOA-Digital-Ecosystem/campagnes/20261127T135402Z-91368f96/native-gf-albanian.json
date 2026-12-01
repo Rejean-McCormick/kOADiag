@@ -1,0 +1,21 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-gf-albanian",
+  "owner": "GF Albanian",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T13:56:30.207521+00:00",
+  "ended_at_utc": "2026-11-27T13:56:31.366934+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\Grammatical_Framework-Albanian",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "arguments": [
+    "tools/ci_lightweight.py"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Validation propriétaire terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T135402Z-91368f96\\native-gf-albanian.log"
+}

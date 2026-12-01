@@ -1,0 +1,145 @@
+kOADiag — diagnostic local de développement
+Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.
+Mode: developpement | Verdict: FAIL
+Début: 2026-11-27T15:02:13.013046+00:00 | Fin: 2026-11-27T15:03:47.703484+00:00
+
+[PASS] native-doc-tests — Doc Server — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 92, "skipped": 2, "passed": 90}
+
+[PASS] native-doc-sources — Doc Server — Résolution du catalogue courant
+Résolution du catalogue courant; aucun total historique imposé.
+Comptes: {"sources": 87, "languages": 12, "missing": 0}
+Observations: {"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": [], "missing_languages": [], "policy_source": "C0-local"}
+
+[PASS] native-c0-inventory — C0 — Synchronisation de l’inventaire courant
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-observatory — GF Observatory — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 51, "skipped": 1, "passed": 50}
+
+[PASS] native-gf-albanian — GF Albanian — CI légère propriétaire (sans compilation GF)
+Validation propriétaire terminée.
+Comptes: {}
+
+[FAIL] native-gf-wordbench — GF Wordbench — Wordbench Python — contrats ciblés et noyau (non exhaustif)
+La validation propriétaire a signalé un écart.
+Comptes: {"failed": 1, "passed": 492}
+--- extrait final de la sortie locale ---
+n.py::test_non_finite_numbers_are_rejected[nan] PASSED [ 87%]
+tests/unit/kernel/test_serialization.py::test_non_finite_numbers_are_rejected[inf] PASSED [ 87%]
+tests/unit/kernel/test_serialization.py::test_non_finite_numbers_are_rejected[-inf] PASSED [ 87%]
+tests/unit/kernel/test_serialization.py::test_non_finite_numbers_are_rejected[value3] PASSED [ 87%]
+tests/unit/kernel/test_serialization.py::test_enums_must_expose_string_values PASSED [ 88%]
+tests/unit/kernel/test_serialization.py::test_unsupported_runtime_types_are_rejected[bytes] PASSED [ 88%]
+tests/unit/kernel/test_serialization.py::test_unsupported_runtime_types_are_rejected[value1] PASSED [ 88%]
+tests/unit/kernel/test_serialization.py::test_unsupported_runtime_types_are_rejected[(1+2j)] PASSED [ 88%]
+tests/unit/kernel/test_serialization.py::test_unsupported_runtime_types_are_rejected[value3] PASSED [ 88%]
+tests/unit/kernel/test_serialization.py::test_unsupported_runtime_types_are_rejected[value4] PASSED [ 89%]
+tests/unit/kernel/test_serialization.py::test_object_keys_must_be_plain_strings[mapping0] PASSED [ 89%]
+tests/unit/kernel/test_serialization.py::test_object_keys_must_be_plain_strings[mapping1] PASSED [ 89%]
+tests/unit/kernel/test_serialization.py::test_object_keys_must_be_plain_strings[mapping2] PASSED [ 89%]
+tests/unit/kernel/test_serialization.py::test_root_document_must_be_a_mapping PASSED [ 89%]
+tests/unit/kernel/test_serialization.py::test_direct_self_referential_list_is_rejected PASSED [ 90%]
+tests/unit/kernel/test_serialization.py::test_indirect_mapping_cycle_is_rejected PASSED [ 90%]
+tests/unit/kernel/test_serialization.py::test_cyclic_failure_does_not_poison_later_serialization PASSED [ 90%]
+tests/unit/kernel/test_serialization.py::test_canonical_json_text_preserves_unicode_order_and_formatting PASSED [ 90%]
+tests/unit/kernel/test_serialization.py::test_canonical_json_rejects_nonfinite_values_before_json_encoding PASSED [ 90%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[ValidationStatus-expected0] PASSED [ 91%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[OverallStatus-expected1] PASSED [ 91%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[ExecutionState-expected2] PASSED [ 91%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[DiagnosticClass-expected3] PASSED [ 91%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[ErrorKind-expected4] PASSED [ 91%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[ChangeKind-expected5] PASSED [ 92%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[ValidationMode-expected6] PASSED [ 92%]
+tests/unit/kernel/test_statuses.py::test_status_enum_members_and_values_are_exact[TargetKind-expected7] PASSED [ 92%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[ValidationStatus-expected0] PASSED [ 92%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[OverallStatus-expected1] PASSED [ 92%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[ExecutionState-expected2] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[DiagnosticClass-expected3] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[ErrorKind-expected4] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[ChangeKind-expected5] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[ValidationMode-expected6] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[TargetKind-expected7] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ValidationStatus-expected0] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[OverallStatus-expected1] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ExecutionState-expected2] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[DiagnosticClass-expected3] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ErrorKind-expected4] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ChangeKind-expected5] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ValidationMode-expected6] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[TargetKind-expected7] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ValidationStatus-expected0] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[OverallStatus-expected1] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ExecutionState-expected2] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[DiagnosticClass-expected3] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ErrorKind-expected4] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ChangeKind-expected5] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ValidationMode-expected6] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[TargetKind-expected7] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ValidationStatus-expected0] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[OverallStatus-expected1] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ExecutionState-expected2] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[DiagnosticClass-expected3] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ErrorKind-expected4] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ChangeKind-expected5] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ValidationMode-expected6] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[TargetKind-expected7] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_module_exports_only_the_canonical_status_owners PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_equal_text_does_not_merge_distinct_contract_dimensions PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_validation_and_overall_status_have_different_terminal_domains PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_execution_state_does_not_encode_not_started PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_mode_and_target_dimensions_remain_independent PASSED [100%]
+
+================================== FAILURES ===================================
+_______________ test_functional_module_import_graph_is_acyclic ________________
+tests\contracts\test_dependency_directions.py:485: in test_functional_module_import_graph_is_acyclic
+    assert not cycles, "Functional-module import cycles are prohibited: " + "; ".join(
+E   AssertionError: Functional-module import cycles are prohibited: diagnostics -> reporting -> runs -> validation
+E   assert not (frozenset({'diagnostics', 'reporting', 'runs', 'validation'}),)
+=========================== short test summary info ===========================
+FAILED tests/contracts/test_dependency_directions.py::test_functional_module_import_graph_is_acyclic
+======================= 1 failed, 492 passed in 47.61s ========================
+
+--- fin de l’extrait ---
+
+[PASS] native-defluens-console — Defluens — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-dik — diK — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 357, "skipped": 2}
+
+[PASS] native-phrase-ops — Phrase Ops — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-semantik-phrase — SemantiK Architect — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 8}
+
+[PASS] native-runtime-orchestrator — Runtime Orchestrator — Suite pytest courante (résumé explicite)
+Suite pytest courante terminée.
+Comptes: {"passed": 49}
+
+[PASS] native-spek — Spek — Suite pytest courante (CI propriétaire)
+Suite pytest courante terminée.
+Comptes: {"passed": 317, "skipped": 3}
+
+[PASS] native-kristal-v11 — Kristal — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 48, "passed": 48}
+
+[BLOCKED] native-compendium-pending — Compendium — Validation exécutable du Compendium
+Procédure documentaire disponible, aucun validateur exécutable complet vérifié. Pas de contrôle de hachage ajouté.
+
+[PASS] native-gf-real-pending — GF Wordbench — Tests GF réels (opt-in local)
+Suite pytest courante terminée.
+Comptes: {"passed": 12, "deselected": 1}
+
+[BLOCKED] native-multilingual-e2e-pending — SemantiK Architect — Chaîne Kristal → diK → SA → GF → Spek
+Parcours officiel de bout en bout, runtime de test et autorisation éditoriale non établis. Aucun faux PASS.
+

@@ -1,0 +1,9 @@
+PASS: 4 candidate schemas, fixtures, references and file digests
+PASS: dated inventory projection, 55 C0 + 3 companions (not runtime gate)
+PASS: rejected unknown endpoint
+PASS: rejected unapproved obligation
+PASS: rejected green without evidence
+PASS: rejected qualified fixture
+PASS: rejected action cycle
+PASS: rejected invalid status
+Fixture checks only — no runtime or owner qualification.

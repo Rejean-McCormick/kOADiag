@@ -1,0 +1,21 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-c0-inventory",
+  "owner": "C0",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T00:35:27.717613+00:00",
+  "ended_at_utc": "2026-11-27T00:35:27.891702+00:00",
+  "cwd": "C:\\mycode\\kOA_Digital_Ecosystem\\kOA_Digital_Ecosystem",
+  "arguments": [
+    "scripts/render_repository_inventory.py",
+    "--check"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Validation propriétaire terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T003527Z-69d0f746\\native-c0-inventory.log"
+}

@@ -1,0 +1,542 @@
+{
+  "schema": "koa.diag.ecosystem.campaign.v1",
+  "mode": "intermediaire",
+  "started_at_utc": "2026-11-27T00:29:43.471383+00:00",
+  "root": "C:\\mycode",
+  "budget_seconds": 900,
+  "plan": [
+    {
+      "id": "transversal",
+      "owner": "kOADiag",
+      "label": "Services, contrats, frontières et traces",
+      "timeout": 160,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "ik-preflight",
+      "owner": "Précontrôle IK",
+      "label": "Configuration Docker et authentification IK",
+      "timeout": 60,
+      "resources": [
+        "orgo-db",
+        "kx-db"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "orgo",
+      "owner": "Orgo",
+      "label": "OrgoDiag baseline · prérequis et hygiène",
+      "timeout": 150,
+      "resources": [
+        "orgo-repo"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "orgo-check:architecture",
+      "owner": "Orgo",
+      "label": "Architecture",
+      "timeout": 180,
+      "resources": [
+        "orgo-repo"
+      ],
+      "after": [
+        "orgo"
+      ],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "orgo-test",
+      "owner": "Orgo",
+      "label": "Tests unitaires métier",
+      "timeout": 180,
+      "resources": [
+        "orgo-repo"
+      ],
+      "after": [
+        "orgo"
+      ],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "orgo-test:pglite",
+      "owner": "Orgo",
+      "label": "Intégration PGlite",
+      "timeout": 180,
+      "resources": [
+        "orgo-repo"
+      ],
+      "after": [
+        "orgo"
+      ],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "konnaxion",
+      "owner": "Konnaxion",
+      "label": "KonnaxionDiag health-quick",
+      "timeout": 240,
+      "resources": [
+        "kx-db"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "kx-contracts",
+      "owner": "Konnaxion",
+      "label": "Contrats IK Konnaxion",
+      "timeout": 75,
+      "resources": [
+        "kx-db"
+      ],
+      "after": [
+        "konnaxion"
+      ],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "koali",
+      "owner": "Koali",
+      "label": "KoaliDiag koali-system",
+      "timeout": 150,
+      "resources": [
+        "koali"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "semantik",
+      "owner": "SemantiK Architect",
+      "label": "SemantiK semantik",
+      "timeout": 330,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "kristal",
+      "owner": "Kristal",
+      "label": "Kristal · contrats et exemples du Framework",
+      "timeout": 240,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-doc-integrity",
+      "owner": "Doc Server",
+      "label": "Intégrité native de la release",
+      "timeout": 90,
+      "resources": [
+        "native-Doc Server"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-c0-audit",
+      "owner": "C0",
+      "label": "Audit documentaire C0",
+      "timeout": 60,
+      "resources": [
+        "native-C0"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-c0-coordination",
+      "owner": "C0",
+      "label": "Coordination C0",
+      "timeout": 60,
+      "resources": [
+        "native-C0"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-c0-inventory",
+      "owner": "C0",
+      "label": "Synchronisation de l’inventaire",
+      "timeout": 60,
+      "resources": [
+        "native-C0"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-doc-tests",
+      "owner": "Doc Server",
+      "label": "Suite unittest propriétaire (92 tests de référence)",
+      "timeout": 240,
+      "resources": [
+        "native-Doc Server"
+      ],
+      "after": [
+        "native-doc-integrity"
+      ],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-doc-sources",
+      "owner": "Doc Server",
+      "label": "Registre C0 / Doc Server et résolution des sources",
+      "timeout": 90,
+      "resources": [
+        "native-Doc Server"
+      ],
+      "after": [
+        "native-doc-integrity"
+      ],
+      "boundaries": [],
+      "blocked": ""
+    }
+  ],
+  "verdict": "PARTIAL",
+  "results": {
+    "ik-preflight": {
+      "verdict": "PASS",
+      "detail": "Précontrôle technique, sans transaction.",
+      "source": "execution",
+      "checks": [
+        {
+          "id": "docker_orgo",
+          "status": "PASS",
+          "detail": "Projet isolé orgo-ik-test et PostgreSQL de test détectés"
+        },
+        {
+          "id": "docker_konnaxion",
+          "status": "PASS",
+          "detail": "Django, Celery et PostgreSQL E2E détectés"
+        },
+        {
+          "id": "bases_docker",
+          "status": "PASS",
+          "detail": "Cibles Docker conformes : orgo_test et konnaxion_e2e"
+        },
+        {
+          "id": "env_konnaxion",
+          "status": "PASS",
+          "detail": "Jeton local et organisation chargés dans Django et Celery"
+        },
+        {
+          "id": "jeton_orgo",
+          "status": "PASS",
+          "detail": "Jeton machine accepté par Orgo avec le périmètre IK requis"
+        },
+        {
+          "id": "workflow_orgo",
+          "status": "PASS",
+          "detail": "Workflow et label IK configurés"
+        },
+        {
+          "id": "route_orgo_vers_konnaxion",
+          "status": "PASS",
+          "detail": "Route de retour effective conforme à C0"
+        },
+        {
+          "id": "jeton_retour",
+          "status": "PASS",
+          "detail": "Jeton de retour identique côté worker et Django"
+        },
+        {
+          "id": "organisation_retour",
+          "status": "PASS",
+          "detail": "Retour restreint à l’organisation de test"
+        },
+        {
+          "id": "route_konnaxion_vers_orgo",
+          "status": "PASS",
+          "detail": "Route C0 acceptée par le filtre chargé dans le conteneur Celery"
+        }
+      ],
+      "elapsed_seconds": 4.56
+    },
+    "orgo": {
+      "verdict": "WARN",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\Orgo\\LevelUpDiag-Orgo\\.levelupdiag\\runs\\20261127T002944Z-cfa2f34b\\summary.json",
+        "sha256": "9957f814ba8bce07d86eb884699858dc58de9aadd4c7152758c21b6c1a23beba",
+        "non_pass_levels": [
+          {
+            "id": "N06",
+            "verdict": "WARN"
+          }
+        ]
+      },
+      "elapsed_seconds": 4.66
+    },
+    "orgo-check:architecture": {
+      "verdict": "PASS",
+      "detail": "Commande officielle terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {},
+      "elapsed_seconds": 1.62
+    },
+    "orgo-test": {
+      "verdict": "PASS",
+      "detail": "Commande officielle terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "elapsed_seconds": 5.03
+    },
+    "konnaxion": {
+      "verdict": "WARN",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\Konnaxion\\Konnaxion\\.konnaxiondiag\\current\\summary.json",
+        "sha256": "f89fcfd56fe2dca0cbbda93ead2e0be1d32c7fd65ed2d5da374573046bdc07e1",
+        "non_pass_levels": [
+          {
+            "id": "S02",
+            "verdict": "WARN"
+          }
+        ]
+      },
+      "elapsed_seconds": 13.77
+    },
+    "kx-contracts": {
+      "verdict": "PASS",
+      "detail": "Commande officielle terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 4
+      },
+      "elapsed_seconds": 0.72
+    },
+    "koali": {
+      "verdict": "PASS",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\kOA-Linux\\koali-spaces\\.levelupdiag\\runs\\20261127T003003Z-aaac4381\\summary.json",
+        "sha256": "6600ed5bf81c831c239c887f934e5f9036e3e0462d013f37b33cdb64c41ea55a",
+        "non_pass_levels": []
+      },
+      "elapsed_seconds": 3.53
+    },
+    "transversal": {
+      "verdict": "PARTIAL",
+      "detail": "Ports, santé et couverture inter-applications.",
+      "source": "execution",
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\validations\\20261127T003013Z-20dd80\\validation.json"
+      },
+      "coverage": {
+        "domaines": {
+          "services_essentiels": "PARTIAL",
+          "sante_http": "PARTIAL",
+          "connexions": "PARTIAL",
+          "preuves_levelup": "PARTIAL",
+          "interaction_kernel_e2e": "NON_EXECUTE"
+        },
+        "mode": "intermediaire",
+        "verdict": "PARTIEL",
+        "port_count": 21,
+        "services_accessibles": 9,
+        "services_essentiels_accessibles": 2,
+        "services_essentiels_total": 5,
+        "services_non_demarras": 12,
+        "anomalies_identite": 0,
+        "erreurs_sante": 0,
+        "liaisons_declarees": 6,
+        "liaisons_extremites_accessibles": 4,
+        "transactions_e2e_executees": 0,
+        "precision": "Absence de service ≠ panne si le composant est volontairement arrêté. Aucun échange métier, agent distant ni authentification n’a été testé."
+      },
+      "health_issues": [],
+      "missing_essentials": [
+        "orgo-web",
+        "initkoa-web",
+        "konnaxion-web"
+      ],
+      "elapsed_seconds": 29.66
+    },
+    "orgo-test:pglite": {
+      "verdict": "PASS",
+      "detail": "Commande officielle terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 36,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1
+      },
+      "elapsed_seconds": 19.49
+    },
+    "native-doc-integrity": {
+      "verdict": "PASS",
+      "detail": "Validation propriétaire terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\native-doc-integrity.json",
+        "sha256": "017aaafa6d73dfda452917146050785152fe0e1813c0dc02501dd2098522a458"
+      },
+      "elapsed_seconds": 1.03
+    },
+    "native-c0-audit": {
+      "verdict": "PASS",
+      "detail": "Validation propriétaire terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\native-c0-audit.json",
+        "sha256": "bda657ac36995a4af9693c0865ea41350dd5ca10001e40af18a4e6d243720daa"
+      },
+      "elapsed_seconds": 0.62
+    },
+    "native-c0-coordination": {
+      "verdict": "PASS",
+      "detail": "Validation propriétaire terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\native-c0-coordination.json",
+        "sha256": "027b836721a057b461e4553bd9574313f2dbd774c4f803934a219c46e9248fd1"
+      },
+      "elapsed_seconds": 0.63
+    },
+    "kristal": {
+      "verdict": "PASS",
+      "detail": "Validation native du Framework Kristal v11.",
+      "source": "execution",
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\kristal-v11.json",
+        "sha256": "16b615d0cb3e6bcb825b1e43109608be2e2fc00a9477ebd32c5e139820404b84"
+      },
+      "elapsed_seconds": 3.83
+    },
+    "native-c0-inventory": {
+      "verdict": "PASS",
+      "detail": "Validation propriétaire terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\native-c0-inventory.json",
+        "sha256": "f2d2476d29ef65b26a8687fec0249563be436bbe92b1aa07e0c36d6843720815"
+      },
+      "elapsed_seconds": 0.52
+    },
+    "semantik": {
+      "verdict": "PASS",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\SemantiK_Architect\\SemantiK_Architect\\.levelupdiag\\runs\\20261127T003006Z-b76301e0\\summary.json",
+        "sha256": "ff4b98abb8d4a58fc540a32b8d0550f0a50275fc2d3557e154d36060548457ec",
+        "non_pass_levels": []
+      },
+      "elapsed_seconds": 27.42
+    },
+    "native-doc-tests": {
+      "verdict": "PASS",
+      "detail": "Suite propriétaire terminée; fixtures optionnelles ignorées explicitement.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 92,
+        "skipped": 2,
+        "passed": 90
+      },
+      "optional_skips": [
+        "test_native_surveyor_engine_on_small_project",
+        "test_native_47_page_render_offline"
+      ],
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\native-doc-tests.json",
+        "sha256": "faf3f7e490ccfd118af472292eb6ff770f16a9a2e3b8ae7a9b7c8bab2d312926"
+      },
+      "elapsed_seconds": 33.33
+    },
+    "native-doc-sources": {
+      "verdict": "PASS",
+      "detail": "Résolution native et cohérence du registre; attentes datées, pas une qualification de déploiement.",
+      "source": "execution",
+      "exit_code": 0,
+      "observed": {
+        "catalog_sources": 87,
+        "catalog_reported_sources": 87,
+        "policy_source": "C0-local",
+        "language_count": 12,
+        "language_membership_matches": true,
+        "missing_sources": [],
+        "missing_languages": [],
+        "missing_alignment_addenda": [],
+        "gf_audit_reports": 40,
+        "snapshot_registry_source": "LOADED"
+      },
+      "policy_equal": true,
+      "c0_inventory_count": 55,
+      "counts": {
+        "sources": 87,
+        "missing": 0,
+        "languages": 12,
+        "missing_languages": 0,
+        "missing_alignment_addenda": 0,
+        "gf_audit_reports": 40
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T002943Z-c965cee6\\native-doc-sources.json",
+        "sha256": "754a5188b2963d3b6693fe819a13766178c44b4b00588dc7390e619a4733b76c"
+      },
+      "elapsed_seconds": 1.32
+    }
+  },
+  "ended_at_utc": "2026-11-27T00:30:51.624975+00:00",
+  "elapsed_seconds": 68.15,
+  "owners": {
+    "kOADiag": "PARTIAL",
+    "Précontrôle IK": "PASS",
+    "Orgo": "PARTIAL",
+    "Konnaxion": "PARTIAL",
+    "Koali": "PASS",
+    "SemantiK Architect": "PASS",
+    "Kristal": "PASS",
+    "Doc Server": "PASS",
+    "C0": "PASS"
+  }
+}

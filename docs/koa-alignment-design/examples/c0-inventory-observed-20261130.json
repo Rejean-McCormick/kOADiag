@@ -1,0 +1,238 @@
+{
+  "state": "OBSERVED_SNAPSHOT",
+  "note": "Identity projection of C0 source files only; not current checkout or version evidence. No local paths.",
+  "repositories": [
+    {
+      "repo_id": "Rejean-McCormick/Akor",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Arketype",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Daat",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/diK",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Ekole",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Ekole-Atelier-Images",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Ekole-Pastorale",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Ekole-Quebec",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/EncyKlopedia",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/HomePage-initkoa.org",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/initkoa-docs",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Interaction-Kernel",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Karacter",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/kOA-Digital-Ecosystem",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/kOA-Linux-Koali",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Koali-Control-Panel",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Koali-Scenario-Mosaic",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Koali-Spaces",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kolor",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kompiler",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kompose",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konductor",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konfid",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konnaxion",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konnaxion-Capsule-Manager",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konnaxion-Worlds",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/KonnaxionDiag",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konstellation",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konstellation-Light",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Konstellation-Publisher",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kontainer",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kontexte",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kristal-Authoring-Kit",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kristal-Framework",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kristal-Integration-Pack",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kristal-Manager",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/kristal-public",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/KristalDiag",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Kristalizer",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/LevelUpDiag-kOA-Linux",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/LevelUpDiag-Orgo",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/LevelUpDiag_SemantiK-Architect",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Mediatheque",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Mediatheque-blank",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/MediKristal",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/MediKristal-LevelUpDiag-",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Orgo",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Orgo-Worlds",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/SemantiK-Architect",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/SemantiK_Runtime_Orchestrator",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/SenTient",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Skope",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/Spek",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/UCKK-Assets",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/UCKK-Ops-Console",
+      "scope": "C0"
+    },
+    {
+      "repo_id": "Rejean-McCormick/kOA-Doc-Server",
+      "scope": "COMPANION"
+    },
+    {
+      "repo_id": "Rejean-McCormick/kOADiag",
+      "scope": "COMPANION"
+    },
+    {
+      "repo_id": "Rejean-McCormick/kOA-Digital-Ecosystem-GitHub-Audit",
+      "scope": "COMPANION"
+    }
+  ]
+}

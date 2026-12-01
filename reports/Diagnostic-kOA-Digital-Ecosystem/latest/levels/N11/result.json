@@ -3,14 +3,14 @@
   "standard": "LevelUpDiag",
   "standard_version": "1.0.0",
   "suite": "Diagnostic du kOA Digital Ecosystem",
-  "suite_version": "5.7.0",
-  "run_id": "20261125T031522Z-f7aeaddd",
+  "suite_version": "6.0.3",
+  "run_id": "20261127T204501Z-77cf04cf",
   "level_id": "N11",
   "level_name": "Continuité et qualification des parcours",
   "purpose": "Consolider les degrés de preuve de chaque relation sans test interne",
   "target_repo_root": "C:\\mycode",
-  "started_at": "2026-11-25T03:17:19+00:00",
-  "ended_at": "2026-11-25T03:17:19+00:00",
+  "started_at": "2026-11-27T20:46:54+00:00",
+  "ended_at": "2026-11-27T20:46:54+00:00",
   "verdict": "PARTIAL",
   "required": false,
   "findings": [
@@ -18,7 +18,7 @@
       "id": "continuity.graph.available",
       "verdict": "PASS",
       "category": "continuity",
-      "message": "66 liaisons cartographiées, 0 avec preuves corrélées"
+      "message": "67 liaisons cartographiées, 0 avec preuves corrélées"
     },
     {
       "id": "continuity.runtime.unproven",
@@ -47,7 +47,7 @@
   "artifacts": [],
   "metrics": {
     "qualifications": {
-      "INDICES_STATIQUES": 25,
+      "INDICES_STATIQUES": 26,
       "CONTRAT_OU_ROUTE": 16,
       "DOCUMENTE": 14,
       "CANDIDAT_OU_BLOQUE": 11
@@ -55,6 +55,6 @@
     "upstream_quality": {
       "N01": "PARTIAL"
     },
-    "worker_duration_seconds": 0.41
+    "worker_duration_seconds": 0.38
   }
 }

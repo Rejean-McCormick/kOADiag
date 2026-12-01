@@ -1,0 +1,71 @@
+{
+  "comparison_available": true,
+  "previous_run_id": "20261127T001750Z-af48ae33",
+  "previous_verdict": "PARTIAL",
+  "metrics": {
+    "inventory.present": {
+      "before": 55,
+      "after": 55,
+      "delta": 0
+    },
+    "inventory.truncated": {
+      "before": 26,
+      "after": 36,
+      "delta": 10
+    },
+    "api.static_calls": {
+      "before": 3,
+      "after": 3,
+      "delta": 0
+    },
+    "api.routes_matched": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "traces.correlated_pairs": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "journeys.evidence_complete": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    }
+  },
+  "relations_added": [],
+  "relations_not_observed": [
+    {
+      "source": "LevelUpDiag-Orgo",
+      "target": "Orgo",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "MediKristal-LevelUpDiag-",
+      "target": "MediKristal",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Orgo-Worlds",
+      "target": "Kontexte",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Orgo-Worlds",
+      "target": "Orgo",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Spek",
+      "target": "SemantiK-Architect",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    }
+  ],
+  "relations_changed": []
+}

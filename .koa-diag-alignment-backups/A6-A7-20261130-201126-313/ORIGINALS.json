@@ -1,0 +1,12 @@
+{
+  "koa_ecosystem_diag/schemas/alignment-audit-candidate.v1.schema.json": null,
+  "koa_ecosystem_diag/schemas/alignment-native-receipt.v1.schema.json": null,
+  "docs/ALIGNMENT-A6-A7.md": null,
+  "koa_ecosystem_diag/alignment_qualification.py": null,
+  "tests/test_alignment_qualification.py": null,
+  "koa_ecosystem_diag/alignment_release_cli.py": null,
+  "koa_ecosystem_diag/alignment_release_ui.py": null,
+  "koa_ecosystem_diag/schemas/alignment-proof-policy.v1.schema.json": null,
+  "koa_ecosystem_diag/alignment_cli.py": "0F750B1B9B843550A47503B34E08C9D725E557AD42FECE5F5F9288434641E165",
+  "koa_ecosystem_diag/alignment_ui.py": "594CE828A3B22D4CBA0D9BF9920D2977AA582B061B1CE2921447D87D6848F38F"
+}

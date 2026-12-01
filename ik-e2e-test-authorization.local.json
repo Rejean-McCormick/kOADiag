@@ -1,0 +1,11 @@
+{
+  "schema": "koa.diag.ik.test-authorization.v1",
+  "environment": "isolated-test",
+  "orgo_isolated_test_db": true,
+  "konnaxion_isolated_test_db": true,
+  "allowed_world_keys": [
+    "fp-electromecanique-informatique"
+  ],
+  "expires_utc": "2026-11-27T03:00:09.724511+00:00",
+  "notice": "Déclaration utilisateur uniquement ; aucune preuve indépendante d’isolement."
+}

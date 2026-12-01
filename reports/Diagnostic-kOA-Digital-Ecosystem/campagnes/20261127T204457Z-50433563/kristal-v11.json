@@ -1,0 +1,46 @@
+{
+  "schema": "koa.diag.kristal-reference.v1",
+  "verdict": "PASS",
+  "version": "11.0.0-draft.4",
+  "scope": "framework_reference",
+  "target": "C:\\mycode\\Kristal\\Kristal-Framework",
+  "checks": [
+    {
+      "label": "Contrats",
+      "arguments": [
+        "tools/check_contract_set.py"
+      ],
+      "verdict": "PASS",
+      "exit_code": 0,
+      "tests": null,
+      "diagnostics": []
+    },
+    {
+      "label": "Schémas et exemples v11",
+      "arguments": [
+        "tools/v11/validate_v11.py"
+      ],
+      "verdict": "PASS",
+      "exit_code": 0,
+      "tests": null,
+      "diagnostics": []
+    },
+    {
+      "label": "Tests natifs v11",
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_v11_*.py",
+        "-v"
+      ],
+      "verdict": "PASS",
+      "exit_code": 0,
+      "tests": 48,
+      "diagnostics": []
+    }
+  ]
+}

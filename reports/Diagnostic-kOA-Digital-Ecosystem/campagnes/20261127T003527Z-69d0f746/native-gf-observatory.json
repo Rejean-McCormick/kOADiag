@@ -1,0 +1,29 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-gf-observatory",
+  "owner": "GF Observatory",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T00:35:27.722775+00:00",
+  "ended_at_utc": "2026-11-27T00:35:38.597388+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\GF_Observatory",
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 51,
+      "skipped": 1,
+      "passed": 50
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T003527Z-69d0f746\\native-gf-observatory.log"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "kristaldiag.level-result.v1",
+  "standard": "KristalDiag",
+  "standard_version": "1.0.0-alpha.4",
+  "run_id": "20261126T170347Z-e538c736",
+  "profile": null,
+  "level_id": "N01",
+  "level_name": "Target Context",
+  "target_root": "C:\\mycode\\Kristal\\Kristal-Framework",
+  "started_at": "2026-11-26T17:03:51.796665Z",
+  "ended_at": "2026-11-26T17:03:52.028608Z",
+  "duration_seconds": 0.231968,
+  "verdict": "PASS",
+  "findings": [
+    {
+      "id": "N01-TARGET-001",
+      "verdict": "PASS",
+      "category": "target",
+      "message": "Target is available.",
+      "path": "C:\\mycode\\Kristal\\Kristal-Framework"
+    },
+    {
+      "id": "N01-RUNTIME-002",
+      "verdict": "PASS",
+      "category": "environment",
+      "message": "Runtime platform detected.",
+      "evidence": {
+        "system": "Windows",
+        "release": "11",
+        "python": "3.14.3"
+      }
+    },
+    {
+      "id": "N01-VCS-003",
+      "verdict": "PASS",
+      "category": "context",
+      "message": "VCS context collected.",
+      "evidence": {
+        "detected": true,
+        "branch": "main",
+        "commit": "b464b04efe39aea824d3a41e1151cb826e097ad5",
+        "dirty": false
+      }
+    },
+    {
+      "id": "N01-EVIDENCE-004",
+      "verdict": "PASS",
+      "category": "integrity",
+      "message": "Evidence directory is external to target tree.",
+      "evidence": {
+        "control": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261126T170319Z-63e1c287\\kristal-evidence",
+        "target": "C:\\mycode\\Kristal\\Kristal-Framework",
+        "excluded_from_fingerprint": true
+      }
+    }
+  ],
+  "artifacts": [],
+  "metadata": {}
+}

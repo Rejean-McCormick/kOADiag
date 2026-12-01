@@ -1,0 +1,53 @@
+test_301_declared_locales_possible (test_v11_dictionaries.DictionaryTests.test_301_declared_locales_possible) ... ok
+test_accepted_exact_duplicates_rejected (test_v11_dictionaries.DictionaryTests.test_accepted_exact_duplicates_rejected) ... ok
+test_alias_not_a_new_identity (test_v11_dictionaries.DictionaryTests.test_alias_not_a_new_identity) ... ok
+test_corrupted_source_detected (test_v11_dictionaries.DictionaryTests.test_corrupted_source_detected) ... ok
+test_curated_priority_no_mutation_of_source (test_v11_dictionaries.DictionaryTests.test_curated_priority_no_mutation_of_source) ... ok
+test_cyclic_fallback_rejected (test_v11_dictionaries.DictionaryTests.test_cyclic_fallback_rejected) ... ok
+test_fallback_is_explicit (test_v11_dictionaries.DictionaryTests.test_fallback_is_explicit) ... ok
+test_import_does_not_overwrite_snapshot (test_v11_dictionaries.DictionaryTests.test_import_does_not_overwrite_snapshot) ... ok
+test_import_streaming_crosswalk_and_locales (test_v11_dictionaries.DictionaryTests.test_import_streaming_crosswalk_and_locales) ... ok
+test_same_priority_conflict_rejected (test_v11_dictionaries.DictionaryTests.test_same_priority_conflict_rejected) ... ok
+test_unsafe_source_layer_path_rejected (test_v11_dictionaries.DictionaryTests.test_unsafe_source_layer_path_rejected) ... ok
+test_301_sparse_locales_are_measured_without_invention (test_v11_dik_contracts.DiKContracts.test_301_sparse_locales_are_measured_without_invention) ... ok
+test_approved_plan_requires_evidence_and_registered_source (test_v11_dik_contracts.DiKContracts.test_approved_plan_requires_evidence_and_registered_source) ... ok
+test_external_dictionary_alignments_and_provenance (test_v11_dik_contracts.DiKContracts.test_external_dictionary_alignments_and_provenance) ... ok
+test_incorrect_counts_rejected_even_if_schema_valid (test_v11_dik_contracts.DiKContracts.test_incorrect_counts_rejected_even_if_schema_valid) ... ok
+test_missing_registry_identity_rejected (test_v11_dik_contracts.DiKContracts.test_missing_registry_identity_rejected) ... ok
+test_missing_sample_zero_is_reported_as_truncated (test_v11_dik_contracts.DiKContracts.test_missing_sample_zero_is_reported_as_truncated) ... ok
+test_plan_example_is_not_applied_and_source_digest_checked (test_v11_dik_contracts.DiKContracts.test_plan_example_is_not_applied_and_source_digest_checked) ... ok
+test_plan_wrong_target_kind_and_duplicate_paths_rejected (test_v11_dik_contracts.DiKContracts.test_plan_wrong_target_kind_and_duplicate_paths_rejected) ... ok
+test_report_example_is_deterministic_and_schema_valid (test_v11_dik_contracts.DiKContracts.test_report_example_is_deterministic_and_schema_valid) ... ok
+test_undeclared_locale_and_duplicates_rejected (test_v11_dik_contracts.DiKContracts.test_undeclared_locale_and_duplicates_rejected) ... ok
+test_coverage_uses_direct_and_fallback_separately (test_v11_interop_preflight.InteropPreflightTests.test_coverage_uses_direct_and_fallback_separately) ... ok
+test_kit_import_is_restricted_to_external_wikidata_layers (test_v11_interop_preflight.InteropPreflightTests.test_kit_import_is_restricted_to_external_wikidata_layers) ... ok
+test_no_registry_drift (test_v11_interop_preflight.InteropPreflightTests.test_no_registry_drift) ... ok
+test_read_only_inputs (test_v11_interop_preflight.InteropPreflightTests.test_read_only_inputs) ... ok
+test_reports_are_new_only (test_v11_interop_preflight.InteropPreflightTests.test_reports_are_new_only) ... ok
+test_unapproved_wikidata_mapping_never_passes (test_v11_interop_preflight.InteropPreflightTests.test_unapproved_wikidata_mapping_never_passes) ... ok
+test_wrong_hash_never_passes (test_v11_interop_preflight.InteropPreflightTests.test_wrong_hash_never_passes) ... ok
+test_accepted_without_review_rejected (test_v11_semantics.V11SemanticTests.test_accepted_without_review_rejected) ... ok
+test_casefolded_lexical_resolution_preserves_identity (test_v11_semantics.V11SemanticTests.test_casefolded_lexical_resolution_preserves_identity) ... ok
+test_cross_namespace_not_silently_equal (test_v11_semantics.V11SemanticTests.test_cross_namespace_not_silently_equal) ... ok
+test_crosswalk_candidate_does_not_resolve_wikidata (test_v11_semantics.V11SemanticTests.test_crosswalk_candidate_does_not_resolve_wikidata) ... ok
+test_crosswalk_conflicting_active_exact_rejected (test_v11_semantics.V11SemanticTests.test_crosswalk_conflicting_active_exact_rejected) ... ok
+test_crosswalk_kp_to_wikidata_q_rejected (test_v11_semantics.V11SemanticTests.test_crosswalk_kp_to_wikidata_q_rejected) ... ok
+test_crosswalk_kq_to_wikidata_p_rejected (test_v11_semantics.V11SemanticTests.test_crosswalk_kq_to_wikidata_p_rejected) ... ok
+test_graph_allows_typed_text_value_not_as_identity (test_v11_semantics.V11SemanticTests.test_graph_allows_typed_text_value_not_as_identity) ... ok
+test_graph_rejects_label_field (test_v11_semantics.V11SemanticTests.test_graph_rejects_label_field) ... ok
+test_positive_and_mirrored_examples (test_v11_semantics.V11SemanticTests.test_positive_and_mirrored_examples) ... ok
+test_registry_mismatched_kind (test_v11_semantics.V11SemanticTests.test_registry_mismatched_kind) ... ok
+test_text_ambiguity_is_reported (test_v11_semantics.V11SemanticTests.test_text_ambiguity_is_reported) ... ok
+test_text_predicate_cannot_be_canonical_property (test_v11_semantics.V11SemanticTests.test_text_predicate_cannot_be_canonical_property) ... ok
+test_undeclared_assertion_endpoint (test_v11_semantics.V11SemanticTests.test_undeclared_assertion_endpoint) ... ok
+test_unknown_word_unresolved_not_minted (test_v11_semantics.V11SemanticTests.test_unknown_word_unresolved_not_minted) ... ok
+test_wikidata_q_cannot_be_canonical_entity (test_v11_semantics.V11SemanticTests.test_wikidata_q_cannot_be_canonical_entity) ... ok
+test_bad_notation (test_v11_unesco_classification.UnescoClassificationTests.test_bad_notation) ... ok
+test_candidate_mismatch_and_legacy_not_inferred (test_v11_unesco_classification.UnescoClassificationTests.test_candidate_mismatch_and_legacy_not_inferred) ... ok
+test_pinned_counts_and_schema (test_v11_unesco_classification.UnescoClassificationTests.test_pinned_counts_and_schema) ... ok
+test_reviewed_mapping (test_v11_unesco_classification.UnescoClassificationTests.test_reviewed_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 3.072s
+
+OK

@@ -1,0 +1,10 @@
+test_console_selftest (test_ops_safety.OpsSafetyTests.test_console_selftest) ... ok
+test_doctor_is_read_only (test_ops_safety.OpsSafetyTests.test_doctor_is_read_only) ... ok
+test_handoff_cannot_overwrite_evidence (test_ops_safety.OpsSafetyTests.test_handoff_cannot_overwrite_evidence) ... ok
+test_handoff_fail_closed_on_old_evidence (test_ops_safety.OpsSafetyTests.test_handoff_fail_closed_on_old_evidence) ... ok
+test_version_metadata (test_ops_safety.OpsSafetyTests.test_version_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.888s
+
+OK

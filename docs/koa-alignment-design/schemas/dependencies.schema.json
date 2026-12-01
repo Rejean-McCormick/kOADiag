@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:koa:alignment:dependencies:v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "enum": [
+        "koa.alignment.dependencies.v1"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edge_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "boundary_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{20}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "consumer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contract_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contract_version": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_digest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dialect": {
+            "enum": [
+              "PEP440",
+              "SEMVER",
+              "EXACT",
+              "GIT_REF",
+              "OPAQUE"
+            ]
+          },
+          "constraint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review": {
+            "enum": [
+              "UNREVIEWED",
+              "APPROVED",
+              "REJECTED",
+              "DEFERRED"
+            ]
+          },
+          "required": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "SNAPSHOT",
+                  "GIT_HEAD",
+                  "REMOTE_QUERY",
+                  "OWNER_MANIFEST",
+                  "CONFIGURATION",
+                  "SYNTHETIC",
+                  "OWNER_PROOF"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "kind",
+              "locator",
+              "sha256",
+              "observed_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "edge_id",
+          "boundary_key",
+          "consumer",
+          "provider",
+          "capability",
+          "contract_id",
+          "contract_version",
+          "expected_digest",
+          "dialect",
+          "constraint",
+          "review",
+          "required",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "run_id",
+    "edges"
+  ],
+  "additionalProperties": false
+}

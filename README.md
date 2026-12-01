@@ -1,8 +1,18 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](docs/MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
+> **6.0.3 — Politique actuelle :** [Profil Développement](GUIDE-DEVELOPPEMENT-V603.md). Les verrous d’intégrité des validations natives 6.0.2 sont retirés. Les descriptions 6.0.2 ci-dessous sont historiques ; ne pas les interpréter comme le comportement courant.
+
 # kOADiag — kOA Digital Ecosystem Diagnostics
+
+<!-- koa-docs-validation-2026-11-27 -->
+> **Campagnes de validation (27 novembre 2026).** Consulter le [guide d'exploitation](docs/EXPLOITATION-CAMPAGNES.md) pour le moteur de campagne, les profils, les rapports et le parcours IK de test.
+<!-- /koa-docs-validation-2026-11-27 -->
 
 **Local-first cross-repository diagnostics, boundary evidence and C0 validation.**
 
-> **Snapshot basis:** kOADiag **5.7.0**, inspected from the supplied 2026-11-20 SmartDump archive. This README describes the observed code and documented capabilities, not a fresh qualification of any currently deployed kOA application.
+> **Historical documentation basis:** kOADiag 5.7.0 (2026-11-20). The 2026-11-26 19:12 snapshot contains 6.0.1; the 6.0.2 overlay connects reviewed native C0 and Doc Server validations. See [the 6.0.2 guide](GUIDE-VALIDATIONS-NATIVES-V602.md). This is not a fresh qualification of deployed applications.
 
 kOADiag helps engineers examine how independent kOA repositories relate: declared inventory, APIs and routes, events, versioned Interaction Kernel (IK) contracts, dependencies, local service ports, owner-provided traces and explicitly declared end-to-end (E2E) journeys. It generates structured, scope-limited findings and can prepare a privacy-minimized handoff for the independent GitHub Audit application.
 
@@ -12,7 +22,7 @@ It **does not own** product business state, Kristal semantic authority, release 
 
 - **Passive cross-repository campaigns:** inspect structure, coverage, declared boundaries, APIs, events, dependencies, IK versions, observed exchanges and documentary continuity.
 - **C0 readiness and port checks:** compare expected local service allocations with observed listeners, without starting or rewriting services.
-- **Validation Center:** view campaign levels, causes and evidence, domain summaries and concrete remediation guidance. Deep validation lists owner test suites but does not run their product tests.
+- **Validation Center:** view campaign levels, causes and evidence, domain summaries and concrete remediation guidance. The historical passive LevelUpDiag review lists owner test suites without running them; the current Validation campaign workspace executes separately reviewed owner profiles, including the 6.0.2 documentary profile.
 - **Evidence-aware E2E review:** correlate supplied sender/receiver traces and scope-limited declared journeys; a successful probe is not an E2E transaction.
 - **Opt-in isolated test-stack E2E:** separately gated use of the **owner-maintained Konnaxion–Orgo** official test kit; this exceptional path may write **test** data and requires explicit user confirmation.
 - **Safe audit export:** a deterministic, minimized ZIP with allowlisted verdicts and aggregate metadata, not secrets, source files, raw traces or proof of certification.

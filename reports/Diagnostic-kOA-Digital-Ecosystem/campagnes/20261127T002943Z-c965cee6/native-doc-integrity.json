@@ -1,0 +1,21 @@
+{
+  "schema": "koa.diag.native-validation-evidence/1",
+  "step_id": "native-doc-integrity",
+  "owner": "Doc Server",
+  "mode": "intermediaire",
+  "started_at_utc": "2026-11-27T00:30:14.711307+00:00",
+  "ended_at_utc": "2026-11-27T00:30:15.200657+00:00",
+  "registry_sha256": "766b9999e688260fea907e36b0b82ec9cb191f88ee3ee10313d084f445b98043",
+  "entrypoint": "verify_release.py",
+  "entrypoint_sha256": "a9a6768268ca8e865cd5c4abc0e637abc1d23b40b10c2f107b9180241f5cd47a",
+  "arguments": [
+    "verify_release.py"
+  ],
+  "release_manifest_sha256": "6ccf28e4281f4ba533938e80f60acfe3e01e11b3e9402d58d6e07a43135c036a",
+  "result": {
+    "verdict": "PASS",
+    "detail": "Validation propriétaire terminée.",
+    "source": "execution",
+    "exit_code": 0
+  }
+}

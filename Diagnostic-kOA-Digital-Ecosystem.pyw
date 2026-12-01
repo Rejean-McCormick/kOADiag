@@ -15,6 +15,7 @@ import time
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
 from koa_ecosystem_diag import VERSION
+from koa_ecosystem_diag.campaign_ui import CampaignWorkspace
 from koa_ecosystem_diag.framework import load_manifest,load_config,read_json,resolve_campaign
 from koa_ecosystem_diag.audit_export import export_campaign
 from koa_ecosystem_diag import boundary_registry as registry
@@ -58,10 +59,8 @@ class App(tk.Tk):
         self.campaignvar=tk.StringVar(value='validation-integrale')
         self.network=tk.BooleanVar(value=False);self.remote=tk.BooleanVar(value=False)
         self.ack_remote=tk.BooleanVar(value=False)
-        self.runtime_local=tk.BooleanVar(value=False)
         self.audit_enabled=tk.BooleanVar(value=True)
         self.audit_dir=tk.StringVar()
-        self.runtime_world=tk.StringVar(value='fp-electromecanique-informatique')
         self.filter=tk.StringVar();self.filter.trace_add('write',lambda *_:self.render_relations())
         self.historyvar=tk.StringVar();self.level_filter=tk.StringVar(value='Tous')
         self.registry_filter=tk.StringVar()
@@ -120,7 +119,7 @@ class App(tk.Tk):
             tk.Label(brand,text='kOA',bg=BRAND_DEEP,fg=BRAND_ACCENT,font=('Segoe UI',24,'bold')).pack(side='left',padx=(0,18))
         b=tk.Frame(brand,bg=BRAND_DEEP);b.pack(side='left',fill='y')
         tk.Label(b,text='DIAGNOSTIC DU kOA DIGITAL ECOSYSTEM',bg=BRAND_DEEP,fg='white',font=('Segoe UI',19,'bold')).pack(anchor='w')
-        tk.Label(b,text=f'Relations inter-repos • Architecture LevelUpDiag • {len(self.manifest["levels"])} niveaux isolés • Tests applicatifs isolés et preuves contrôlées',
+        tk.Label(b,text='Validation des applications et des parcours métier',
                  bg=BRAND_DEEP,fg='#c4dddc',font=('Segoe UI',10)).pack(anchor='w',pady=(5,0))
         self.verdict=tk.Label(head,text='NON EXÉCUTÉ',bg=BRAND_DARK,fg='#f2d5a1',font=('Segoe UI',11,'bold'),padx=20,pady=12)
         self.verdict.pack(side='right',padx=26)
@@ -155,10 +154,6 @@ class App(tk.Tk):
             variable=self.audit_enabled,bg='#fff',fg=INK).grid(row=0,column=0,sticky='w')
         ttk.Entry(local,textvariable=self.audit_dir,width=45).grid(row=0,column=1,sticky='ew',padx=8)
         self.button(local,'Audit folder…',self.choose_audit,bg=BRAND_SOFT,fg=INK).grid(row=0,column=2)
-        tk.Checkbutton(local,text='Start local Docker test stack and run Konnaxion–Orgo (creates test data)',
-            variable=self.runtime_local,bg='#fff',fg=INK).grid(row=1,column=0,sticky='w')
-        ttk.Entry(local,textvariable=self.runtime_world,width=45).grid(row=1,column=1,sticky='ew',padx=8)
-        ttk.Label(local,text='Test World').grid(row=1,column=2,sticky='w')
         local.columnconfigure(1,weight=1)
         legacy_gap=tk.Frame(self,bg=BG,height=5);legacy_gap.pack(fill='x')
 
@@ -185,8 +180,20 @@ class App(tk.Tk):
         self.legacy_pack_options=[{k:v for k,v in widget.pack_info().items()
                                   if k not in ('in','before','after')}
                                   for widget in self.legacy_panels]
-        self.tabs=ttk.Notebook(self)
-        self.tabs.pack(fill='both',expand=True,padx=23,pady=(0,16))
+        self.main_tabs=ttk.Notebook(self)
+        self.main_tabs.pack(fill='both',expand=True,padx=23,pady=(0,16))
+        self.campaign_page=ttk.Frame(self.main_tabs)
+        self.campaign_history=ttk.Frame(self.main_tabs)
+        self.advanced_page=ttk.Frame(self.main_tabs)
+        self.main_tabs.add(self.campaign_page,text='Validation')
+        from koa_ecosystem_diag.alignment_ui import AlignmentView
+        self.alignment_page=AlignmentView(self.main_tabs,self.rootvar)
+        self.main_tabs.add(self.alignment_page,text='Alignement')
+        self.main_tabs.add(self.campaign_history,text='Historique')
+        self.main_tabs.add(self.advanced_page,text='Outils avancés')
+        self.tabs=ttk.Notebook(self.advanced_page)
+        self.tabs.pack(fill='both',expand=True)
+        self.main_tabs.bind('<<NotebookTabChanged>>',self.on_main_tab_changed)
         self.tabs.bind('<<NotebookTabChanged>>',self.on_main_tab_changed)
         self.tab_validation=tk.Frame(self.tabs,bg='#fff')
         self.tab_overview=tk.Frame(self.tabs,bg='#fff');self.tab_levels=tk.Frame(self.tabs,bg='#fff')
@@ -195,7 +202,7 @@ class App(tk.Tk):
         self.tab_evidence=tk.Frame(self.tabs,bg='#fff');self.tab_history=tk.Frame(self.tabs,bg='#fff')
         self.tab_console=tk.Frame(self.tabs,bg='#fff')
         self.tab_ports=tk.Frame(self.tabs,bg='#fff')
-        for frame,name in ((self.tab_validation,'Centre de validation'),(self.tab_overview,'Synthèse'),(self.tab_ports,'Ports C0'),(self.tab_levels,'Niveaux LevelUpDiag'),
+        for frame,name in ((self.tab_validation,'Rapports et IK'),(self.tab_overview,'Synthèse'),(self.tab_ports,'Ports C0'),(self.tab_levels,'Niveaux LevelUpDiag'),
                            (self.tab_rel,'Relations inter-repos'),(self.tab_registry,'Registre des frontières'),(self.tab_journeys,'Parcours E2E'),
                            (self.tab_boundary_evidence,'Matrice de preuves'),(self.tab_imports,'Exports de traces'),
                            (self.tab_evidence,'Constats et preuves'),(self.tab_history,'Historique'),
@@ -203,22 +210,30 @@ class App(tk.Tk):
             self.tabs.add(frame,text=name)
         self.make_validation_center();self.make_overview();self.make_ports();self.make_levels();self.make_relations();self.make_registry();self.make_journeys()
         self.make_boundary_evidence();self.make_imports();self.make_evidence();self.make_history();self.make_console()
+        self.workspace=CampaignWorkspace(self,self.campaign_page,self.campaign_history,HERE,python_console())
+        for btn in (self.hub_fast_btn,self.hub_mid_btn,self.hub_deep_btn,self.hub_stop_btn):
+            btn.pack_forget()
         for row in self.manifest['levels']:
             self.level_tree.insert('', 'end',iid=row['id'],values=(row['id'],row['name'],'À exécuter','OUI' if row['required'] else 'NON'))
-        self.footer=self.label(self,'Validation : lecture seule par défaut • E2E métier : opt-in séparé • Redémarrage : confirmation • v5.7.0',
+        self.footer=self.label(self,'Validation : lecture seule par défaut • E2E métier : opt-in séparé • Redémarrage : confirmation',
                                bg=BG,fg=MUTED,font=('Segoe UI',9))
         self.footer.pack(anchor='w',padx=24,pady=(0,9))
         self.after_idle(self.on_main_tab_changed)
 
     def on_main_tab_changed(self,_=None):
         """Show the legacy campaign toolbar only where it is relevant."""
-        first = self.tabs.select() == str(self.tab_validation)
+        show_legacy = (self.main_tabs.select() == str(self.advanced_page)
+                       and self.tabs.select() == str(self.tab_levels))
         for widget,original in zip(self.legacy_panels,self.legacy_pack_options):
             packed = bool(widget.winfo_manager())
-            if first and packed:
+            if not show_legacy and packed:
                 widget.pack_forget()
-            elif not first and not packed:
-                widget.pack(before=self.tabs, **original)
+            elif show_legacy and not packed:
+                widget.pack(before=self.main_tabs, **original)
+
+    def open_advanced(self, tab):
+        self.main_tabs.select(self.advanced_page)
+        self.tabs.select(tab)
 
     def tree(self,parent,columns,widths,stretch=None):
         container=tk.Frame(parent,bg='#fff');container.pack(fill='both',expand=True,padx=13,pady=12)
@@ -297,7 +312,7 @@ class App(tk.Tk):
         apps_toolbar=tk.Frame(self.hub_apps,bg='#fff');apps_toolbar.pack(fill='x',padx=8,pady=(5,0))
         self.button(apps_toolbar,'RETESTER LES APPLICATIONS',lambda:self.hub_begin('rapide'),bg=BRAND_SOFT,fg=INK).pack(side='left')
         self.button(apps_toolbar,'DÉTAIL DE LA SÉLECTION',self.hub_show_app,bg=BRAND_SOFT,fg=INK).pack(side='left',padx=8)
-        self.button(apps_toolbar,'PORTS C0',lambda:self.tabs.select(self.tab_ports),bg=BRAND_SOFT,fg=INK).pack(side='right')
+        self.button(apps_toolbar,'PORTS C0',lambda:self.open_advanced(self.tab_ports),bg=BRAND_SOFT,fg=INK).pack(side='right')
         ap=tk.Frame(self.hub_apps,bg='#fff');ap.pack(fill='both',expand=True,padx=8,pady=5)
         self.hub_apps_tree=ttk.Treeview(ap,columns=('port','status','health','detail'),show='tree headings')
         self.hub_apps_tree.heading('#0',text='Application / service')
@@ -311,7 +326,7 @@ class App(tk.Tk):
         linkbar=tk.Frame(self.hub_links,bg='#fff');linkbar.pack(fill='x',padx=8,pady=5)
         self.button(linkbar,'RETESTER LES CONNEXIONS',lambda:self.hub_begin('rapide'),bg=BRAND_SOFT,fg=INK).pack(side='left')
         self.button(linkbar,'DÉTAIL DE LA LIAISON',self.hub_show_link,bg=BRAND_SOFT,fg=INK).pack(side='left',padx=8)
-        self.button(linkbar,'PARCOURS E2E EXISTANTS',lambda:self.tabs.select(self.tab_journeys),bg=BRAND_SOFT,fg=INK).pack(side='right')
+        self.button(linkbar,'PARCOURS E2E EXISTANTS',lambda:self.open_advanced(self.tab_journeys),bg=BRAND_SOFT,fg=INK).pack(side='right')
         frame=tk.Frame(self.hub_links,bg='#fff');frame.pack(fill='both',expand=True,padx=8,pady=5)
         self.hub_links_tree=ttk.Treeview(frame,columns=('name','source','target','status'),show='headings')
         for col,title,width in (('name','Liaison',330),('source','De',175),('target','Vers',175),('status','Résultat',210)):
@@ -335,7 +350,7 @@ class App(tk.Tk):
         self.hub_causes_tree.bind('<Double-1>',lambda _:self.hub_show_cause())
         levelsbar=tk.Frame(self.hub_levels,bg='#fff');levelsbar.pack(fill='x',padx=8,pady=(5,0))
         self.button(levelsbar,'DÉTAIL DU NIVEAU',self.hub_show_level,bg=BRAND_SOFT,fg=INK).pack(side='left')
-        self.button(levelsbar,'ONGLET NIVEAUX EXISTANT',lambda:self.tabs.select(self.tab_levels),
+        self.button(levelsbar,'ONGLET NIVEAUX EXISTANT',lambda:self.open_advanced(self.tab_levels),
                     bg=BRAND_SOFT,fg=INK).pack(side='right')
         self.hub_levels_tree=self.tree(self.hub_levels,('Niveau','Verdict','Constats à traiter','Intitulé'),
                                        (90,130,140,760),stretch=('Intitulé',))
@@ -604,7 +619,7 @@ class App(tk.Tk):
 
     def hub_ik_preflight(self):
         self.hub_views.select(self.hub_ik)
-        if self.hub_running or self.reboot_running or self.ik_busy or self.running:
+        if self.workspace.running or self.hub_running or self.reboot_running or self.ik_busy or self.running:
             messagebox.showwarning('Interaction Kernel','Une opération est déjà en cours.');return
         world=self.ik_world.get().strip()
         self.ik_busy=True;self.ik_preflight_btn.config(state='disabled');self.ik_run_btn.config(state='disabled')
@@ -666,7 +681,7 @@ class App(tk.Tk):
             messagebox.showerror('Attestation',str(exc))
 
     def hub_ik_run(self):
-        if self.hub_running or self.ports_running or self.reboot_running or self.ik_busy or self.running:
+        if self.workspace.running or self.hub_running or self.ports_running or self.reboot_running or self.ik_busy or self.running:
             messagebox.showwarning('Interaction Kernel','Une autre opération est en cours.');return
         world=self.ik_world.get().strip()
         if not ik_e2e.WORLD_RE.fullmatch(world):
@@ -1186,6 +1201,9 @@ class App(tk.Tk):
                                  fg=INK)
 
     def start_ports(self):
+        if self.workspace.running:
+            messagebox.showwarning('Validation','Une campagne est en cours.')
+            return
         if self.ports_running:return
         if self.hub_running:
             messagebox.showwarning('Ports C0','Validation totale en cours.');return
@@ -1260,6 +1278,9 @@ class App(tk.Tk):
         dialog.grab_set();dialog.focus_set()
 
     def start_reboot(self):
+        if self.workspace.running:
+            messagebox.showwarning('Validation','Une campagne est en cours.')
+            return
         if self.running or self.ports_running or self.reboot_running:return
         if os.name!='nt':
             messagebox.showerror('Redémarrage C0','Le redémarrage est réservé à Windows.');return
@@ -1273,7 +1294,7 @@ class App(tk.Tk):
         self.reboot_action_combo.config(state='disabled')
         self.ports_status.config(text='Redémarrage et attente de disponibilité TCP en cours : voir Journal…',fg=AMBER)
         self.log('C0 : opération '+self.reboot_action.get()+' déclenchée après confirmation explicite.')
-        self.tabs.select(self.tab_ports)
+        self.open_advanced(self.tab_ports)
         def worker():
             output=HERE/'reports'/'Diagnostic-kOA-Digital-Ecosystem'/'reboot-c0'
             folder=output/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
@@ -1307,7 +1328,10 @@ class App(tk.Tk):
         self.start_ports()
 
     def close_checked(self):
-        if self.hub_running:
+        if self.alignment_page.busy:
+            self.alignment_page.cancel.set()
+            messagebox.showwarning('Observation en cours','Annulation demandée. Ferme kOADiag après la fin de l’observation.');return
+        if self.workspace.running or self.hub_running:
             messagebox.showwarning('Validation en cours','Utilise Arrêter la validation, puis ferme kOADiag.');return
         if self.reboot_running:
             messagebox.showwarning('Redémarrage en cours',
@@ -1337,7 +1361,7 @@ class App(tk.Tk):
             f"{sum(stats.get(k,0) for k in ('HTTP_UNVERIFIED','TCP_OPEN_UNVERIFIED'))} non identifiés"),
             fg=RED if stats.get('WRONG_SERVICE',0) else INK)
         self.log('Ports C0 : '+str(self.ports_last_folder))
-        self.tabs.select(self.tab_ports)
+        self.open_advanced(self.tab_ports)
 
     def show_port_detail(self,event=None):
         picked=self.ports_tree.selection()
@@ -1361,7 +1385,7 @@ class App(tk.Tk):
         s=ttk.Scrollbar(container,command=self.console.yview)
         self.console.config(yscrollcommand=s.set)
         self.console.pack(side='left',fill='both',expand=True);s.pack(side='right',fill='y')
-        self.log('Diagnostic du kOA Digital Ecosystem v5.6.0 — Centre de validation prêt.\n')
+        self.log(f'Diagnostic du kOA Digital Ecosystem v{VERSION} prêt.\n')
 
     def log(self,text):
         self.console.insert('end',text if text.endswith('\n') else text+'\n')
@@ -1380,6 +1404,9 @@ class App(tk.Tk):
         if folder:self.audit_dir.set(folder)
 
     def start(self):
+        if self.workspace.running:
+            messagebox.showwarning('Validation','Une campagne est en cours.')
+            return
         if self.running:return
         if self.hub_running:
             messagebox.showwarning('Campagne','Validation totale en cours.');return
@@ -1387,8 +1414,6 @@ class App(tk.Tk):
             messagebox.showwarning('Campagne','Le redémarrage C0 est en cours.');return
         root=Path(self.rootvar.get()).expanduser()
         if not root.is_dir():messagebox.showerror('Racine introuvable','Sélectionne un dossier C:\\mycode existant.');return
-        if self.runtime_local.get() and self.campaignvar.get() != 'validation-integrale':
-            self.campaignvar.set('validation-integrale')
         if self.remote.get() and not self.ack_remote.get():
             messagebox.showwarning('Confirmation requise',
                 'Les GET/HEAD distants nécessitent une autorisation explicite.');return
@@ -1405,9 +1430,6 @@ class App(tk.Tk):
         self.log('\n--- Nouvelle campagne : '+self.campaignvar.get()+' ---')
         cmd=[python_console(),str(HERE/'Diagnostic-kOA-Digital-Ecosystem-CLI.py'),'run',
              self.campaignvar.get(),'--root',str(root)]
-        if self.runtime_local.get():
-            cmd.extend(('--runtime-local','--start-test-stack'))
-            if self.runtime_world.get().strip():cmd+=['--world',self.runtime_world.get().strip()]
         if self.audit_enabled.get():
             cmd.append('--audit')
             if self.audit_dir.get().strip():cmd+=['--audit-root',self.audit_dir.get().strip()]
@@ -1438,7 +1460,13 @@ class App(tk.Tk):
         try:
             while True:
                 kind,value=self.q.get_nowait()
-                if kind=='ik_preflight_done':
+                if kind=='campaign_event':
+                    self.workspace.event(*value)
+                elif kind=='campaign_done':
+                    self.workspace.finished(*value)
+                elif kind=='campaign_error':
+                    self.workspace.finished(error=value)
+                elif kind=='ik_preflight_done':
                     self.ik_busy=False
                     self.ik_preflight_btn.config(state='normal');self.ik_run_btn.config(state='normal')
                     self.ik_last_preflight=value
@@ -1570,7 +1598,7 @@ class App(tk.Tk):
         selected=self.level_tree.selection()
         if not selected:return
         lid=selected[0];self.evidence_level.set(lid);self.render_findings()
-        self.tabs.select(self.tab_evidence)
+        self.open_advanced(self.tab_evidence)
 
     def on_relation(self,_=None):
         selected=self.rel_tree.selection()
@@ -1670,12 +1698,12 @@ class App(tk.Tk):
     def load_selected(self):
         index=self.history_combo.current()
         if index>=0 and hasattr(self,'histories') and index<len(self.histories):
-            self.load_run(self.histories[index][0]);self.tabs.select(self.tab_levels)
+            self.load_run(self.histories[index][0]);self.open_advanced(self.tab_levels)
 
     def load_history_row(self):
         selection=self.history_tree.selection()
         if selection and hasattr(self,'histories'):
-            self.load_run(self.histories[int(selection[0])][0]);self.tabs.select(self.tab_levels)
+            self.load_run(self.histories[int(selection[0])][0]);self.open_advanced(self.tab_levels)
 
 
 if __name__=='__main__':

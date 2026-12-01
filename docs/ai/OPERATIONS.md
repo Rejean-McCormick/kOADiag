@@ -1,6 +1,10 @@
 <!-- kOA Doc Server · Docs IA · lot 04 · proposition non certifiante -->
 # Procédure IA — kOADiag
 
+<!-- koa-docs-validation-2026-11-27 -->
+> **Campagnes de validation (27 novembre 2026).** Consulter le [guide d'exploitation](../EXPLOITATION-CAMPAGNES.md) pour le moteur de campagne, les profils, les rapports et le parcours IK de test.
+<!-- /koa-docs-validation-2026-11-27 -->
+
 **Objet :** Observation native, pas promotion des preuves.
 
 **Source de rédaction :** `kOADiag_Code_snapshot.zip` (capture datée). Ce document ne déclare pas que les commandes ont été exécutées sur le poste local.

@@ -1,0 +1,385 @@
+kOADiag — diagnostic local de développement
+Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.
+Mode: developpement | Verdict: FAIL
+Début: 2026-11-27T00:40:32.257369+00:00 | Fin: 2026-11-27T00:47:34.722189+00:00
+
+[PASS] native-doc-tests — Doc Server — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 92, "skipped": 2, "passed": 90}
+
+[PASS] native-doc-sources — Doc Server — Résolution du catalogue courant
+Résolution du catalogue courant; aucun total historique imposé.
+Comptes: {"sources": 87, "languages": 12, "missing": 0}
+Observations: {"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": [], "missing_languages": [], "policy_source": "C0-local"}
+
+[PASS] native-c0-inventory — C0 — Synchronisation de l’inventaire courant
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-observatory — GF Observatory — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 51, "skipped": 1, "passed": 50}
+
+[PASS] native-gf-albanian — GF Albanian — CI légère propriétaire (sans compilation GF)
+Validation propriétaire terminée.
+Comptes: {}
+
+[ERROR] native-gf-wordbench — GF Wordbench — Tests pytest documentés
+Le processus isolé ou son rapport est indisponible.
+--- extrait final de la sortie locale ---
+..........F..F.FF.....F................................................. [  1%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+..............................................F......................... [  8%]
+........................................................................ [  9%]
+
+--- fin de l’extrait ---
+
+[PASS] native-defluens-console — Defluens — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[FAIL] native-dik — diK — Tests pytest documentés
+La validation propriétaire a signalé un écart.
+Comptes: {"failed": 18, "passed": 339, "skipped": 2}
+--- extrait final de la sortie locale ---
+re processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp4xfbbcyo\\EncyK\\30_working\\lexical\\harvester\\dik-enrichment-v1\\enrichment.sqlite3'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stderr call -----------------------------
+[diK V5.7] en: 1 observations eligibles
+[diK V5.7] en: 1 / 1
+[diK V5.7] fr: 2 observations eligibles
+[diK V5.7] fr: 2 / 2
+[diK V5.7] es: 0 observations eligibles
+[diK V5.7] de: 0 observations eligibles
+[diK V5.7] nl: 0 observations eligibles
+[diK V5.7] sv: 0 observations eligibles
+[diK V5.7] da: 0 observations eligibles
+[diK V5.7] no: 0 observations eligibles
+[diK V5.7] nn: 0 observations eligibles
+[diK V5.7] fi: 0 observations eligibles
+[diK V5.7] et: 0 observations eligibles
+[diK V5.7] af: 0 observations eligibles
+[diK V5.7] it: 0 observations eligibles
+[diK V5.7] pt: 0 observations eligibles
+__________ TestV58.test_upstream_fingerprint_or_publication_refused ___________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp788jbqqh', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x0000025D79F40D50>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp788jbqqh\\EncyK\\30_working\\lexical\\harvester\\dik-enrichment-v1\\enrichment.sqlite3'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp788jbqqh\\EncyK\\30_working\\lexical\\harvester\\dik-enrichment-v1\\enrichment.sqlite3'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp788jbqqh\\EncyK\\30_working\\lexical\\harvester\\dik-enrichment-v1\\enrichment.sqlite3'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stderr call -----------------------------
+[diK V5.7] en: 1 observations eligibles
+[diK V5.7] en: 1 / 1
+[diK V5.7] fr: 2 observations eligibles
+[diK V5.7] fr: 2 / 2
+[diK V5.7] es: 0 observations eligibles
+[diK V5.7] de: 0 observations eligibles
+[diK V5.7] nl: 0 observations eligibles
+[diK V5.7] sv: 0 observations eligibles
+[diK V5.7] da: 0 observations eligibles
+[diK V5.7] no: 0 observations eligibles
+[diK V5.7] nn: 0 observations eligibles
+[diK V5.7] fi: 0 observations eligibles
+[diK V5.7] et: 0 observations eligibles
+[diK V5.7] af: 0 observations eligibles
+[diK V5.7] it: 0 observations eligibles
+[diK V5.7] pt: 0 observations eligibles
+=========================== short test summary info ===========================
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_build_all_no_invention_lookup_idempotent
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_export_is_tiny_and_no_private_paths_or_words
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_failclosed_schema_output_and_lang
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_plan_exact_fourteen_no_alias_and_no_changes
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_resume_partial_and_source_provenance
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_source_change_refused
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_stat_missing_blocks_incomplete_false_success
+FAILED tests/test_local_lexical_library_v57.py::TestLocalLexicalLibrary::test_wrong_version_or_symlink_refused
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_contract_change_ambiguous_or_foreign_binding_refused
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_lookup_strict_line_anchor_and_homograph
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_no_v57_database_write
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_preflight_all_languages_before_writes
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_read_only_plan_and_binding_idempotence
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_report_without_words_paths_and_no_massive_copy
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_review_queue_counts_must_match
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_sense_payload_wrong_source_family_refused
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_unapproved_source_status_is_not_promoted
+FAILED tests/test_semantic_evidence_bridge_v58.py::TestV58::test_upstream_fingerprint_or_publication_refused
+18 failed, 339 passed, 2 skipped, 11 subtests passed in 68.96s (0:01:08)
+
+--- fin de l’extrait ---
+
+[PASS] native-phrase-ops — Phrase Ops — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[BLOCKED] native-semantik-phrase — SemantiK Architect — Tests pytest documentés
+Dépendance Python ou environnement de test indisponible.
+Comptes: {}
+--- extrait final de la sortie locale ---
+C:\mycode\SemantiK_Architect\SemantiK_Architect\.venv\Scripts\python.exe: No module named pytest
+
+--- fin de l’extrait ---
+
+[BLOCKED] native-runtime-orchestrator — Runtime Orchestrator — Tests pytest documentés
+Dépendance Python ou environnement de test indisponible.
+Comptes: {}
+--- extrait final de la sortie locale ---
+C:\mycode\SemantiK_Architect\SemantiK_Runtime_Orchestrator\.venv\Scripts\python.exe: No module named pytest
+
+--- fin de l’extrait ---
+
+[FAIL] native-spek — Spek — Suite unittest courante
+La validation propriétaire a signalé un écart.
+Comptes: {"tests": 242, "errors": 12, "skipped": 3, "passed": 227}
+--- extrait final de la sortie locale ---
+ed 'pytest'
+
+
+======================================================================
+ERROR: test_editorial_lock (unittest.loader._FailedTest.test_editorial_lock)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_editorial_lock
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_editorial_lock.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_inspector_v03 (unittest.loader._FailedTest.test_inspector_v03)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_inspector_v03
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_inspector_v03.py", line 5, in <module>
+    from bs4 import BeautifulSoup
+ModuleNotFoundError: No module named 'bs4'
+
+
+======================================================================
+ERROR: test_lexical_boundary_v09 (unittest.loader._FailedTest.test_lexical_boundary_v09)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lexical_boundary_v09
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_lexical_boundary_v09.py", line 3, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_local_kristals_lookup (unittest.loader._FailedTest.test_local_kristals_lookup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_local_kristals_lookup
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_local_kristals_lookup.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_semantik_execution (unittest.loader._FailedTest.test_semantik_execution)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_semantik_execution
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_semantik_execution.py", line 8, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_semantik_transfer (unittest.loader._FailedTest.test_semantik_transfer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_semantik_transfer
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_semantik_transfer.py", line 6, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_slot_dialogue (unittest.loader._FailedTest.test_slot_dialogue)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_slot_dialogue
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_slot_dialogue.py", line 8, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_slug_normalization (unittest.loader._FailedTest.test_slug_normalization)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_slug_normalization
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_slug_normalization.py", line 5, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_startup_dependency_preflight (unittest.loader._FailedTest.test_startup_dependency_preflight)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_startup_dependency_preflight
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_startup_dependency_preflight.py", line 6, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 242 tests in 18.103s
+
+FAILED (errors=12, skipped=3)
+IMPORTED: 2 phrase bindings (fixture only) → C:\Users\rejea\AppData\Local\Temp\tmpd_i08cc7\import.json
+VERIFIED: 10 files · demonstration
+BUILD: demonstration · 10 artifacts · fr,en,it · C:\Users\rejea\AppData\Local\Temp\tmptv7y_gua\site
+VERIFIED: 10 files · demonstration
+VERIFIED: 13 files · demonstration
+BUILD: demonstration · 13 artifacts · fr,en,it · C:\Users\rejea\AppData\Local\Temp\tmpq13dlylx\site
+VERIFIED: 13 files · demonstration
+
+--- fin de l’extrait ---
+
+[PASS] native-kristal-v11 — Kristal — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 48, "passed": 48}
+
+[BLOCKED] native-compendium-pending — Compendium — Validation exécutable du Compendium
+Procédure documentaire disponible, aucun validateur exécutable complet vérifié. Pas de contrôle de hachage ajouté.
+
+[BLOCKED] native-gf-real-pending — GF Wordbench — Compilation GF et scénarios réels
+Raccorder le lanceur propriétaire de compilation/scénarios après revue du code, des prérequis GF et des écritures. Les tests Python ne prouvent pas la qualification linguistique.
+
+[BLOCKED] native-multilingual-e2e-pending — SemantiK Architect — Chaîne Kristal → diK → SA → GF → Spek
+Parcours officiel de bout en bout, runtime de test et autorisation éditoriale non établis. Aucun faux PASS.
+

@@ -1,0 +1,21 @@
+{
+  "schema": "koa.diag.native-validation-evidence/1",
+  "step_id": "native-c0-audit",
+  "owner": "C0",
+  "mode": "intermediaire",
+  "started_at_utc": "2026-11-27T00:30:15.727841+00:00",
+  "ended_at_utc": "2026-11-27T00:30:15.899533+00:00",
+  "registry_sha256": "766b9999e688260fea907e36b0b82ec9cb191f88ee3ee10313d084f445b98043",
+  "entrypoint": "scripts/validate_documentation_audit.py",
+  "entrypoint_sha256": "cb3be823fc2902bb40140b630232340ecf5fbbfbfc7960a43c979efde5f00a14",
+  "arguments": [
+    "scripts/validate_documentation_audit.py"
+  ],
+  "release_manifest_sha256": null,
+  "result": {
+    "verdict": "PASS",
+    "detail": "Validation propriétaire terminée.",
+    "source": "execution",
+    "exit_code": 0
+  }
+}

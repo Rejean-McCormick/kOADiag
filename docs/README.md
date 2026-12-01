@@ -1,5 +1,9 @@
 # kOADiag Documentation (English)
 
+<!-- koa-docs-validation-2026-11-27 -->
+> **Campagnes de validation (27 novembre 2026).** Consulter le [guide d'exploitation](EXPLOITATION-CAMPAGNES.md) pour le moteur de campagne, les profils, les rapports et le parcours IK de test.
+<!-- /koa-docs-validation-2026-11-27 -->
+
 This is the current **English reading path** for the kOADiag 5.7.0 snapshot. The original versioned French release notes, validation reports, historical evidence and provenance files remain untouched. No documentation update is itself a diagnostic run, security audit or maturity qualification.
 
 1. [Install and configure safely](en/INSTALLATION.md)

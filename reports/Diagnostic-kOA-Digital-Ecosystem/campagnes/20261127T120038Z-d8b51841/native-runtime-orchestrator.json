@@ -1,0 +1,23 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-runtime-orchestrator",
+  "owner": "Runtime Orchestrator",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T12:01:28.847756+00:00",
+  "ended_at_utc": "2026-11-27T12:01:29.900832+00:00",
+  "cwd": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator",
+  "python_executable": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "result": {
+    "verdict": "FAIL",
+    "detail": "La validation propriétaire a signalé un écart.",
+    "source": "execution",
+    "exit_code": 2,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T120038Z-d8b51841\\native-runtime-orchestrator.log"
+}

@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+GF test executable: C:\mycode\Grammatical-Framework\gf-3.12-windows\gf.exe
+GF test RGL root: C:\mycode\Grammatical-Framework\gf-rgl
+rootdir: C:\mycode\Grammatical-Framework\GF_Wordbench
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 4962 items / 4950 deselected / 12 selected
+
+tests\integration\gf\test_artifact_observation.py s                      [  8%]
+tests\integration\gf\test_compile_failure.py .                           [ 16%]
+tests\integration\gf\test_compile_success.py F                           [ 25%]
+tests\integration\gf\test_paths_with_spaces.py .                         [ 33%]
+tests\integration\gf\test_pgf_build.py ss                                [ 50%]
+tests\integration\gf\test_scenario_execution.py ss                       [ 66%]
+tests\integration\gf\test_unicode.py .F                                  [ 83%]
+tests\integration\gf\test_version_probe.py ..                            [100%]
+
+================================== FAILURES ===================================
+________ test_real_gf_compiles_valid_module_and_records_fresh_artifact ________
+tests\integration\gf\test_compile_success.py:164: in test_real_gf_compiles_valid_module_and_records_fresh_artifact
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = ProcessResult(operation_id='compile-success', operation_kind=<ProcessOperationKind.COMPILE: 'compile'>, executable=Win...artifacts/gfo/CompileSuccessEng.gfo'), role='gfo', required=True, exists=False, kind_matches=False, size_bytes=None),)).exit_code
+_ test_real_gf_preserves_linguistic_unicode_through_scenario_and_normalization _
+tests\integration\gf\test_unicode.py:394: in test_real_gf_preserves_linguistic_unicode_through_scenario_and_normalization
+    assert markers.valid is True
+E   AssertionError: assert False is True
+E    +  where False = MarkerValidationResult(expected_section_ids=('unicode-roundtrip',), events=(), sections=(ScenarioSectionResult(id='uni...st-of-rejea/pytest-400/test_real_gf_preserves_linguis0/preuves-entrée-sortie/δοκιμή-日本語/raw/résultat-unicode.out.txt')).valid
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\gf\test_artifact_observation.py:51: real GF is not configured; set one of: GF_WORDBENCH_GF_EXECUTABLE, GF_WORDBENCH_GF_EXE
+SKIPPED [2] tests\integration\gf\test_pgf_build.py:27: real GF integration requires GF_WORDBENCH_TEST_GF or gf on PATH
+SKIPPED [2] tests\integration\gf\test_scenario_execution.py:54: A real GF executable is required; set GF_WORDBENCH_GF_EXECUTABLE or place gf on PATH.
+FAILED tests/integration/gf/test_compile_success.py::test_real_gf_compiles_valid_module_and_records_fresh_artifact
+FAILED tests/integration/gf/test_unicode.py::test_real_gf_preserves_linguistic_unicode_through_scenario_and_normalization
+=========== 2 failed, 5 passed, 5 skipped, 4950 deselected in 8.74s ===========

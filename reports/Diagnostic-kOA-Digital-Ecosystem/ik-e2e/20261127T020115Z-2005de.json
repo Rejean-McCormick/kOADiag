@@ -1,0 +1,28 @@
+{
+  "schema": "koa.diag.ik.e2e.v1",
+  "type": "transaction",
+  "world_key": "fp-electromecanique-informatique",
+  "started_at_utc": "2026-11-27T02:00:51.916347+00:00",
+  "completed_at_utc": "2026-11-27T02:01:15.082570+00:00",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "pass_marker_observed": true,
+  "observations": {
+    "status": "METADONNEES_PRESENTES",
+    "raw_sha256": "7ad26484de12d564a2b3ab91c08889e87e2777406eed7356ffd7c5253ddeaf9e",
+    "correlation_sha256_prefix": "c58f39791cd5f301",
+    "decision_status": "accepted",
+    "impact_status": "succeeded",
+    "timestamps_utc": {
+      "decision_sent": "2026-11-27T02:00:58.772194+00:00",
+      "decision_received": "2026-11-27T02:00:59.362000+00:00",
+      "decision_response": "2026-11-27T02:00:59.470000+00:00",
+      "impact_sent": "2026-11-27T02:01:00.143000+00:00",
+      "impact_received": "2026-11-27T02:01:00.286088+00:00",
+      "impact_response": "2026-11-27T02:01:00.291018+00:00"
+    }
+  },
+  "official_script_sha256": "ac406471f48b35782adb24fed0f8e0c9f9d859e37409f3d046a4966e1faf08b5",
+  "details": "Test officiel terminé, marqueur PASS vérifié",
+  "source": "koadiag"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-runtime-orchestrator",
+  "owner": "Runtime Orchestrator",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T20:49:12.554693+00:00",
+  "ended_at_utc": "2026-11-27T20:49:20.036679+00:00",
+  "cwd": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator",
+  "python_executable": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator\\.venv\\Scripts\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-q",
+    "-ra"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 49
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-runtime-orchestrator.log"
+}

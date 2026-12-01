@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:koa:alignment:audit-candidate:v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "koa.alignment.audit-candidate.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{12}$"
+    },
+    "inventory_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "coverage": {
+      "const": "PARTIAL"
+    },
+    "qualification": {
+      "const": "NOT_EVALUATED"
+    },
+    "classification": {
+      "const": "PRIVATE"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "repositories": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "edges": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "potential_impacts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "statuses": {
+          "type": "object",
+          "properties": {
+            "ALIGNED": {
+              "const": 0
+            },
+            "REVALIDATE": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "MISALIGNED": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "BLOCKED": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "UNKNOWN": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "NOT_APPLICABLE": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "ALIGNED",
+            "REVALIDATE",
+            "MISALIGNED",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "repositories",
+        "edges",
+        "changed",
+        "potential_impacts",
+        "statuses"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format",
+    "run_id",
+    "inventory_sha256",
+    "report_sha256",
+    "coverage",
+    "qualification",
+    "classification",
+    "counts"
+  ],
+  "additionalProperties": false
+}

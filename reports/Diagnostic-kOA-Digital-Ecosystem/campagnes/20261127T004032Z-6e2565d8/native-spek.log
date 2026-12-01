@@ -1,0 +1,434 @@
+test_ai_proposals_127 (unittest.loader._FailedTest.test_ai_proposals_127) ... ERROR
+test_ai_cannot_claim_semantik_runtime_or_qualification (test_bridge_v04.StandaloneBridge.test_ai_cannot_claim_semantik_runtime_or_qualification) ... ok
+test_ai_review_requires_explicit_reference (test_bridge_v04.StandaloneBridge.test_ai_review_requires_explicit_reference) ... ok
+test_cli_roundtrip_konstellation_and_ai_without_services (test_bridge_v04.StandaloneBridge.test_cli_roundtrip_konstellation_and_ai_without_services) ... ok
+test_dataset_mismatch_refused (test_bridge_v04.StandaloneBridge.test_dataset_mismatch_refused) ... ok
+test_external_source_binding_hash_refused (test_bridge_v04.StandaloneBridge.test_external_source_binding_hash_refused) ... ok
+test_generic_exchange_not_konstellation_dependent (test_bridge_v04.StandaloneBridge.test_generic_exchange_not_konstellation_dependent) ... ok
+test_import_does_not_overwrite_existing_semantik_phrase (test_bridge_v04.StandaloneBridge.test_import_does_not_overwrite_existing_semantik_phrase) ... ok
+test_incomplete_result_refused (test_bridge_v04.StandaloneBridge.test_incomplete_result_refused) ... ok
+test_konstellation_bridge_builds_with_scope_and_pins (test_bridge_v04.StandaloneBridge.test_konstellation_bridge_builds_with_scope_and_pins) ... ok
+test_konstellation_resultset_has_real_0_2_schema (test_bridge_v04.StandaloneBridge.test_konstellation_resultset_has_real_0_2_schema) ... skipped 'jsonschema not installed for optional upstream contract validation'
+test_mapped_claims_required_all (test_bridge_v04.StandaloneBridge.test_mapped_claims_required_all) ... ok
+test_missing_assertion_and_unpinned_mutation_refused (test_bridge_v04.StandaloneBridge.test_missing_assertion_and_unpinned_mutation_refused) ... ok
+test_navigation_javascript_rejected_and_escaped (test_bridge_v04.StandaloneBridge.test_navigation_javascript_rejected_and_escaped) ... ok
+test_no_external_authority_escalation (test_bridge_v04.StandaloneBridge.test_no_external_authority_escalation) ... ok
+test_other_system_requires_local_preview_export (test_bridge_v04.StandaloneBridge.test_other_system_requires_local_preview_export) ... ok
+test_policy_mismatch_refused (test_bridge_v04.StandaloneBridge.test_policy_mismatch_refused) ... ok
+test_unambiguous_ai_import (test_bridge_v04.StandaloneBridge.test_unambiguous_ai_import) ... ok
+test_argument_requires_evidence (test_compiler.Validations.test_argument_requires_evidence) ... ok
+test_bad_kind_fails (test_compiler.Validations.test_bad_kind_fails) ... ok
+test_demo_production_blocked (test_compiler.Validations.test_demo_production_blocked) ... ok
+test_duplicate_id_fails (test_compiler.Validations.test_duplicate_id_fails) ... ok
+test_html_is_escaped (test_compiler.Validations.test_html_is_escaped) ... ok
+test_import_semantik_stays_fixture (test_compiler.Validations.test_import_semantik_stays_fixture) ... ok
+test_kristal_identity_reference_mismatch_blocked (test_compiler.Validations.test_kristal_identity_reference_mismatch_blocked) ... ok
+test_missing_evidence_fails (test_compiler.Validations.test_missing_evidence_fails) ... ok
+test_missing_language_fails (test_compiler.Validations.test_missing_language_fails) ... ok
+test_output_integrity_and_fail_closed_demo_publication (test_compiler.Validations.test_output_integrity_and_fail_closed_demo_publication) ... ok
+test_tex_escaping (test_compiler.Validations.test_tex_escaping) ... ok
+test_three_layouts_three_languages (test_compiler.Validations.test_three_layouts_three_languages) ... ok
+test_unlinked_evidence_fails (test_compiler.Validations.test_unlinked_evidence_fails) ... ok
+test_build_complete_html_pages_and_verify (test_construire_pages_kristals.CollectionCase.test_build_complete_html_pages_and_verify) ... ok
+test_different_build_paths_do_not_change_file_hashes (test_construire_pages_kristals.CollectionCase.test_different_build_paths_do_not_change_file_hashes) ... ok
+test_duplicate_page_rejected_before_runner (test_construire_pages_kristals.CollectionCase.test_duplicate_page_rejected_before_runner) ... ok
+test_empty_plan_rejected (test_construire_pages_kristals.CollectionCase.test_empty_plan_rejected) ... ok
+test_failed_second_page_has_no_final_site (test_construire_pages_kristals.CollectionCase.test_failed_second_page_has_no_final_site) ... ok
+test_invalid_issuer_rejected (test_construire_pages_kristals.CollectionCase.test_invalid_issuer_rejected) ... ok
+test_reject_git_output (test_construire_pages_kristals.CollectionCase.test_reject_git_output) ... ok
+test_reject_script_in_spek_html (test_construire_pages_kristals.CollectionCase.test_reject_script_in_spek_html) ... ok
+test_replacing_manifest_status_detected (test_construire_pages_kristals.CollectionCase.test_replacing_manifest_status_detected) ... ok
+test_second_build_requires_new_destination (test_construire_pages_kristals.CollectionCase.test_second_build_requires_new_destination) ... ok
+test_site_handoff_has_no_private_source_paths (test_construire_pages_kristals.CollectionCase.test_site_handoff_has_no_private_source_paths) ... ok
+test_tampered_html_rejected (test_construire_pages_kristals.CollectionCase.test_tampered_html_rejected) ... ok
+test_unexpected_file_rejected (test_construire_pages_kristals.CollectionCase.test_unexpected_file_rejected) ... ok
+test_unsafe_slug_and_html_title_rejected (test_construire_pages_kristals.CollectionCase.test_unsafe_slug_and_html_title_rejected) ... ok
+test_unsupported_language_rejected (test_construire_pages_kristals.CollectionCase.test_unsupported_language_rejected) ... ok
+test_zip_contains_only_verified_static_site (test_construire_pages_kristals.CollectionCase.test_zip_contains_only_verified_static_site) ... ok
+test_dik_federation_preflight (unittest.loader._FailedTest.test_dik_federation_preflight) ... ERROR
+test_discourse_models (unittest.loader._FailedTest.test_discourse_models) ... ERROR
+test_editorial_lock (unittest.loader._FailedTest.test_editorial_lock) ... ERROR
+test_eight_original_layouts_retained_alongside_specialized_layouts (test_education_v05.EducationalInteroperability.test_eight_original_layouts_retained_alongside_specialized_layouts) ... ok
+test_ekole_five_layouts_three_languages_and_identity (test_education_v05.EducationalInteroperability.test_ekole_five_layouts_three_languages_and_identity) ... ok
+test_end_to_end_pdf_and_document_integrity (test_education_v05.EducationalInteroperability.test_end_to_end_pdf_and_document_integrity) ... ok
+test_kompose_is_not_ekole_and_not_session (test_education_v05.EducationalInteroperability.test_kompose_is_not_ekole_and_not_session) ... ok
+test_missing_source_identity_is_refused (test_education_v05.EducationalInteroperability.test_missing_source_identity_is_refused) ... ok
+test_no_arbitrary_phrase_fields (test_education_v05.EducationalInteroperability.test_no_arbitrary_phrase_fields) ... ok
+test_no_teacher_evidence_locator (test_education_v05.EducationalInteroperability.test_no_teacher_evidence_locator) ... ok
+test_no_unreferenced_realizations (test_education_v05.EducationalInteroperability.test_no_unreferenced_realizations) ... ok
+test_raw_ekole_teacher_material_rejected (test_education_v05.EducationalInteroperability.test_raw_ekole_teacher_material_rejected) ... ok
+test_raw_kompose_session_rejected (test_education_v05.EducationalInteroperability.test_raw_kompose_session_rejected) ... ok
+test_reject_incomplete_or_unapproved_export (test_education_v05.EducationalInteroperability.test_reject_incomplete_or_unapproved_export) ... ok
+test_reject_private_classification (test_education_v05.EducationalInteroperability.test_reject_private_classification) ... ok
+test_reject_unqualified_public_excerpt (test_education_v05.EducationalInteroperability.test_reject_unqualified_public_excerpt) ... ok
+test_unapproved_public_fragment_cannot_produce_production (test_education_v05.EducationalInteroperability.test_unapproved_public_fragment_cannot_produce_production) ... ok
+test_wrong_kompose_scope (test_education_v05.EducationalInteroperability.test_wrong_kompose_scope) ... ok
+test_inspector_v03 (unittest.loader._FailedTest.test_inspector_v03) ... ERROR
+test_installer_agriculture_cumulatif (unittest.loader.ModuleSkipped.test_installer_agriculture_cumulatif) ... skipped "Test de l'installateur v0.4 : exécuter depuis le ZIP extrait"
+test_candidate_never_published_by_reader (test_konstellation_multilingual.ContractTests.test_candidate_never_published_by_reader) ... ok
+test_locale_without_fixed_supported_languages (test_konstellation_multilingual.ContractTests.test_locale_without_fixed_supported_languages) ... ok
+test_reject_duplicate_identity (test_konstellation_multilingual.ContractTests.test_reject_duplicate_identity) ... ok
+test_explicit_mapping_and_review_required (test_konstellation_multilingual.SpekAdapterTests.test_explicit_mapping_and_review_required) ... ok
+test_lexical_boundary_v09 (unittest.loader._FailedTest.test_lexical_boundary_v09) ... ERROR
+test_local_kristals_lookup (unittest.loader._FailedTest.test_local_kristals_lookup) ... ERROR
+test_inventory_exact_registry_before_templates (test_orchestrer_registre_spek.RegistryCases.test_inventory_exact_registry_before_templates) ... ok
+test_omit_requires_reason (test_orchestrer_registre_spek.RegistryCases.test_omit_requires_reason) ... ok
+test_ready_private_only_with_explicit_matches (test_orchestrer_registre_spek.RegistryCases.test_ready_private_only_with_explicit_matches) ... ok
+test_recipe_scaffold_uses_19_catalog_not_rhetorical_definitions (test_orchestrer_registre_spek.RegistryCases.test_recipe_scaffold_uses_19_catalog_not_rhetorical_definitions) ... ok
+test_refuses_implicit_identity_matching (test_orchestrer_registre_spek.RegistryCases.test_refuses_implicit_identity_matching) ... ok
+test_refuses_inference_enabled (test_orchestrer_registre_spek.RegistryCases.test_refuses_inference_enabled) ... ok
+test_refuses_preview_overwrite_or_under_repo (test_orchestrer_registre_spek.RegistryCases.test_refuses_preview_overwrite_or_under_repo) ... ok
+test_refuses_source_read_path_traversal (test_orchestrer_registre_spek.RegistryCases.test_refuses_source_read_path_traversal) ... ok
+test_rejects_changed_proposal_registry (test_orchestrer_registre_spek.RegistryCases.test_rejects_changed_proposal_registry) ... ok
+test_rejects_false_assertion_binding (test_orchestrer_registre_spek.RegistryCases.test_rejects_false_assertion_binding) ... ok
+test_rejects_hidden_leaf_or_double_bind (test_orchestrer_registre_spek.RegistryCases.test_rejects_hidden_leaf_or_double_bind) ... ok
+test_rejects_instance_change_even_with_same_template_ids (test_orchestrer_registre_spek.RegistryCases.test_rejects_instance_change_even_with_same_template_ids) ... ok
+test_rejects_source_snapshot_mismatch_even_if_file_hash_matches (test_orchestrer_registre_spek.RegistryCases.test_rejects_source_snapshot_mismatch_even_if_file_hash_matches) ... ok
+test_rejects_template_combination_changed (test_orchestrer_registre_spek.RegistryCases.test_rejects_template_combination_changed) ... ok
+test_rejects_unlinked_or_different_source_graph (test_orchestrer_registre_spek.RegistryCases.test_rejects_unlinked_or_different_source_graph) ... ok
+test_rejects_unreviewed_revision_of_source (test_orchestrer_registre_spek.RegistryCases.test_rejects_unreviewed_revision_of_source) ... ok
+test_scaffold_never_selects_fact_or_assigns_template_execution (test_orchestrer_registre_spek.RegistryCases.test_scaffold_never_selects_fact_or_assigns_template_execution) ... ok
+test_export_exact_18_sources_to_existing_spek_template_contract (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_export_exact_18_sources_to_existing_spek_template_contract) ... ok
+test_no_internal_mutation_and_doctor_does_not_claim_agriculture (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_no_internal_mutation_and_doctor_does_not_claim_agriculture) ... ok
+test_preview_does_not_appear_inside_spek_root (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_preview_does_not_appear_inside_spek_root) ... ok
+test_real_structure_builds_and_verifies_with_synthetic_test_data (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_real_structure_builds_and_verifies_with_synthetic_test_data) ... ok
+test_refuses_existing_or_git_destination (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_refuses_existing_or_git_destination) ... ok
+test_refuses_source_change (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_refuses_source_change) ... ok
+test_refuses_unknown_selected_assertion (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_refuses_unknown_selected_assertion) ... ok
+test_tamper_detection (test_pilote_agriculture_sol.PilotSourcePreviewTests.test_tamper_detection) ... ok
+test_exact_lexical_requirements_with_no_fake_identity (test_pont_dik_semantik.NativeDiKBridgeTests.test_exact_lexical_requirements_with_no_fake_identity) ... ok
+test_fake_dik_directory_not_accepted (test_pont_dik_semantik.NativeDiKBridgeTests.test_fake_dik_directory_not_accepted) ... ok
+test_missing_dik_does_not_claim_coverage (test_pont_dik_semantik.NativeDiKBridgeTests.test_missing_dik_does_not_claim_coverage) ... ok
+test_native_real_dik_if_snapshot_configured (test_pont_dik_semantik.NativeDiKBridgeTests.test_native_real_dik_if_snapshot_configured) ... skipped 'Le test natif diK complet nécessite SPEK_TEST_REAL_DIK_ROOT'
+test_nonagricultural_reference_fails (test_pont_dik_semantik.NativeDiKBridgeTests.test_nonagricultural_reference_fails) ... ok
+test_accepts_optional_nested_root (test_pont_gf_wordbench_agriculture.FrenchPilotTests.test_accepts_optional_nested_root) ... ok
+test_missing_rgl_prevents_readiness (test_pont_gf_wordbench_agriculture.FrenchPilotTests.test_missing_rgl_prevents_readiness) ... ok
+test_native_preflight_failure_is_explicit (test_pont_gf_wordbench_agriculture.FrenchPilotTests.test_native_preflight_failure_is_explicit) ... ok
+test_no_promotion_of_defluens_pilot (test_pont_gf_wordbench_agriculture.FrenchPilotTests.test_no_promotion_of_defluens_pilot) ... ok
+test_requirements_cannot_pass_if_references_unverified (test_pont_gf_wordbench_agriculture.FrenchPilotTests.test_requirements_cannot_pass_if_references_unverified) ... ok
+test_unsupported_scenario_is_refused_before_gf (test_pont_gf_wordbench_agriculture.FrenchPilotTests.test_unsupported_scenario_is_refused_before_gf) ... ok
+test_accept_new_private_target (test_realiser_composition_semantik.FileSecurity.test_accept_new_private_target) ... ok
+test_file_checks (test_realiser_composition_semantik.FileSecurity.test_file_checks) ... ok
+test_reject_existing_or_inside_repo (test_realiser_composition_semantik.FileSecurity.test_reject_existing_or_inside_repo) ... ok
+test_reject_git_worktree (test_realiser_composition_semantik.FileSecurity.test_reject_git_worktree) ... ok
+test_symlink_path_rejected (test_realiser_composition_semantik.FileSecurity.test_symlink_path_rejected) ... ok
+test_mismatched_profile_blocks_before_subprocess (test_realiser_composition_semantik.Workflow.test_mismatched_profile_blocks_before_subprocess) ... ok
+test_mismatched_runtime_blocks_before_subprocess (test_realiser_composition_semantik.Workflow.test_mismatched_runtime_blocks_before_subprocess) ... ok
+test_mocked_sa_failure_writes_no_preview (test_realiser_composition_semantik.Workflow.test_mocked_sa_failure_writes_no_preview) ... ok
+test_mocked_sa_success_transmits_gf_environment (test_realiser_composition_semantik.Workflow.test_mocked_sa_success_transmits_gf_environment) ... ok
+test_wrong_lock_language_blocks (test_realiser_composition_semantik.Workflow.test_wrong_lock_language_blocks) ... ok
+test_argument_three_proofs (test_recursive_composition.RecursiveCompositionTests.test_argument_three_proofs) ... ok
+test_compact_output_preserves_qualifications (test_recursive_composition.RecursiveCompositionTests.test_compact_output_preserves_qualifications) ... ok
+test_comparison_responsive_and_ordered (test_recursive_composition.RecursiveCompositionTests.test_comparison_responsive_and_ordered) ... ok
+test_cycle_detected_on_bound_child (test_recursive_composition.RecursiveCompositionTests.test_cycle_detected_on_bound_child) ... ok
+test_fractal_two_arguments_six_proofs (test_recursive_composition.RecursiveCompositionTests.test_fractal_two_arguments_six_proofs) ... ok
+test_html_escapes_input (test_recursive_composition.RecursiveCompositionTests.test_html_escapes_input) ... ok
+test_idempotent_ast_and_render (test_recursive_composition.RecursiveCompositionTests.test_idempotent_ast_and_render) ... ok
+test_invalid_version_no_fallback (test_recursive_composition.RecursiveCompositionTests.test_invalid_version_no_fallback) ... ok
+test_language_and_shape_explicit (test_recursive_composition.RecursiveCompositionTests.test_language_and_shape_explicit) ... ok
+test_missing_realization_and_language (test_recursive_composition.RecursiveCompositionTests.test_missing_realization_and_language) ... ok
+test_missing_repeat_instance (test_recursive_composition.RecursiveCompositionTests.test_missing_repeat_instance) ... ok
+test_missing_required_qualification_refused (test_recursive_composition.RecursiveCompositionTests.test_missing_required_qualification_refused) ... ok
+test_no_implicit_duplicate_phrasing (test_recursive_composition.RecursiveCompositionTests.test_no_implicit_duplicate_phrasing) ... ok
+test_no_inference_from_ambiguous_kind (test_recursive_composition.RecursiveCompositionTests.test_no_inference_from_ambiguous_kind) ... ok
+test_no_join_mode_inline (test_recursive_composition.RecursiveCompositionTests.test_no_join_mode_inline) ... ok
+test_no_upgrade_to_approval (test_recursive_composition.RecursiveCompositionTests.test_no_upgrade_to_approval) ... ok
+test_preview_writes_only_private_readers (test_recursive_composition.RecursiveCompositionTests.test_preview_writes_only_private_readers) ... ok
+test_reject_unexpected_values (test_recursive_composition.RecursiveCompositionTests.test_reject_unexpected_values) ... ok
+test_repeat_ref_mismatch (test_recursive_composition.RecursiveCompositionTests.test_repeat_ref_mismatch) ... ok
+test_semantik_question_force_refusal (test_recursive_composition.RecursiveCompositionTests.test_semantik_question_force_refusal) ... ok
+test_semantik_request_does_not_change_obligations (test_recursive_composition.RecursiveCompositionTests.test_semantik_request_does_not_change_obligations) ... ok
+test_sensitive_data_not_displayed (test_recursive_composition.RecursiveCompositionTests.test_sensitive_data_not_displayed) ... ok
+test_templates_categories (test_recursive_composition.RecursiveCompositionTests.test_templates_categories) ... ok
+test_unapproved_request_cannot_be_implied (test_recursive_composition.RecursiveCompositionTests.test_unapproved_request_cannot_be_implied) ... ok
+test_build_outputs_shared_document_sidecars (test_render_v02.RenderFidelity.test_build_outputs_shared_document_sidecars) ... ok
+test_every_slot_item_has_consistent_tracing (test_render_v02.RenderFidelity.test_every_slot_item_has_consistent_tracing) ... ok
+test_export_links_are_format_aware (test_render_v02.RenderFidelity.test_export_links_are_format_aware) ... ok
+test_localized_ui_metadata_all_languages (test_render_v02.RenderFidelity.test_localized_ui_metadata_all_languages) ... ok
+test_pdf_rejects_missing_glyph_instead_of_replacement (test_render_v02.RenderFidelity.test_pdf_rejects_missing_glyph_instead_of_replacement) ... ok
+test_pdf_trace_and_no_orphan_page (test_render_v02.RenderFidelity.test_pdf_trace_and_no_orphan_page) ... ok
+test_projected_document_contains_16_units_and_2_evidence (test_render_v02.RenderFidelity.test_projected_document_contains_16_units_and_2_evidence) ... ok
+test_unicode_font_is_required_not_helvetica_fallback (test_render_v02.RenderFidelity.test_unicode_font_is_required_not_helvetica_fallback) ... ok
+test_english_landing_and_trilingual_navigation (test_repository.RepositoryIntegrity.test_english_landing_and_trilingual_navigation) ... ok
+test_layout_spec_cardinality_is_explicit (test_repository.RepositoryIntegrity.test_layout_spec_cardinality_is_explicit) ... ok
+test_manifest_symlink_refused (test_repository.RepositoryIntegrity.test_manifest_symlink_refused) ... ok
+test_wiki_has_links_and_all_pages (test_repository.RepositoryIntegrity.test_wiki_has_links_and_all_pages) ... ok
+test_attestation_must_reference_explicit_sources (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_attestation_must_reference_explicit_sources) ... ok
+test_bad_break_policy_fails_closed (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_bad_break_policy_fails_closed) ... ok
+test_cannot_claim_semantic_validation_or_approval (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_cannot_claim_semantic_validation_or_approval) ... ok
+test_discourse_policy_only_from_allowed_semantik_kinds (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_discourse_policy_only_from_allowed_semantik_kinds) ... ok
+test_editorial_relation_marker_must_be_present (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_editorial_relation_marker_must_be_present) ... ok
+test_inventory_exactly_matches_executable_templates (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_inventory_exactly_matches_executable_templates) ... ok
+test_no_implicit_duplicate_source_refs (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_no_implicit_duplicate_source_refs) ... ok
+test_relation_tag_is_exact (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_relation_tag_is_exact) ... ok
+test_toulmin_example_is_lossless_and_rhetorical (test_rhetorical_research_catalogue.RhetoricalCatalogueTests.test_toulmin_example_is_lossless_and_rhetorical) ... ok
+test_semantik_execution (unittest.loader._FailedTest.test_semantik_execution) ... ERROR
+test_semantik_transfer (unittest.loader._FailedTest.test_semantik_transfer) ... ERROR
+test_slot_dialogue (unittest.loader._FailedTest.test_slot_dialogue) ... ERROR
+test_slug_normalization (unittest.loader._FailedTest.test_slug_normalization) ... ERROR
+test_pdf_specialized_layout (test_specialized_layouts.SpecializedIntegrationTests.test_pdf_specialized_layout) ... ok
+test_private_wiki_draft_uses_selected_specialized_layout (test_specialized_layouts.SpecializedIntegrationTests.test_private_wiki_draft_uses_selected_specialized_layout) ... ok
+test_all_19_have_renderers_and_typed_contracts (test_specialized_layouts.SpecializedLayoutTests.test_all_19_have_renderers_and_typed_contracts) ... ok
+test_missing_specialized_required_slot_is_rejected (test_specialized_layouts.SpecializedLayoutTests.test_missing_specialized_required_slot_is_rejected) ... ok
+test_wrong_kind_is_rejected (test_specialized_layouts.SpecializedLayoutTests.test_wrong_kind_is_rejected) ... ok
+test_startup_dependency_preflight (unittest.loader._FailedTest.test_startup_dependency_preflight) ... ERROR
+test_changed_source_is_blocked (test_structural_previews.StructuralPreviewTests.test_changed_source_is_blocked) ... ok
+test_explicit_19_contracts (test_structural_previews.StructuralPreviewTests.test_explicit_19_contracts) ... ok
+test_generated_page_is_private_and_escaped (test_structural_previews.StructuralPreviewTests.test_generated_page_is_private_and_escaped) ... ok
+test_missing_review_is_blocked (test_structural_previews.StructuralPreviewTests.test_missing_review_is_blocked) ... ok
+test_symlink_source_is_blocked (test_structural_previews.StructuralPreviewTests.test_symlink_source_is_blocked) ... ok
+test_target_cannot_be_under_source (test_structural_previews.StructuralPreviewTests.test_target_cannot_be_under_source) ... ok
+test_catalogue_is_authored_and_no_assignments_are_inferred (test_studio_workflow.SpekStudioWorkflowTests.test_catalogue_is_authored_and_no_assignments_are_inferred) ... ok
+test_delete_or_break_layout_used_by_composition_is_forbidden (test_studio_workflow.SpekStudioWorkflowTests.test_delete_or_break_layout_used_by_composition_is_forbidden) ... ok
+test_html_preview_with_real_compiler_and_fixtures (test_studio_workflow.SpekStudioWorkflowTests.test_html_preview_with_real_compiler_and_fixtures) ... ok
+test_incompatible_language_rejected (test_studio_workflow.SpekStudioWorkflowTests.test_incompatible_language_rejected) ... ok
+test_inspect_kristal_does_not_guess_templates (test_studio_workflow.SpekStudioWorkflowTests.test_inspect_kristal_does_not_guess_templates) ... ok
+test_project_pair_does_not_follow_symlink (test_studio_workflow.SpekStudioWorkflowTests.test_project_pair_does_not_follow_symlink) ... ok
+test_refuse_unknown_kristal_format (test_studio_workflow.SpekStudioWorkflowTests.test_refuse_unknown_kristal_format) ... ok
+test_all_families_registered_at_one_root (test_template_library.LibraryCategoryTests.test_all_families_registered_at_one_root) ... ok
+test_category_with_wrong_identity_is_blocked (test_template_library.LibraryCategoryTests.test_category_with_wrong_identity_is_blocked) ... ok
+test_unknown_category_without_descriptor_is_blocked (test_template_library.LibraryCategoryTests.test_unknown_category_without_descriptor_is_blocked) ... ok
+test_invalid_slug_and_slots (test_template_manager_gui.TemplateManagerTests.test_invalid_slug_and_slots) ... ok
+test_inventory_existing_categories_and_wiki (test_template_manager_gui.TemplateManagerTests.test_inventory_existing_categories_and_wiki) ... ok
+test_layout_new_edit_backup_and_conflict (test_template_manager_gui.TemplateManagerTests.test_layout_new_edit_backup_and_conflict) ... ok
+test_profile_update_only_target (test_template_manager_gui.TemplateManagerTests.test_profile_update_only_target) ... ok
+test_reserved_category_and_draft (test_template_manager_gui.TemplateManagerTests.test_reserved_category_and_draft) ... ok
+test_status_not_promoted_by_edit (test_template_manager_gui.TemplateManagerTests.test_status_not_promoted_by_edit) ... ok
+test_symlink_escape_rejected (test_template_manager_gui.TemplateManagerTests.test_symlink_escape_rejected) ... ok
+test_used_layout_cannot_be_deleted (test_template_manager_gui.TemplateManagerTests.test_used_layout_cannot_be_deleted) ... ok
+test_41_previews_created_escaping_html (test_unesco_editorial_previews_v14.Tests.test_41_previews_created_escaping_html) ... ok
+test_no_empty_concept (test_unesco_editorial_previews_v14.Tests.test_no_empty_concept) ... ok
+test_refuse_canonical_claim (test_unesco_editorial_previews_v14.Tests.test_refuse_canonical_claim) ... ok
+test_refuse_unsourced_as_evidence (test_unesco_editorial_previews_v14.Tests.test_refuse_unsourced_as_evidence) ... ok
+test_single_branch_and_sealed_release (test_unesco_mt1_10_handoff.HandoffContractTest.test_single_branch_and_sealed_release) ... ok
+test_41x14 (test_unesco_pilot_queue.QueueTests.test_41x14) ... ok
+test_reject_auto_language_qualification (test_unesco_pilot_queue.QueueTests.test_reject_auto_language_qualification) ... ok
+test_reject_auto_publication (test_unesco_pilot_queue.QueueTests.test_reject_auto_publication) ... ok
+test_reject_fake_canon (test_unesco_pilot_queue.QueueTests.test_reject_fake_canon) ... ok
+test_reject_missing_locale (test_unesco_pilot_queue.QueueTests.test_reject_missing_locale) ... ok
+test_reject_qid_match_promotion (test_unesco_pilot_queue.QueueTests.test_reject_qid_match_promotion) ... ok
+test_14_language_scope_does_not_imply_qualification (test_unesco_private_drafts.TestPrivateDrafts.test_14_language_scope_does_not_imply_qualification) ... ok
+test_bad_source_ref_refuses (test_unesco_private_drafts.TestPrivateDrafts.test_bad_source_ref_refuses) ... ok
+test_fingerprint_is_independent_of_language (test_unesco_private_drafts.TestPrivateDrafts.test_fingerprint_is_independent_of_language) ... ok
+test_generates_only_frozen_text_no_public_rights (test_unesco_private_drafts.TestPrivateDrafts.test_generates_only_frozen_text_no_public_rights) ... ok
+test_missing_ka_refuses (test_unesco_private_drafts.TestPrivateDrafts.test_missing_ka_refuses) ... ok
+test_no_kq_refuses (test_unesco_private_drafts.TestPrivateDrafts.test_no_kq_refuses) ... ok
+test_rejects_falsely_qualified_ai_text (test_unesco_private_drafts.TestPrivateDrafts.test_rejects_falsely_qualified_ai_text) ... ok
+test_rejects_falsely_qualified_semantik (test_unesco_private_drafts.TestPrivateDrafts.test_rejects_falsely_qualified_semantik) ... ok
+test_reviewed_ai_requires_external_review (test_unesco_private_drafts.TestPrivateDrafts.test_reviewed_ai_requires_external_review) ... ok
+test_assembled_projections_share_one_kristal_not_translation (test_unesco_private_multilingual.TestMultilingual.test_assembled_projections_share_one_kristal_not_translation) ... ok
+test_duplicate_locale_refused (test_unesco_private_multilingual.TestMultilingual.test_duplicate_locale_refused) ... ok
+test_extra_unlisted_file_refused (test_unesco_private_multilingual.TestMultilingual.test_extra_unlisted_file_refused) ... ok
+test_fake_public_flag_refused (test_unesco_private_multilingual.TestMultilingual.test_fake_public_flag_refused) ... ok
+test_graph_mismatch_refused (test_unesco_private_multilingual.TestMultilingual.test_graph_mismatch_refused) ... ok
+test_semantic_drift_refused (test_unesco_private_multilingual.TestMultilingual.test_semantic_drift_refused) ... ok
+test_single_locale_does_not_fill_missing_573 (test_unesco_private_multilingual.TestMultilingual.test_single_locale_does_not_fill_missing_573) ... ok
+test_symlinked_article_refused (test_unesco_private_multilingual.TestMultilingual.test_symlinked_article_refused) ... ok
+test_tampered_article_refused (test_unesco_private_multilingual.TestMultilingual.test_tampered_article_refused) ... ok
+test_full_private_site_no_html_injection (test_unesco_private_reader_v17.TestPrivateReader.test_full_private_site_no_html_injection) ... ok
+test_no_canonical_laundering (test_unesco_private_reader_v17.TestPrivateReader.test_no_canonical_laundering) ... ok
+test_reject_attested_claim_from_editorial (test_unesco_private_reader_v17.TestPrivateReader.test_reject_attested_claim_from_editorial) ... ok
+test_reject_external_relation (test_unesco_private_reader_v17.TestPrivateReader.test_reject_external_relation) ... ok
+test_english_realizations (test_wiki_templates.WikiTemplatesTests.test_english_realizations) ... ok
+test_markup_is_literal_not_rendered_as_html (test_wiki_templates.WikiTemplatesTests.test_markup_is_literal_not_rendered_as_html) ... ok
+test_mutated_markdown_is_detected (test_wiki_templates.WikiTemplatesTests.test_mutated_markdown_is_detected) ... ok
+test_no_git_checkout_output (test_wiki_templates.WikiTemplatesTests.test_no_git_checkout_output) ... ok
+test_no_overwrite_on_second_run (test_wiki_templates.WikiTemplatesTests.test_no_overwrite_on_second_run) ... ok
+test_production_requires_semantik_and_verified_kristal (test_wiki_templates.WikiTemplatesTests.test_production_requires_semantik_and_verified_kristal) ... ok
+test_qualified_semantik_binding_with_pinned_mock_state (test_wiki_templates.WikiTemplatesTests.test_qualified_semantik_binding_with_pinned_mock_state) ... ok
+test_registry_covers_19_profiles_and_27_layouts (test_wiki_templates.WikiTemplatesTests.test_registry_covers_19_profiles_and_27_layouts) ... ok
+test_slug_cannot_escape_private_directory (test_wiki_templates.WikiTemplatesTests.test_slug_cannot_escape_private_directory) ... ok
+test_valid_hybrid_markdown_and_verification (test_wiki_templates.WikiTemplatesTests.test_valid_hybrid_markdown_and_verification) ... ok
+test_wrong_layout_for_archetype_is_blocked (test_wiki_templates.WikiTemplatesTests.test_wrong_layout_for_archetype_is_blocked) ... ok
+
+======================================================================
+ERROR: test_ai_proposals_127 (unittest.loader._FailedTest.test_ai_proposals_127)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ai_proposals_127
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_ai_proposals_127.py", line 5, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_dik_federation_preflight (unittest.loader._FailedTest.test_dik_federation_preflight)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dik_federation_preflight
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_dik_federation_preflight.py", line 7, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_discourse_models (unittest.loader._FailedTest.test_discourse_models)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_discourse_models
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_discourse_models.py", line 10, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_editorial_lock (unittest.loader._FailedTest.test_editorial_lock)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_editorial_lock
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_editorial_lock.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_inspector_v03 (unittest.loader._FailedTest.test_inspector_v03)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_inspector_v03
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_inspector_v03.py", line 5, in <module>
+    from bs4 import BeautifulSoup
+ModuleNotFoundError: No module named 'bs4'
+
+
+======================================================================
+ERROR: test_lexical_boundary_v09 (unittest.loader._FailedTest.test_lexical_boundary_v09)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lexical_boundary_v09
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_lexical_boundary_v09.py", line 3, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_local_kristals_lookup (unittest.loader._FailedTest.test_local_kristals_lookup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_local_kristals_lookup
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_local_kristals_lookup.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_semantik_execution (unittest.loader._FailedTest.test_semantik_execution)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_semantik_execution
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_semantik_execution.py", line 8, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_semantik_transfer (unittest.loader._FailedTest.test_semantik_transfer)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_semantik_transfer
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_semantik_transfer.py", line 6, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_slot_dialogue (unittest.loader._FailedTest.test_slot_dialogue)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_slot_dialogue
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_slot_dialogue.py", line 8, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_slug_normalization (unittest.loader._FailedTest.test_slug_normalization)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_slug_normalization
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_slug_normalization.py", line 5, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_startup_dependency_preflight (unittest.loader._FailedTest.test_startup_dependency_preflight)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_startup_dependency_preflight
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_startup_dependency_preflight.py", line 6, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 242 tests in 18.103s
+
+FAILED (errors=12, skipped=3)
+IMPORTED: 2 phrase bindings (fixture only) → C:\Users\rejea\AppData\Local\Temp\tmpd_i08cc7\import.json
+VERIFIED: 10 files · demonstration
+BUILD: demonstration · 10 artifacts · fr,en,it · C:\Users\rejea\AppData\Local\Temp\tmptv7y_gua\site
+VERIFIED: 10 files · demonstration
+VERIFIED: 13 files · demonstration
+BUILD: demonstration · 13 artifacts · fr,en,it · C:\Users\rejea\AppData\Local\Temp\tmpq13dlylx\site
+VERIFIED: 13 files · demonstration

@@ -1,0 +1,47 @@
+{
+  "schema": "koa.diag.native-validation-evidence/1",
+  "step_id": "native-doc-sources",
+  "owner": "Doc Server",
+  "mode": "intermediaire",
+  "started_at_utc": "2026-11-27T00:30:50.548750+00:00",
+  "ended_at_utc": "2026-11-27T00:30:51.531790+00:00",
+  "registry_sha256": "766b9999e688260fea907e36b0b82ec9cb191f88ee3ee10313d084f445b98043",
+  "entrypoint": "verify_release.py",
+  "entrypoint_sha256": "a9a6768268ca8e865cd5c4abc0e637abc1d23b40b10c2f107b9180241f5cd47a",
+  "arguments": [
+    "read-only-source-probe"
+  ],
+  "release_manifest_sha256": "6ccf28e4281f4ba533938e80f60acfe3e01e11b3e9402d58d6e07a43135c036a",
+  "result": {
+    "verdict": "PASS",
+    "detail": "Résolution native et cohérence du registre; attentes datées, pas une qualification de déploiement.",
+    "source": "execution",
+    "exit_code": 0,
+    "observed": {
+      "catalog_sources": 87,
+      "catalog_reported_sources": 87,
+      "policy_source": "C0-local",
+      "language_count": 12,
+      "language_membership_matches": true,
+      "missing_sources": [],
+      "missing_languages": [],
+      "missing_alignment_addenda": [],
+      "gf_audit_reports": 40,
+      "snapshot_registry_source": "LOADED"
+    },
+    "policy_equal": true,
+    "c0_inventory_count": 55,
+    "counts": {
+      "sources": 87,
+      "missing": 0,
+      "languages": 12,
+      "missing_languages": 0,
+      "missing_alignment_addenda": 0,
+      "gf_audit_reports": 40
+    }
+  },
+  "policy_hashes": {
+    "C0": "67814134980dc8ed56225fa0943a2fb51d0bc9c5ffc0aafd704fb206d54ae370",
+    "Doc Server": "67814134980dc8ed56225fa0943a2fb51d0bc9c5ffc0aafd704fb206d54ae370"
+  }
+}

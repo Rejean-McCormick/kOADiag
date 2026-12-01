@@ -1,0 +1,41 @@
+{
+  "format": "koa.alignment.overlay.v1",
+  "base": "kOADiag 6.0.3 + A1 Fix1 + A2-A7",
+  "files": [
+    {
+      "path": "koa_ecosystem_diag/alignment_operations.py",
+      "before_sha256": null,
+      "after_sha256": "4407bb79f359be2b8bc91d142890b9740cd8dc894adb91480b4156ab66adf026"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_operations_ui.py",
+      "before_sha256": null,
+      "after_sha256": "1bbf7c458988a7eec2eb6282a609d5412be5241d5a07943b1bb26e236d5f8146"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_ui.py",
+      "before_sha256": "ab4a027a3454632a792b4a03260012b99de84075a2d2749059cc655a4ca2c757",
+      "after_sha256": "f70c667dd52f7a21d5d778d842b0763514ff82c7eae221aa7de59544a29623b7"
+    },
+    {
+      "path": "koa_ecosystem_diag/native_validations.py",
+      "before_sha256": "95e38a612424bf615044ac01b3307f515c6fd63f50ea1d39df06b0388d8964ee",
+      "after_sha256": "656a6289aeb30bb8a1b8c63a235c24c36b3715e738ce6aa6f9b5172b0442774b"
+    },
+    {
+      "path": "tests/test_alignment_operations.py",
+      "before_sha256": null,
+      "after_sha256": "5db49b309652fe121c7cc378c6b6ac130db94ec5a2165439ebd146f6badc6545"
+    },
+    {
+      "path": "docs/ALIGNMENT-A8.md",
+      "before_sha256": null,
+      "after_sha256": "49eed6f79e50acc55b47eb9301549a3efa0731bb7fa692ef66ec70a6738212c9"
+    },
+    {
+      "path": "docs/ALIGNMENT-A8-RECETTE.md",
+      "before_sha256": null,
+      "after_sha256": "8defe5dc549f3312897d02bdd02c2ea4d611652a72b9860072f8474c3ac46c16"
+    }
+  ]
+}

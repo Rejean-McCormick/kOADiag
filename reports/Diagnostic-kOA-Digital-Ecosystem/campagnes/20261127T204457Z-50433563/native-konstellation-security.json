@@ -1,0 +1,25 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-konstellation-security",
+  "owner": "Konstellation",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T20:49:55.993036+00:00",
+  "ended_at_utc": "2026-11-27T20:49:56.385949+00:00",
+  "cwd": "C:\\mycode\\Konstellation\\Konstellation",
+  "python_executable": null,
+  "node_executable": "C:\\Program Files\\Volta\\node.EXE",
+  "arguments": [
+    "scripts/check-frontend-security.mjs"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Contrôle propriétaire local.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "problems": 0,
+      "files": 50
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-security.log"
+}

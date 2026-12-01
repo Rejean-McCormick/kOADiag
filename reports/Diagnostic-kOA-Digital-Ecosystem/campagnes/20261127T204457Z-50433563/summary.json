@@ -1,0 +1,807 @@
+{
+  "schema": "koa.diag.ecosystem.campaign.v1",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T20:44:57.450372+00:00",
+  "root": "C:\\mycode",
+  "budget_seconds": 3600,
+  "plan": [
+    {
+      "id": "transversal",
+      "owner": "kOADiag",
+      "label": "Analyse inter-applications N00 à N13",
+      "timeout": 2100,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "orgo",
+      "owner": "Orgo",
+      "label": "OrgoDiag database · copie isolée et PostgreSQL jetable",
+      "timeout": 2400,
+      "resources": [
+        "orgo-db",
+        "orgo-repo"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "konnaxion",
+      "owner": "Konnaxion",
+      "label": "KonnaxionDiag backend · Django, API et Celery",
+      "timeout": 2100,
+      "resources": [
+        "kx-db"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "koali",
+      "owner": "Koali",
+      "label": "KoaliDiag koali-final",
+      "timeout": 360,
+      "resources": [
+        "koali"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "semantik",
+      "owner": "SemantiK Architect",
+      "label": "SemantiK standard",
+      "timeout": 1500,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "kristal",
+      "owner": "Kristal",
+      "label": "Kristal · validation du Framework",
+      "timeout": 1200,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-doc-tests",
+      "owner": "Doc Server",
+      "label": "Suite unittest courante",
+      "timeout": 300,
+      "resources": [
+        "native-Doc Server"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-doc-sources",
+      "owner": "Doc Server",
+      "label": "Résolution du catalogue courant",
+      "timeout": 90,
+      "resources": [
+        "native-Doc Server"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-c0-inventory",
+      "owner": "C0",
+      "label": "Synchronisation de l’inventaire courant",
+      "timeout": 60,
+      "resources": [
+        "native-C0"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-gf-observatory",
+      "owner": "GF Observatory",
+      "label": "Suite unittest courante",
+      "timeout": 300,
+      "resources": [
+        "native-GF Observatory"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-gf-albanian",
+      "owner": "GF Albanian",
+      "label": "CI légère propriétaire (sans compilation GF)",
+      "timeout": 120,
+      "resources": [
+        "native-GF Albanian"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-gf-wordbench-exhaustive",
+      "owner": "GF Wordbench",
+      "label": "Wordbench Python — suite large (arrêt après 10 échecs)",
+      "timeout": 1800,
+      "resources": [
+        "native-GF Wordbench"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-defluens-console",
+      "owner": "Defluens",
+      "label": "Suite unittest courante",
+      "timeout": 300,
+      "resources": [
+        "native-Defluens"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-dik",
+      "owner": "diK",
+      "label": "Tests pytest documentés",
+      "timeout": 420,
+      "resources": [
+        "native-diK"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-phrase-ops",
+      "owner": "Phrase Ops",
+      "label": "Suite unittest courante",
+      "timeout": 300,
+      "resources": [
+        "native-Phrase Ops"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-semantik-phrase",
+      "owner": "SemantiK Architect",
+      "label": "Tests pytest documentés",
+      "timeout": 420,
+      "resources": [
+        "native-SemantiK Architect"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-runtime-orchestrator",
+      "owner": "Runtime Orchestrator",
+      "label": "Suite pytest courante (résumé explicite)",
+      "timeout": 420,
+      "resources": [
+        "native-Runtime Orchestrator"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-spek",
+      "owner": "Spek",
+      "label": "Suite pytest courante (CI propriétaire)",
+      "timeout": 300,
+      "resources": [
+        "native-Spek"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-kristal-v11",
+      "owner": "Kristal",
+      "label": "Suite unittest courante",
+      "timeout": 300,
+      "resources": [
+        "native-Kristal"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-konstellation-tests",
+      "owner": "Konstellation",
+      "label": "Konstellation — suite Node propriétaire complète",
+      "timeout": 420,
+      "resources": [
+        "native-Konstellation"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-konstellation-security",
+      "owner": "Konstellation",
+      "label": "Konstellation — sécurité front-end",
+      "timeout": 90,
+      "resources": [
+        "native-Konstellation"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-konstellation-svelte",
+      "owner": "Konstellation",
+      "label": "Konstellation — structure Svelte",
+      "timeout": 90,
+      "resources": [
+        "native-Konstellation"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-konstellation-docs",
+      "owner": "Konstellation",
+      "label": "Konstellation — liens documentaires",
+      "timeout": 90,
+      "resources": [
+        "native-Konstellation"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "native-konstellation-build",
+      "owner": "Konstellation",
+      "label": "Konstellation — build Astro local",
+      "timeout": 300,
+      "resources": [
+        "native-Konstellation"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "boundary-1f2498730e97c890bdcf",
+      "owner": "Parcours métier",
+      "label": "Daat → Kristal-Framework",
+      "timeout": 0,
+      "resources": [],
+      "after": [],
+      "boundaries": [
+        "1f2498730e97c890bdcf"
+      ],
+      "blocked": "Aucun parcours officiel raccordé pour cette frontière."
+    },
+    {
+      "id": "boundary-4870ff5c8d8f61490fff",
+      "owner": "Parcours métier",
+      "label": "EncyKlopedia → Daat",
+      "timeout": 0,
+      "resources": [],
+      "after": [],
+      "boundaries": [
+        "4870ff5c8d8f61490fff"
+      ],
+      "blocked": "Aucun parcours officiel raccordé pour cette frontière."
+    },
+    {
+      "id": "ik-e2e",
+      "owner": "Parcours métier",
+      "label": "Konnaxion → Orgo → Konnaxion",
+      "timeout": 360,
+      "resources": [
+        "orgo-db",
+        "kx-db"
+      ],
+      "after": [
+        "orgo",
+        "konnaxion"
+      ],
+      "boundaries": [
+        "5ccf0084e563d648f67b",
+        "b269e34addc74b408fac"
+      ],
+      "blocked": ""
+    }
+  ],
+  "verdict": "PARTIAL",
+  "results": {
+    "boundary-1f2498730e97c890bdcf": {
+      "verdict": "BLOCKED",
+      "detail": "Aucun parcours officiel raccordé pour cette frontière.",
+      "source": "execution",
+      "elapsed_seconds": 0
+    },
+    "boundary-4870ff5c8d8f61490fff": {
+      "verdict": "BLOCKED",
+      "detail": "Aucun parcours officiel raccordé pour cette frontière.",
+      "source": "execution",
+      "elapsed_seconds": 0
+    },
+    "orgo": {
+      "verdict": "WARN",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\Orgo\\LevelUpDiag-Orgo\\.levelupdiag\\runs\\20261127T204531Z-58034842\\summary.json",
+        "sha256": "6b5658333c5f9391dc0ca44efd7eddca8bb35bfb44eb9a1999c6882ce813c5a9",
+        "non_pass_levels": [
+          {
+            "id": "N01",
+            "verdict": "WARN"
+          }
+        ]
+      },
+      "elapsed_seconds": 95.09
+    },
+    "koali": {
+      "verdict": "PASS",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\kOA-Linux\\koali-spaces\\.levelupdiag\\runs\\20261127T204633Z-a309a5b3\\summary.json",
+        "sha256": "ca91e51d7560fd21180eaf72bc5fd686cefa1db07b05cbc99422a523b0f55048",
+        "non_pass_levels": []
+      },
+      "elapsed_seconds": 3.83
+    },
+    "transversal": {
+      "verdict": "PARTIAL",
+      "detail": "Ports, santé et couverture inter-applications.",
+      "source": "execution",
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\validations\\20261127T204655Z-b781db\\validation.json"
+      },
+      "coverage": {
+        "domaines": {
+          "services_essentiels": "PARTIAL",
+          "sante_http": "PARTIAL",
+          "connexions": "PARTIAL",
+          "preuves_levelup": "PARTIAL",
+          "interaction_kernel_e2e": "NON_EXECUTE"
+        },
+        "mode": "approfondie",
+        "verdict": "PARTIEL",
+        "port_count": 21,
+        "services_accessibles": 9,
+        "services_essentiels_accessibles": 2,
+        "services_essentiels_total": 5,
+        "services_non_demarras": 12,
+        "anomalies_identite": 0,
+        "erreurs_sante": 0,
+        "liaisons_declarees": 6,
+        "liaisons_extremites_accessibles": 4,
+        "transactions_e2e_executees": 0,
+        "precision": "Absence de service ≠ panne si le composant est volontairement arrêté. Aucun échange métier, agent distant ni authentification n’a été testé."
+      },
+      "health_issues": [],
+      "missing_essentials": [
+        "orgo-web",
+        "initkoa-web",
+        "konnaxion-web"
+      ],
+      "elapsed_seconds": 117.89
+    },
+    "kristal": {
+      "verdict": "PASS",
+      "detail": "Validation native du Framework Kristal v11.",
+      "source": "execution",
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\kristal-v11.json",
+        "sha256": "13bb9bc38dbed58971d506166a79c87488c217113e50daebad960e758e3d0804"
+      },
+      "elapsed_seconds": 3.74
+    },
+    "semantik": {
+      "verdict": "PASS",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\SemantiK_Architect\\SemantiK_Architect\\.levelupdiag\\runs\\20261127T204636Z-4141fc12\\summary.json",
+        "sha256": "bfdeee890ee1123b11c81feaa48decdeb8daa160883a7578701d7fa73124afd1",
+        "non_pass_levels": []
+      },
+      "elapsed_seconds": 54.44
+    },
+    "native-c0-inventory": {
+      "verdict": "PASS",
+      "detail": "Validation propriétaire terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {},
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-c0-inventory.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-c0-inventory.log",
+      "elapsed_seconds": 0.62
+    },
+    "native-doc-tests": {
+      "verdict": "PASS",
+      "detail": "Suite unittest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 92,
+        "skipped": 2,
+        "passed": 90
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-doc-tests.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-doc-tests.log",
+      "elapsed_seconds": 37.97
+    },
+    "native-doc-sources": {
+      "verdict": "PASS",
+      "detail": "Résolution du catalogue courant; aucun total historique imposé.",
+      "source": "execution",
+      "exit_code": 0,
+      "observed": {
+        "catalog_sources": 87,
+        "catalog_reported_sources": 87,
+        "language_count": 12,
+        "language_domains_present": true,
+        "missing_sources": [],
+        "missing_languages": [],
+        "policy_source": "C0-local"
+      },
+      "counts": {
+        "sources": 87,
+        "languages": 12,
+        "missing": 0
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-doc-sources.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-doc-sources.log",
+      "elapsed_seconds": 0.53
+    },
+    "native-gf-albanian": {
+      "verdict": "PASS",
+      "detail": "Validation propriétaire terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {},
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-gf-albanian.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-gf-albanian.log",
+      "elapsed_seconds": 1.42
+    },
+    "native-gf-observatory": {
+      "verdict": "PASS",
+      "detail": "Suite unittest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 51,
+        "skipped": 1,
+        "passed": 50
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-gf-observatory.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-gf-observatory.log",
+      "elapsed_seconds": 13.08
+    },
+    "native-defluens-console": {
+      "verdict": "PASS",
+      "detail": "Suite unittest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 5,
+        "passed": 5
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-defluens-console.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-defluens-console.log",
+      "elapsed_seconds": 1.42
+    },
+    "native-dik": {
+      "verdict": "PASS",
+      "detail": "Suite pytest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "passed": 357,
+        "skipped": 2
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-dik.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-dik.log",
+      "elapsed_seconds": 78.72
+    },
+    "native-phrase-ops": {
+      "verdict": "PASS",
+      "detail": "Suite unittest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 5,
+        "passed": 5
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-phrase-ops.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-phrase-ops.log",
+      "elapsed_seconds": 0.92
+    },
+    "native-semantik-phrase": {
+      "verdict": "PASS",
+      "detail": "Suite pytest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "passed": 8
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-semantik-phrase.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-semantik-phrase.log",
+      "elapsed_seconds": 6.74
+    },
+    "native-runtime-orchestrator": {
+      "verdict": "PASS",
+      "detail": "Suite pytest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "passed": 49
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-runtime-orchestrator.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-runtime-orchestrator.log",
+      "elapsed_seconds": 7.75
+    },
+    "native-spek": {
+      "verdict": "PASS",
+      "detail": "Suite pytest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "passed": 317,
+        "skipped": 3
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-spek.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-spek.log",
+      "elapsed_seconds": 27.92
+    },
+    "native-kristal-v11": {
+      "verdict": "PASS",
+      "detail": "Suite unittest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 48,
+        "passed": 48
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-kristal-v11.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-kristal-v11.log",
+      "elapsed_seconds": 2.62
+    },
+    "native-konstellation-tests": {
+      "verdict": "PARTIAL",
+      "detail": "Suite Node locale; les tests ignorés restent explicites.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "tests": 276,
+        "pass": 275,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 1,
+        "todo": 0
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-tests.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-tests.log",
+      "elapsed_seconds": 5.16
+    },
+    "native-konstellation-security": {
+      "verdict": "PASS",
+      "detail": "Contrôle propriétaire local.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "problems": 0,
+        "files": 50
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-security.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-security.log",
+      "elapsed_seconds": 0.72
+    },
+    "native-gf-wordbench-exhaustive": {
+      "verdict": "PASS",
+      "detail": "Suite pytest courante terminée.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "passed": 4445,
+        "skipped": 10
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-gf-wordbench-exhaustive.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-gf-wordbench-exhaustive.log",
+      "elapsed_seconds": 137.94
+    },
+    "native-konstellation-svelte": {
+      "verdict": "PASS",
+      "detail": "Contrôle propriétaire local.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "problems": 0,
+        "files": 28
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-svelte.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-svelte.log",
+      "elapsed_seconds": 0.61
+    },
+    "native-konstellation-docs": {
+      "verdict": "PASS",
+      "detail": "Contrôle propriétaire local.",
+      "source": "execution",
+      "exit_code": 0,
+      "counts": {
+        "problems": 0,
+        "markdownFiles": 128,
+        "checkedLocalLinks": 276
+      },
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-docs.json"
+      },
+      "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-docs.log",
+      "elapsed_seconds": 0.7
+    },
+    "native-konstellation-build": {
+      "verdict": "BLOCKED",
+      "detail": "Répertoire ou point d’entrée propriétaire absent.",
+      "source": "execution",
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-build.json"
+      },
+      "local_log": null,
+      "elapsed_seconds": 0.2
+    },
+    "konnaxion": {
+      "verdict": "WARN",
+      "detail": "Verdict du diagnostic propriétaire.",
+      "source": "execution",
+      "exit_code": 0,
+      "report": {
+        "path": "C:\\mycode\\Konnaxion\\Konnaxion\\.konnaxiondiag\\current\\summary.json",
+        "sha256": "c53d218294bb503d4da09934c1ac75aab86aee28e3ccd5b72af2a91d139806af",
+        "non_pass_levels": [
+          {
+            "id": "N02",
+            "verdict": "WARN"
+          },
+          {
+            "id": "N04",
+            "verdict": "WARN"
+          },
+          {
+            "id": "N11",
+            "verdict": "WARN"
+          }
+        ]
+      },
+      "elapsed_seconds": 304.67
+    },
+    "ik-e2e": {
+      "verdict": "BLOCKED",
+      "detail": "World et autorisation nécessaires pour les écritures du parcours de test.",
+      "source": "execution",
+      "elapsed_seconds": 0.22
+    }
+  },
+  "hardware": {
+    "schema": "koa.diag.hardware-profile.v1",
+    "scope": "whole_system",
+    "started_at_utc": "2026-11-27T20:44:57.447370+00:00",
+    "elapsed_seconds": 304.89,
+    "sample_interval_seconds": 1.0,
+    "sample_count": 293,
+    "host": {
+      "platform": "win32",
+      "architecture": "AMD64",
+      "logical_processors": 16
+    },
+    "cpu": {
+      "observations": 292,
+      "average_percent": 57.3,
+      "peak_percent": 100.0,
+      "headroom_at_peak_percent": 0.0
+    },
+    "memory": {
+      "baseline_used_bytes": 19791130624,
+      "total_bytes": 25131421696,
+      "peak_used_bytes": 22591655936,
+      "minimum_available_bytes": 2539765760,
+      "increase_over_baseline_bytes": 2800525312
+    },
+    "storage": {
+      "repositories": {
+        "total_bytes": 999263191040,
+        "baseline_free_bytes": 196661018624,
+        "minimum_free_bytes": 196001447936,
+        "final_free_bytes": 196729298944,
+        "largest_free_space_drop_bytes": 659570688
+      },
+      "reports": {
+        "total_bytes": 999263191040,
+        "baseline_free_bytes": 196661018624,
+        "minimum_free_bytes": 196001447936,
+        "final_free_bytes": 196729298944,
+        "largest_free_space_drop_bytes": 659570688
+      }
+    }
+  },
+  "ended_at_utc": "2026-11-27T20:50:02.333389+00:00",
+  "elapsed_seconds": 304.95,
+  "owners": {
+    "kOADiag": "PARTIAL",
+    "Orgo": "PARTIAL",
+    "Konnaxion": "PARTIAL",
+    "Koali": "PASS",
+    "SemantiK Architect": "PASS",
+    "Kristal": "PASS",
+    "Doc Server": "PASS",
+    "C0": "PASS",
+    "GF Observatory": "PASS",
+    "GF Albanian": "PASS",
+    "GF Wordbench": "PASS",
+    "Defluens": "PASS",
+    "diK": "PASS",
+    "Phrase Ops": "PASS",
+    "Runtime Orchestrator": "PASS",
+    "Spek": "PASS",
+    "Konstellation": "PARTIAL",
+    "Parcours métier": "PARTIAL"
+  }
+}

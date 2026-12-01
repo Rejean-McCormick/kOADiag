@@ -1,12 +1,12 @@
 Diagnostic kOA · Clôture
-Campagne 20261125T031522Z-f7aeaddd
+Campagne 20261127T204501Z-77cf04cf
 VALIDATIONS_RESTANTES
 
 Frontières obligatoires corroborées
 - autonome : 0/4
 - integre : 0/4
 
-Décisions de revue ouvertes : 25
+Décisions de revue ouvertes : 26
 Frontières optionnelles à documenter : 7
 Sources documentaires alignées : non
 

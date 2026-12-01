@@ -1,0 +1,165 @@
+{
+  "status": "OBSERVED_SNAPSHOT",
+  "sources": [
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "AGENTS.md",
+      "sha256": "9268ac528fccb6f2111aa27659cd732ca42a9d1a582ce89b0a76d121de6eb308"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "docs/ai/INDEX.md",
+      "sha256": "8178ae0b08b3d9712e089faefede344ffc750c030ea0473f2e775d382ed0d9eb"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "0fb1dbb8456e4815fa9ea61371553832d1da3ce53f00f1135f9ea2b49af8cdc7"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "docs/MULTILINGUE_ARCHITECTURE.md",
+      "sha256": "dfbd030cc87b38ed97c37809b8988c75d3760945b29a92e198a27e9deb370ea1"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "GUIDE-DEVELOPPEMENT-V603.md",
+      "sha256": "43c95d8cfe59065d33d59f260a2bb902a0025338c6f2a50e5815b8f437f2b75b"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/__init__.py",
+      "sha256": "03d8f67a0c81fef5651aa11e96adbdd02425659211dd90a303ce85882edf0503"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/revisions.py",
+      "sha256": "ed4de1ed8123a6484478aa7faafce74cf8418cff04b7c7d6cb81b388c128bf07"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/inventory_alignment.py",
+      "sha256": "a9cf7e2ae0bb0c752161958f3dfa7b44eceb444f28490ec47dff3833e124b10a"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/interrepo_core.py",
+      "sha256": "901fe0abaebe5cdc0f37099ed9c0e083918215973b8269e089830fde6e5df70b"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/coverage.py",
+      "sha256": "353bea845127915c5c87dd9b61b9b016fa6355b83550301b034c2a2b6cf09814"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/boundary_registry.py",
+      "sha256": "00d32c814ffe8deb3c5a491afd57432a34a75ef93e13eb91ae4ac1cab34343f6"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/qualification.py",
+      "sha256": "255f1b9ca511c0ec7a04d32230368e31a3576550d8127fcfc705d0a4cf9ac3d2"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/native_validations.py",
+      "sha256": "95e38a612424bf615044ac01b3307f515c6fd63f50ea1d39df06b0388d8964ee"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/validation_hub.py",
+      "sha256": "18fb02822c6b285b5dd2e9ea1ef54981a978e548d42b56823e3c4c9b74669a93"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/audit_export.py",
+      "sha256": "f0ebd6de7eb8fbc76ed79443e1326619dccdab7a85efa0f8476d760343dde7d0"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/cli.py",
+      "sha256": "73029808f97bb5a4aab991e52ce3f28e9e953663238715f2397a7f1189065f45"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/runner.py",
+      "sha256": "8d8667ea92b9a7d1a73bd6aa3751067a9e73ce6cb9a499e6a8028784d8783bfa"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa_ecosystem_diag/levels/checks.py",
+      "sha256": "0f4f921a83a2472a7c90dcb3e458fa738f47da9c7ed0541e9af3d5a4b05d6b7d"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "Diagnostic-kOA-Digital-Ecosystem.pyw",
+      "sha256": "cffa5d1bad3564c3fa7ffbdf16325f67f8a6dd0fbb6b8bbcc5a728c1d1a008d2"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "koa-ecosystem-diag.manifest.json",
+      "sha256": "9ed4ea838f3439dc7fe51809de8eda06453624dcd146224600ee8672ef4f0d0c"
+    },
+    {
+      "archive": "kOADiag_Code_snapshot(1).zip",
+      "path": "reports/Diagnostic-kOA-Digital-Ecosystem/runs/20261127T204501Z-77cf04cf/levels/N01/snapshot.json",
+      "sha256": "fe46e37fbca449b2fd0a9f0a1eca1288d8daa661798c4b06fe74117d352de7a9"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "AGENTS.md",
+      "sha256": "b884f94e4d203aacc8041f783c7f7a5d8646fe8ddf76de7b5bbffc96f49d0f24"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/ai/INDEX.md",
+      "sha256": "ce53a79460b2033d821d6821744244d0b555ae9cf0550e435a8ae3b8c80e0c05"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "1d8fa6fa02cce56217ba31f2149af1d33abe5b3a8e351ebae3c048375f38d9ba"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/inventory/repositories.json",
+      "sha256": "32cd4c1d6c660085bee0369f6237f8657a0b11ee5d7dd9429ee568c61912f7eb"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/inventory/companion-tools.v1.json",
+      "sha256": "d5b9eb57905c975e376215315c06a637d609d28d3a486afd9047b0dc51d26c61"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/2-Technical-Reference/40-integration/orchestration-c0/interfaces.json",
+      "sha256": "3e925e02214f574b243de412c1e0186c8cc6f395d355e01ff0e896cfdded0e8f"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/2-Technical-Reference/40-integration/orchestration-c0/versions.json",
+      "sha256": "dc8fd1658a76deb75cbc9e0a9e55017ac7e3234a9f121fe5b764aa4d95fd6695"
+    },
+    {
+      "archive": "kOA_Digital_Ecosystem_Code_snapshot(7).zip",
+      "path": "docs/inventory/graph-registry.v1.json",
+      "sha256": "dddc303e8bca4bc19d080116c830431991a3821b7b15b7a903210a4b15747f42"
+    },
+    {
+      "archive": "kOA-D-E-GitHub-Audit_Code_snapshot(1).zip",
+      "path": "docs/ECOSYSTEM_DIAG_BRIDGE.md",
+      "sha256": "7cf23092ec92ec22d3005d4de3b6b466ac122ca27b4c431288179ad51b884752"
+    },
+    {
+      "archive": "kOA-D-E-GitHub-Audit_Code_snapshot(1).zip",
+      "path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "c876bc12a84baedf3e7025b80b8ae26989eac33db45c7213c4e0733445f3e7fb"
+    },
+    {
+      "archive": "Interaction-Kernel_Code_snapshot(2).zip",
+      "path": "Daat/docs/17-INTER-REPOSITORY-CHANGE-MATRIX.md",
+      "sha256": "42eb55ccc7ffa52dbf4219afa3d0cabfd7acc4c2edc45f7fc817645fb604cf49"
+    }
+  ]
+}

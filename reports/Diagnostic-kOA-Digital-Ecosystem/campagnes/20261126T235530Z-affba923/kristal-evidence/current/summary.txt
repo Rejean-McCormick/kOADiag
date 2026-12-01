@@ -1,0 +1,10 @@
+KristalDiag — FAIL
+Run: 20261126T235557Z-71bf98eb
+Target: C:\mycode\Kristal\Kristal-Framework
+Profile: -
+
+N00  PASS         Diagnostic Integrity
+N01  PASS         Target Context
+N02  PASS         Repository Inventory
+K32  FAIL         V10 Standard / Contract-Set Alignment
+K14  FAIL         Conformance & Release Gate

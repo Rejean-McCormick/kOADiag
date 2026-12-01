@@ -1,0 +1,14 @@
+test_actual_check_process_runs_in_wordbench_directory (test_console.ConsoleTests.test_actual_check_process_runs_in_wordbench_directory)
+Execute a harmless local Python fixture through the real subprocess boundary. ... ok
+test_command_uses_fixed_language_scope_not_shell (test_console.ConsoleTests.test_command_uses_fixed_language_scope_not_shell) ... ok
+test_reports_are_read_only_and_preserve_raw (test_console.ConsoleTests.test_reports_are_read_only_and_preserve_raw) ... ok
+test_settings_local_only_and_absolute (test_console.ConsoleTests.test_settings_local_only_and_absolute) ... ok
+test_token_guards_api_and_settings (test_console.ConsoleTests.test_token_guards_api_and_settings) ... Ars Magna Defluens local console: http://127.0.0.1:60563/?token=9Z16xWLH3h9lVrM8K-lg-R5R0NTDM1iXUmDDRg
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.063s
+
+OK

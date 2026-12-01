@@ -1,0 +1,32 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-kristal-v11",
+  "owner": "Kristal",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T20:49:48.182951+00:00",
+  "ended_at_utc": "2026-11-27T20:49:50.501723+00:00",
+  "cwd": "C:\\mycode\\Kristal\\Kristal-Framework",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/tests",
+    "-p",
+    "test_v11_*.py",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 48,
+      "passed": 48
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-kristal-v11.log"
+}

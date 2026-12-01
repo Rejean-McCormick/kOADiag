@@ -1,0 +1,25 @@
+F.......                                                                 [100%]
+================================== FAILURES ===================================
+____________ test_five_cases_through_real_architect_with_fake_pgf _____________
+
+    def test_five_cases_through_real_architect_with_fake_pgf():
+>       result=pp.check()
+               ^^^^^^^^^^
+
+tests\integration\test_phrase_prototype.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tools\phrase_prototype.py:189: in check
+    validate_artifacts(profile,cases)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+profile = WindowsPath('C:/mycode/SemantiK_Architect/SemantiK_Architect/profiles/konstellation-explorer-3')
+cases = [('A001-core', {'schema_version': '1.0', 'request_id': 'sha256:bb6ced3288e21f59be4470c0c78c98caf7c3eb24e8553079531405e...'obligations': [{'obligation_id': 'o1', 'semantic_refs': ['s1'], 'force': 'PRESENT', 'ordering': 'FIXED', ...}], ...})]
+
+    def validate_artifacts(profile: Path, cases: list[tuple[str,dict]]) -> None:
+>       import jsonschema
+E       ModuleNotFoundError: No module named 'jsonschema'
+
+tools\phrase_prototype.py:123: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_phrase_prototype.py::test_five_cases_through_real_architect_with_fake_pgf
+1 failed, 7 passed in 5.37s

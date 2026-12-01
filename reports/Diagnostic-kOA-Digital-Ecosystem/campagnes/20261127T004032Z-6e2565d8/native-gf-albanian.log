@@ -1,0 +1,22 @@
+== Grammatical_Framework-Albanian: lightweight CI ==
+PASS project.toml parses
+PASS project identity — albanian-rgl-linguistic
+PASS GF source directory — AlbanianSQI/GF/lib/src/albanian
+PASS entrypoints exist — 4 file(s)
+PASS checkpoints exist — 5 file(s)
+PASS required scenario IDs unique — 52
+PASS optional scenario IDs unique — 90
+PASS required/optional scenario sets disjoint
+PASS required scenario files exist — 52
+PASS optional scenario files exist — 90
+PASS scenario inventory — 142 declared scenario file(s)
+PASS Python syntax — 28 active script(s)
+PASS active GF/scenario files are UTF-8 readable — 195 file(s)
+PASS active GF/scenario files are non-empty
+PASS no unresolved merge markers in active GF/scenarios
+PASS MorphoSqi heuristic lint
+INFO native GF compilation — not part of FAST CI; gf executable not installed
+
+== Summary ==
+PASS: lightweight repository checks are healthy
+INFO: 1 non-blocking notice(s)

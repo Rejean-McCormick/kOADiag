@@ -1,0 +1,36 @@
+{
+  "format": "koa.alignment.overlay.v1",
+  "base": "kOADiag 6.0.3 + Alignment A1 Fix1 + A2-A3",
+  "files": [
+    {
+      "path": "koa_ecosystem_diag/alignment_history.py",
+      "before_sha256": null,
+      "after_sha256": "3bfe45aea3ec95abeb354d1407643db721a2eaec797fd63e6b0c642d1172e141"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_views.py",
+      "before_sha256": null,
+      "after_sha256": "78f0a33ffe485123d628fe31881e8a8b21272db57a9ce79546c00bca946bdfa3"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_ui.py",
+      "before_sha256": "d7faf511a54cb7f4bf4abc812dcf214183ba7e4495398e2eba9036698822bc5f",
+      "after_sha256": "594ce828a3b22d4cba0d9bf9920d2977aa582b061b1ce2921447d87d6848f38f"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_cli.py",
+      "before_sha256": "9ffb936715cdfc0963640d9f9fd2ada85513c34bfe007da069ce1d8a3e1e1c20",
+      "after_sha256": "0f750b1b9b843550a47503b34e08c9d725e557ad42fece5f5f9288434641e165"
+    },
+    {
+      "path": "tests/test_alignment_history.py",
+      "before_sha256": null,
+      "after_sha256": "17f6d74c81262d4a9c5e133051403690cbc6a5c50b1010b168f6b670cea632b0"
+    },
+    {
+      "path": "docs/ALIGNMENT-A4-A5.md",
+      "before_sha256": null,
+      "after_sha256": "7c4987cec3efecf14c0fcfb29a3868627b4d11644e784e2ef1cc6d87f522e2c4"
+    }
+  ]
+}

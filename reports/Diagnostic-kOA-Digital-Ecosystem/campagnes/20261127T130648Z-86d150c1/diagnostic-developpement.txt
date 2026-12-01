@@ -1,0 +1,175 @@
+kOADiag — diagnostic local de développement
+Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.
+Mode: developpement | Verdict: FAIL
+Début: 2026-11-27T13:06:48.387668+00:00 | Fin: 2026-11-27T13:37:01.459065+00:00
+
+[PASS] native-doc-tests — Doc Server — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 92, "skipped": 2, "passed": 90}
+
+[PASS] native-doc-sources — Doc Server — Résolution du catalogue courant
+Résolution du catalogue courant; aucun total historique imposé.
+Comptes: {"sources": 87, "languages": 12, "missing": 0}
+Observations: {"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": [], "missing_languages": [], "policy_source": "C0-local"}
+
+[PASS] native-c0-inventory — C0 — Synchronisation de l’inventaire courant
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-observatory — GF Observatory — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 51, "skipped": 1, "passed": 50}
+
+[PASS] native-gf-albanian — GF Albanian — CI légère propriétaire (sans compilation GF)
+Validation propriétaire terminée.
+Comptes: {}
+
+[TIMEOUT] native-gf-wordbench — GF Wordbench — Tests Python Wordbench (arrêt après 10 échecs)
+Budget du contrôle dépassé.
+--- extrait final de la sortie locale ---
+t_stable_report_writers_use_owned_atomic_publication[summary/markdown_writer.py-write_summary_md-approved_bindings1] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_stable_report_writers_use_owned_atomic_publication[ai_packet/renderer.py-write_ai_ready-approved_bindings2] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_stable_report_writers_use_owned_atomic_publication[manifest/builder.py-write_manifest-approved_bindings3] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_canonical_report_paths_are_owned_by_the_run_registry PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.summary_v1-SUMMARY_SCHEMA_ID-gf-wordbench.run-summary] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.summary_v1-SUMMARY_SCHEMA_VERSION-1.0] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.summary_v1-SUMMARY_JSON_FILENAME-summary.json] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.manifest_v1-ARTIFACT_MANIFEST_SCHEMA_ID-gf-wordbench.artifact-manifest] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.manifest_v1-ARTIFACT_MANIFEST_SCHEMA_VERSION-1.0] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.manifest_v1-ARTIFACT_MANIFEST_FILENAME-manifest.json] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.schemas.manifest_v1-ARTIFACT_MANIFEST_HASH_ALGORITHM-sha256] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.summary.json_writer-SUMMARY_FILENAME-summary.json] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.summary.markdown_writer-SUMMARY_MARKDOWN_FILENAME-summary.md] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_reporting_schema_and_format_constants_are_canonical[gf_wordbench.reporting.ai_packet.renderer-FIRST_HEADING-# AI Ready Packet] PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_summary_schema_identity_is_consistent_across_reporting_owners PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_manifest_schema_identity_is_consistent_across_reporting_owners PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_human_reports_are_not_machine_schema_dependencies PASSED [  9%]
+tests/contracts/test_reporting_contracts.py::test_aggregate_logs_explicitly_exclude_canonical_reports PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_identity_is_utc_canonical_and_collision_safe PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_identity_rejects_ambiguous_or_reused_inputs PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_paths_are_canonical_absolute_contained_and_immutable PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_paths_reject_identity_mismatch_and_escape PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_lifecycle_enforces_the_canonical_transition_graph PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_incomplete_and_corrupt_lifecycle_transitions_require_reasons PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_budget_preserves_finalization_reserve PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_budget_stops_new_work_when_execution_time_is_exhausted PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_totals_enforce_conservation_invariants PASSED [  9%]
+tests/contracts/test_run_contracts.py::test_run_port_models_reject_unsafe_or_inconsistent_evidence PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_validation_modes_module_imports_in_a_fresh_interpreter PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_validation_mode_vocabulary_is_exact_and_canonical PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_legacy_mode_aliases_are_migration_only PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_mode_policies_preserve_distinct_intents PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_release_policy_requires_final_decision_and_artifact_verification PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_quick_scenario_policy_activates_scenario_evidence_chain PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_semantic_stage_vocabulary_has_one_canonical_order PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_stage_registry_is_complete_unique_and_contiguous PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_stage_dependencies_always_point_backward PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_validation_stages_never_write_project_assets PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_process_backed_stages_preserve_raw_evidence PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_each_owned_stage_output_has_one_owner PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_release_gate_and_manifest_requirements_are_release_specific PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_validation_package_initializer_is_import_free PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_validation_public_module_is_a_reexport_only_facade PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_validation_and_overall_statuses_remain_distinct_dimensions PASSED [  9%]
+tests/contracts/test_validation_contracts.py::test_pipeline_status_aggregation_uses_required_results PASSED [ 10%]
+tests/contracts/test_validation_contracts.py::test_pipeline_results_enforce_status_error_kind_consistency PASSED [ 10%]
+tests/contracts/test_validation_contracts.py::test_pipeline_plan_requires_executors_for_required_stages PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_windows_launchers_are_fixed_repository_files PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_console_scripts_match_package_metadata PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_gui_launcher_defers_language_selection_to_the_application PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_has_a_minimal_safe_batch_preamble[launch_cli.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_has_a_minimal_safe_batch_preamble[launch_gui.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_resolves_and_quotes_its_own_repository_path[launch_cli.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_resolves_and_quotes_its_own_repository_path[launch_gui.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_invokes_only_its_documented_application_entrypoint[launch_cli.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_invokes_only_its_documented_application_entrypoint[launch_gui.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_forwards_arguments_and_preserves_child_exit_code[launch_cli.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_forwards_arguments_and_preserves_child_exit_code[launch_gui.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_reports_missing_environment_without_unsafe_temporary_files[launch_cli.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launcher_reports_missing_environment_without_unsafe_temporary_files[launch_gui.bat] PASSED [ 10%]
+tests/contracts/test_windows_contract.py::test_launchers_work_from_a_repository_path_with_spaces_and_preserve_exit_code PASSED [ 10%]
+
+--- fin de l’extrait ---
+
+[PASS] native-defluens-console — Defluens — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-dik — diK — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 357, "skipped": 2}
+
+[PASS] native-phrase-ops — Phrase Ops — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-semantik-phrase — SemantiK Architect — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 8}
+
+[PARTIAL] native-runtime-orchestrator — Runtime Orchestrator — Tests pytest documentés
+Aucun test pytest réussi confirmé.
+Comptes: {}
+--- extrait final de la sortie locale ---
+.................................................                        [100%]
+
+--- fin de l’extrait ---
+
+[PASS] native-spek — Spek — Suite pytest courante (CI propriétaire)
+Suite pytest courante terminée.
+Comptes: {"passed": 317, "skipped": 3}
+
+[PASS] native-kristal-v11 — Kristal — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 48, "passed": 48}
+
+[BLOCKED] native-compendium-pending — Compendium — Validation exécutable du Compendium
+Procédure documentaire disponible, aucun validateur exécutable complet vérifié. Pas de contrôle de hachage ajouté.
+
+[FAIL] native-gf-real-pending — GF Wordbench — Tests GF réels (opt-in local)
+La validation propriétaire a signalé un écart.
+Comptes: {"failed": 2, "passed": 5, "skipped": 5, "deselected": 4950}
+--- extrait final de la sortie locale ---
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+GF test executable: C:\mycode\Grammatical-Framework\gf-3.12-windows\gf.exe
+GF test RGL root: C:\mycode\Grammatical-Framework\gf-rgl
+rootdir: C:\mycode\Grammatical-Framework\GF_Wordbench
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 4962 items / 4950 deselected / 12 selected
+
+tests\integration\gf\test_artifact_observation.py s                      [  8%]
+tests\integration\gf\test_compile_failure.py .                           [ 16%]
+tests\integration\gf\test_compile_success.py F                           [ 25%]
+tests\integration\gf\test_paths_with_spaces.py .                         [ 33%]
+tests\integration\gf\test_pgf_build.py ss                                [ 50%]
+tests\integration\gf\test_scenario_execution.py ss                       [ 66%]
+tests\integration\gf\test_unicode.py .F                                  [ 83%]
+tests\integration\gf\test_version_probe.py ..                            [100%]
+
+================================== FAILURES ===================================
+________ test_real_gf_compiles_valid_module_and_records_fresh_artifact ________
+tests\integration\gf\test_compile_success.py:164: in test_real_gf_compiles_valid_module_and_records_fresh_artifact
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = ProcessResult(operation_id='compile-success', operation_kind=<ProcessOperationKind.COMPILE: 'compile'>, executable=Win...artifacts/gfo/CompileSuccessEng.gfo'), role='gfo', required=True, exists=False, kind_matches=False, size_bytes=None),)).exit_code
+_ test_real_gf_preserves_linguistic_unicode_through_scenario_and_normalization _
+tests\integration\gf\test_unicode.py:394: in test_real_gf_preserves_linguistic_unicode_through_scenario_and_normalization
+    assert markers.valid is True
+E   AssertionError: assert False is True
+E    +  where False = MarkerValidationResult(expected_section_ids=('unicode-roundtrip',), events=(), sections=(ScenarioSectionResult(id='uni...st-of-rejea/pytest-400/test_real_gf_preserves_linguis0/preuves-entrée-sortie/δοκιμή-日本語/raw/résultat-unicode.out.txt')).valid
+=========================== short test summary info ===========================
+SKIPPED [1] tests\integration\gf\test_artifact_observation.py:51: real GF is not configured; set one of: GF_WORDBENCH_GF_EXECUTABLE, GF_WORDBENCH_GF_EXE
+SKIPPED [2] tests\integration\gf\test_pgf_build.py:27: real GF integration requires GF_WORDBENCH_TEST_GF or gf on PATH
+SKIPPED [2] tests\integration\gf\test_scenario_execution.py:54: A real GF executable is required; set GF_WORDBENCH_GF_EXECUTABLE or place gf on PATH.
+FAILED tests/integration/gf/test_compile_success.py::test_real_gf_compiles_valid_module_and_records_fresh_artifact
+FAILED tests/integration/gf/test_unicode.py::test_real_gf_preserves_linguistic_unicode_through_scenario_and_normalization
+=========== 2 failed, 5 passed, 5 skipped, 4950 deselected in 8.74s ===========
+
+--- fin de l’extrait ---
+
+[BLOCKED] native-multilingual-e2e-pending — SemantiK Architect — Chaîne Kristal → diK → SA → GF → Spek
+Parcours officiel de bout en bout, runtime de test et autorisation éditoriale non établis. Aucun faux PASS.
+

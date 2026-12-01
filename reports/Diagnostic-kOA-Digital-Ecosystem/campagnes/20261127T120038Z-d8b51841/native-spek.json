@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-spek",
+  "owner": "Spek",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T12:01:30.320694+00:00",
+  "ended_at_utc": "2026-11-27T12:01:50.933350+00:00",
+  "cwd": "C:\\mycode\\Spek_Semantic-publishing\\Spek",
+  "python_executable": "C:\\mycode\\Spek_Semantic-publishing\\Spek\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "verdict": "FAIL",
+    "detail": "La validation propriétaire a signalé un écart.",
+    "source": "execution",
+    "exit_code": 1,
+    "counts": {
+      "tests": 242,
+      "errors": 12,
+      "skipped": 3,
+      "passed": 227
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T120038Z-d8b51841\\native-spek.log"
+}

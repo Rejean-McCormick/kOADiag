@@ -1,0 +1,371 @@
+kOADiag — diagnostic local de développement
+Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.
+Mode: developpement | Verdict: FAIL
+Début: 2026-11-27T00:35:27.423265+00:00 | Fin: 2026-11-27T00:36:02.798406+00:00
+
+[PASS] native-doc-tests — Doc Server — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 92, "skipped": 2, "passed": 90}
+
+[PASS] native-doc-sources — Doc Server — Résolution du catalogue courant
+Résolution du catalogue courant; aucun total historique imposé.
+Comptes: {"sources": 87, "languages": 12, "missing": 0}
+Observations: {"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": [], "missing_languages": [], "policy_source": "C0-local"}
+
+[PASS] native-c0-inventory — C0 — Synchronisation de l’inventaire courant
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-observatory — GF Observatory — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 51, "skipped": 1, "passed": 50}
+
+[PASS] native-gf-albanian — GF Albanian — CI légère propriétaire (sans compilation GF)
+Validation propriétaire terminée.
+Comptes: {}
+
+[FAIL] native-gf-wordbench — GF Wordbench — Tests pytest documentés
+La validation propriétaire a signalé un écart.
+Comptes: {"errors": 5}
+--- extrait final de la sortie locale ---
+
+=================================== ERRORS ====================================
+________ ERROR collecting tests/contracts/test_environment_contract.py ________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_environment_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_environment_contract.py:14: in <module>
+    from gf_wordbench.config import environment as config_environment
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+________ ERROR collecting tests/contracts/test_filesystem_contract.py _________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_filesystem_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_filesystem_contract.py:12: in <module>
+    from gf_wordbench.infrastructure.atomic_io import (
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+__________ ERROR collecting tests/contracts/test_model_contracts.py ___________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_model_contracts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_model_contracts.py:13: in <module>
+    from gf_wordbench.kernel.serialization import ProducerInfo
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+__________ ERROR collecting tests/contracts/test_process_contract.py __________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_process_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_process_contract.py:12: in <module>
+    from gf_wordbench.infrastructure import process as process_api
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+__________ ERROR collecting tests/contracts/test_product_boundary.py __________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_product_boundary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_product_boundary.py:13: in <module>
+    from gf_wordbench.config.models import ConfigurationResolutionRequest, RunConfig
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+=========================== short test summary info ===========================
+ERROR tests/contracts/test_environment_contract.py
+ERROR tests/contracts/test_filesystem_contract.py
+ERROR tests/contracts/test_model_contracts.py
+ERROR tests/contracts/test_process_contract.py
+ERROR tests/contracts/test_product_boundary.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!
+5 errors in 8.73s
+
+--- fin de l’extrait ---
+
+[PASS] native-defluens-console — Defluens — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[FAIL] native-dik — diK — Tests pytest documentés
+La validation propriétaire a signalé un écart.
+Comptes: {"errors": 39}
+--- extrait final de la sortie locale ---
+ervations, audit_lexeme_observations
+E   ModuleNotFoundError: No module named 'dik'
+____________ ERROR collecting tests/test_wikidata_mirror_alpha4.py ____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_mirror_alpha4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_mirror_alpha4.py:9: in <module>
+    from dik.mirror import fetch_dump
+E   ModuleNotFoundError: No module named 'dik'
+____________ ERROR collecting tests/test_wikidata_thematic_v52.py _____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_thematic_v52.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_thematic_v52.py:9: in <module>
+    from dik.resource_locator import discover_resources, save_registry
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_wikidata_v53.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_v53.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_v53.py:8: in <module>
+    from dik.scan14 import TARGET_LOCALES
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_wikidata_v54.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_v54.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_v54.py:10: in <module>
+    from dik.scan14 import TARGET_LOCALES
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_wikidata_v55.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_v55.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_v55.py:8: in <module>
+    from dik.scan14 import TARGET_LOCALES
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_world_cli.py ___________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_cli.py:3: in <module>
+    from dik.cli import make_parser, run, main
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_world_collection.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_collection.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_collection.py:5: in <module>
+    from dik.world_collection import build_collection_slots, audit_collection_slots
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_world_languages.py ________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_languages.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_languages.py:12: in <module>
+    from dik.world_languages import inspect_language_candidates, _canonical_line
+E   ModuleNotFoundError: No module named 'dik'
+_____________ ERROR collecting tests/test_world_reconciliation.py _____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_reconciliation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_reconciliation.py:6: in <module>
+    from dik.world_reconciliation import build_reconciliation, audit_reconciliation
+E   ModuleNotFoundError: No module named 'dik'
+________________ ERROR collecting tests/test_world_sources.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_sources.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_sources.py:5: in <module>
+    from dik.world_sources import inspect_resource_catalog
+E   ModuleNotFoundError: No module named 'dik'
+=========================== short test summary info ===========================
+ERROR tests/test_branch02_framework_parity.py
+ERROR tests/test_canonical_selection_v511.py
+ERROR tests/test_canonical_v11_federation_v510.py
+ERROR tests/test_compact.py
+ERROR tests/test_conciliation.py
+ERROR tests/test_dik.py
+ERROR tests/test_federated_registry_v59.py
+ERROR tests/test_gf_manifest_guard.py
+ERROR tests/test_iana_fetch.py
+ERROR tests/test_iana_registry.py
+ERROR tests/test_kristals14.py
+ERROR tests/test_large_import_alpha7.py
+ERROR tests/test_local_lexical_library_v57.py
+ERROR tests/test_mediawiki_redirect_adapter_alpha6.py
+ERROR tests/test_online_sources_v56.py
+ERROR tests/test_projection.py
+ERROR tests/test_resolution14.py
+ERROR tests/test_resource_locator.py
+ERROR tests/test_scan14.py
+ERROR tests/test_selection_graph_pin_v02.py
+ERROR tests/test_semantic_evidence_bridge_v58.py
+ERROR tests/test_semantik_handoff_v09.py
+ERROR tests/test_source_inventory.py
+ERROR tests/test_source_qualification_v5.py
+ERROR tests/test_v1_modules.py
+ERROR tests/test_v53_export.py
+ERROR tests/test_webapp_workbench.py
+ERROR tests/test_wikidata_evolution_alpha5.py
+ERROR tests/test_wikidata_lexemes.py
+ERROR tests/test_wikidata_mirror_alpha4.py
+ERROR tests/test_wikidata_thematic_v52.py
+ERROR tests/test_wikidata_v53.py
+ERROR tests/test_wikidata_v54.py
+ERROR tests/test_wikidata_v55.py
+ERROR tests/test_world_cli.py
+ERROR tests/test_world_collection.py
+ERROR tests/test_world_languages.py
+ERROR tests/test_world_reconciliation.py
+ERROR tests/test_world_sources.py
+!!!!!!!!!!!!!!!!!! Interrupted: 39 errors during collection !!!!!!!!!!!!!!!!!!!
+39 errors in 3.59s
+
+--- fin de l’extrait ---
+
+[PASS] native-phrase-ops — Phrase Ops — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[BLOCKED] native-semantik-phrase — SemantiK Architect — Tests pytest documentés
+Dépendance Python ou environnement de test indisponible.
+Comptes: {}
+--- extrait final de la sortie locale ---
+C:\mycode\SemantiK_Architect\SemantiK_Architect\.venv\Scripts\python.exe: No module named pytest
+
+--- fin de l’extrait ---
+
+[BLOCKED] native-runtime-orchestrator — Runtime Orchestrator — Tests pytest documentés
+Dépendance Python ou environnement de test indisponible.
+Comptes: {}
+--- extrait final de la sortie locale ---
+C:\mycode\SemantiK_Architect\SemantiK_Runtime_Orchestrator\.venv\Scripts\python.exe: No module named pytest
+
+--- fin de l’extrait ---
+
+[FAIL] native-spek — Spek — Suite unittest courante
+La validation propriétaire a signalé un écart.
+Comptes: {"tests": 232}
+--- extrait final de la sortie locale ---
+ueue.QueueTests.test_reject_auto_language_qualification) ... ok
+test_reject_auto_publication (test_unesco_pilot_queue.QueueTests.test_reject_auto_publication) ... ok
+test_reject_fake_canon (test_unesco_pilot_queue.QueueTests.test_reject_fake_canon) ... ok
+test_reject_missing_locale (test_unesco_pilot_queue.QueueTests.test_reject_missing_locale) ... ok
+test_reject_qid_match_promotion (test_unesco_pilot_queue.QueueTests.test_reject_qid_match_promotion) ... ok
+test_14_language_scope_does_not_imply_qualification (test_unesco_private_drafts.TestPrivateDrafts.test_14_language_scope_does_not_imply_qualification) ... ok
+test_bad_source_ref_refuses (test_unesco_private_drafts.TestPrivateDrafts.test_bad_source_ref_refuses) ... ok
+test_fingerprint_is_independent_of_language (test_unesco_private_drafts.TestPrivateDrafts.test_fingerprint_is_independent_of_language) ... ok
+test_generates_only_frozen_text_no_public_rights (test_unesco_private_drafts.TestPrivateDrafts.test_generates_only_frozen_text_no_public_rights) ... ok
+test_missing_ka_refuses (test_unesco_private_drafts.TestPrivateDrafts.test_missing_ka_refuses) ... ok
+test_no_kq_refuses (test_unesco_private_drafts.TestPrivateDrafts.test_no_kq_refuses) ... ok
+test_rejects_falsely_qualified_ai_text (test_unesco_private_drafts.TestPrivateDrafts.test_rejects_falsely_qualified_ai_text) ... ok
+test_rejects_falsely_qualified_semantik (test_unesco_private_drafts.TestPrivateDrafts.test_rejects_falsely_qualified_semantik) ... ok
+test_reviewed_ai_requires_external_review (test_unesco_private_drafts.TestPrivateDrafts.test_reviewed_ai_requires_external_review) ... ok
+test_assembled_projections_share_one_kristal_not_translation (test_unesco_private_multilingual.TestMultilingual.test_assembled_projections_share_one_kristal_not_translation) ... ok
+test_duplicate_locale_refused (test_unesco_private_multilingual.TestMultilingual.test_duplicate_locale_refused) ... ok
+test_extra_unlisted_file_refused (test_unesco_private_multilingual.TestMultilingual.test_extra_unlisted_file_refused) ... ok
+test_fake_public_flag_refused (test_unesco_private_multilingual.TestMultilingual.test_fake_public_flag_refused) ... ok
+test_graph_mismatch_refused (test_unesco_private_multilingual.TestMultilingual.test_graph_mismatch_refused) ... ok
+test_semantic_drift_refused (test_unesco_private_multilingual.TestMultilingual.test_semantic_drift_refused) ... ok
+test_single_locale_does_not_fill_missing_573 (test_unesco_private_multilingual.TestMultilingual.test_single_locale_does_not_fill_missing_573) ... ok
+test_symlinked_article_refused (test_unesco_private_multilingual.TestMultilingual.test_symlinked_article_refused) ... ok
+test_tampered_article_refused (test_unesco_private_multilingual.TestMultilingual.test_tampered_article_refused) ... ok
+test_full_private_site_no_html_injection (test_unesco_private_reader_v17.TestPrivateReader.test_full_private_site_no_html_injection) ... ok
+test_no_canonical_laundering (test_unesco_private_reader_v17.TestPrivateReader.test_no_canonical_laundering) ... ok
+test_reject_attested_claim_from_editorial (test_unesco_private_reader_v17.TestPrivateReader.test_reject_attested_claim_from_editorial) ... ok
+test_reject_external_relation (test_unesco_private_reader_v17.TestPrivateReader.test_reject_external_relation) ... ok
+test_english_realizations (test_wiki_templates.WikiTemplatesTests.test_english_realizations) ... ok
+test_markup_is_literal_not_rendered_as_html (test_wiki_templates.WikiTemplatesTests.test_markup_is_literal_not_rendered_as_html) ... ok
+test_mutated_markdown_is_detected (test_wiki_templates.WikiTemplatesTests.test_mutated_markdown_is_detected) ... ok
+test_no_git_checkout_output (test_wiki_templates.WikiTemplatesTests.test_no_git_checkout_output) ... ok
+test_no_overwrite_on_second_run (test_wiki_templates.WikiTemplatesTests.test_no_overwrite_on_second_run) ... ok
+test_production_requires_semantik_and_verified_kristal (test_wiki_templates.WikiTemplatesTests.test_production_requires_semantik_and_verified_kristal) ... ok
+test_qualified_semantik_binding_with_pinned_mock_state (test_wiki_templates.WikiTemplatesTests.test_qualified_semantik_binding_with_pinned_mock_state) ... ok
+test_registry_covers_19_profiles_and_27_layouts (test_wiki_templates.WikiTemplatesTests.test_registry_covers_19_profiles_and_27_layouts) ... ok
+test_slug_cannot_escape_private_directory (test_wiki_templates.WikiTemplatesTests.test_slug_cannot_escape_private_directory) ... ok
+test_valid_hybrid_markdown_and_verification (test_wiki_templates.WikiTemplatesTests.test_valid_hybrid_markdown_and_verification) ... ok
+test_wrong_layout_for_archetype_is_blocked (test_wiki_templates.WikiTemplatesTests.test_wrong_layout_for_archetype_is_blocked) ... ok
+
+======================================================================
+ERROR: test_end_to_end_pdf_and_document_integrity (test_education_v05.EducationalInteroperability.test_end_to_end_pdf_and_document_integrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\mycode\Spek_Semantic-publishing\Spek\spek\render.py", line 309, in article_pdf
+    from reportlab.lib import colors
+ModuleNotFoundError: No module named 'reportlab'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_education_v05.py", line 117, in test_end_to_end_pdf_and_document_integrity
+    article_pdf(model,lang,Path(t)/f'{lang}.pdf')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\spek\render.py", line 316, in article_pdf
+    raise RuntimeError('PDF requires reportlab. Install: pip install -r requirements.txt') from err
+RuntimeError: PDF requires reportlab. Install: pip install -r requirements.txt
+
+======================================================================
+ERROR: test_render_v02 (unittest.loader._FailedTest.test_render_v02)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_render_v02
+Traceback (most recent call last):
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_render_v02.py", line 8, in <module>
+    from pypdf import PdfReader
+ModuleNotFoundError: No module named 'pypdf'
+
+
+======================================================================
+ERROR: test_pdf_specialized_layout (test_specialized_layouts.SpecializedIntegrationTests.test_pdf_specialized_layout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\mycode\Spek_Semantic-publishing\Spek\spek\render.py", line 309, in article_pdf
+    from reportlab.lib import colors
+ModuleNotFoundError: No module named 'reportlab'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\mycode\Spek_Semantic-publishing\Spek\tests\test_specialized_layouts.py", line 121, in test_pdf_specialized_layout
+    article_pdf(compiled,'fr',dest)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\mycode\Spek_Semantic-publishing\Spek\spek\render.py", line 316, in article_pdf
+    raise RuntimeError('PDF requires reportlab. Install: pip install -r requirements.txt') from err
+RuntimeError: PDF requires reportlab. Install: pip install -r requirements.txt
+
+----------------------------------------------------------------------
+Ran 232 tests in 17.968s
+
+FAILED (errors=3, skipped=2)
+IMPORTED: 2 phrase bindings (fixture only) → C:\Users\rejea\AppData\Local\Temp\tmpmui2mkdq\import.json
+VERIFIED: 10 files · demonstration
+BUILD: demonstration · 10 artifacts · fr,en,it · C:\Users\rejea\AppData\Local\Temp\tmpxnvnc4e2\site
+VERIFIED: 10 files · demonstration
+
+--- fin de l’extrait ---
+
+[PASS] native-kristal-v11 — Kristal — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 48, "passed": 48}
+
+[BLOCKED] native-compendium-pending — Compendium — Validation exécutable du Compendium
+Procédure documentaire disponible, aucun validateur exécutable complet vérifié. Pas de contrôle de hachage ajouté.
+
+[BLOCKED] native-gf-real-pending — GF Wordbench — Compilation GF et scénarios réels
+Raccorder le lanceur propriétaire de compilation/scénarios après revue du code, des prérequis GF et des écritures. Les tests Python ne prouvent pas la qualification linguistique.
+
+[BLOCKED] native-multilingual-e2e-pending — SemantiK Architect — Chaîne Kristal → diK → SA → GF → Spek
+Parcours officiel de bout en bout, runtime de test et autorisation éditoriale non établis. Aucun faux PASS.
+

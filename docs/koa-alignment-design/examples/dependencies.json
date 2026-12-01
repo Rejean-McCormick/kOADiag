@@ -1,0 +1,26 @@
+{
+  "format": "koa.alignment.dependencies.v1",
+  "run_id": "fixture-001",
+  "edges": [
+    {
+      "edge_id": "demo-edge",
+      "boundary_key": null,
+      "consumer": "demo/consumer",
+      "provider": "demo/provider",
+      "capability": "demo.read",
+      "contract_id": "demo.read",
+      "contract_version": "1.0.0",
+      "expected_digest": null,
+      "dialect": "SEMVER",
+      "constraint": "^1.0.0",
+      "review": "APPROVED",
+      "required": true,
+      "source": {
+        "kind": "SYNTHETIC",
+        "locator": "fixture only",
+        "sha256": null,
+        "observed_at": "2026-11-30T20:00:00Z"
+      }
+    }
+  ]
+}

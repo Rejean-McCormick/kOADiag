@@ -76,7 +76,7 @@ def stream_process(command, cwd, on_line, *, timeout, cancel=None, owned=False):
     """
     if cancel is not None and cancel.is_set():
         raise ValidationCancelled()
-    with tempfile.TemporaryDirectory(prefix='koadiag-') as temp:
+    with tempfile.TemporaryDirectory(prefix='koadiag-', ignore_cleanup_errors=True) as temp:
         output = Path(temp) / 'progress.log'
         with output.open('wb') as writer, output.open('rb') as reader:
             proc = subprocess.Popen(

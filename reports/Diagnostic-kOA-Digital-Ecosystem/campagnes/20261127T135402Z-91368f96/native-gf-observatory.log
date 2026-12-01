@@ -1,0 +1,56 @@
+test_cannot_add_out_of_scope_language (test_cli.CliTests.test_cannot_add_out_of_scope_language) ... ok
+test_doctor (test_cli.CliTests.test_doctor) ... ok
+test_import_and_reporting (test_cli.CliTests.test_import_and_reporting) ... ok
+test_no_duplicate_import (test_cli.CliTests.test_no_duplicate_import) ... ok
+test_verify_does_not_create_db (test_cli.CliTests.test_verify_does_not_create_db) ... ok
+test_api_rejects_bad_host (test_http.HttpTests.test_api_rejects_bad_host) ... ok
+test_dashboard_assets (test_http.HttpTests.test_dashboard_assets) ... ok
+test_endpoint_does_not_include_raw_windows_path (test_http.HttpTests.test_endpoint_does_not_include_raw_windows_path) ... ok
+test_health (test_http.HttpTests.test_health) ... ok
+test_http_api_is_read_only (test_http.HttpTests.test_http_api_is_read_only) ... ok
+test_languages_and_scenarios (test_http.HttpTests.test_languages_and_scenarios) ... ok
+test_matrix_does_not_promote (test_http.HttpTests.test_matrix_does_not_promote) ... ok
+test_noncore_language_refused (test_http.HttpTests.test_noncore_language_refused) ... ok
+test_status (test_http.HttpTests.test_status) ... ok
+test_unknown_param_rejected (test_http.HttpTests.test_unknown_param_rejected) ... ok
+test_archive_integrity_hash_is_exact (test_pilot_reader.PilotReaderTests.test_archive_integrity_hash_is_exact) ... ok
+test_corrupt_zip (test_pilot_reader.PilotReaderTests.test_corrupt_zip) ... ok
+test_counters_mismatch (test_pilot_reader.PilotReaderTests.test_counters_mismatch) ... ok
+test_failed_probe_is_still_evidence (test_pilot_reader.PilotReaderTests.test_failed_probe_is_still_evidence) ... ok
+test_fingerprint_key_order (test_pilot_reader.PilotReaderTests.test_fingerprint_key_order) ... ok
+test_fixed_languages (test_pilot_reader.PilotReaderTests.test_fixed_languages) ... ok
+test_no_review_claim_without_provenance (test_pilot_reader.PilotReaderTests.test_no_review_claim_without_provenance) ... ok
+test_nonfinite_and_duplicate_json (test_pilot_reader.PilotReaderTests.test_nonfinite_and_duplicate_json) ... ok
+test_scenario_text_mismatch (test_pilot_reader.PilotReaderTests.test_scenario_text_mismatch) ... ok
+test_second_root_refused (test_pilot_reader.PilotReaderTests.test_second_root_refused) ... ok
+test_strict_fifteen_only (test_pilot_reader.PilotReaderTests.test_strict_fifteen_only) ... ok
+test_subset_selection (test_pilot_reader.PilotReaderTests.test_subset_selection) ... ok
+test_success_14_languages (test_pilot_reader.PilotReaderTests.test_success_14_languages) ... ok
+test_unicode_not_normalized (test_pilot_reader.PilotReaderTests.test_unicode_not_normalized) ... ok
+test_zip_duplicate_member (test_pilot_reader.PilotReaderTests.test_zip_duplicate_member) ... ok
+test_zip_slip (test_pilot_reader.PilotReaderTests.test_zip_slip) ... ok
+test_provided_full_batch_when_explicitly_available (test_real_source.RealArchiveAcceptance.test_provided_full_batch_when_explicitly_available) ... skipped 'Set GF_OBSERVATORY_REAL_BATCH to an operator-owned complete WordBench pilot ZIP'
+test_config_source_writes_rejected (test_security.ArchiveSecurity.test_config_source_writes_rejected) ... ok
+test_config_wildcard_binding_rejected (test_security.ArchiveSecurity.test_config_wildcard_binding_rejected) ... ok
+test_oversized_declared_member_rejected (test_security.ArchiveSecurity.test_oversized_declared_member_rejected) ... ok
+test_symlink_member_rejected (test_security.ArchiveSecurity.test_symlink_member_rejected) ... ok
+test_symlink_source_rejected (test_security.ArchiveSecurity.test_symlink_source_rejected) ... ok
+test_attempt_rejected (test_service.ServiceTests.test_attempt_rejected) ... ok
+test_backup_outside_state_dir (test_service.ServiceTests.test_backup_outside_state_dir) ... ok
+test_core14_only (test_service.ServiceTests.test_core14_only) ... ok
+test_export_require_approval (test_service.ServiceTests.test_export_require_approval) ... ok
+test_import_persists_14_languages (test_service.ServiceTests.test_import_persists_14_languages) ... ok
+test_replay_idempotent (test_service.ServiceTests.test_replay_idempotent) ... ok
+test_scope_subset (test_service.ServiceTests.test_scope_subset) ... ok
+test_source_not_modified (test_service.ServiceTests.test_source_not_modified) ... ok
+test_static_not_over_db (test_service.ServiceTests.test_static_not_over_db) ... ok
+test_static_preserves_unrelated_folder (test_service.ServiceTests.test_static_preserves_unrelated_folder) ... ok
+test_static_redaction_four_files (test_service.ServiceTests.test_static_redaction_four_files) ... ok
+test_stored_after_source_removed (test_service.ServiceTests.test_stored_after_source_removed) ... ok
+test_trend_no_baseline (test_service.ServiceTests.test_trend_no_baseline) ... ok
+test_zero_evidence (test_service.ServiceTests.test_zero_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 12.055s
+
+OK (skipped=1)

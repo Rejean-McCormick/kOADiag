@@ -1,0 +1,54 @@
+{
+  "schema": "kristaldiag.level-result.v1",
+  "standard": "KristalDiag",
+  "standard_version": "1.0.0-alpha.4",
+  "run_id": "20261126T170347Z-e538c736",
+  "profile": null,
+  "level_id": "K14",
+  "level_name": "Conformance & Release Gate",
+  "target_root": "C:\\mycode\\Kristal\\Kristal-Framework",
+  "started_at": "2026-11-26T17:03:55.794589Z",
+  "ended_at": "2026-11-26T17:03:55.794589Z",
+  "duration_seconds": 0.0,
+  "verdict": "FAIL",
+  "findings": [
+    {
+      "id": "K14-GATE-002",
+      "verdict": "FAIL",
+      "category": "conformance",
+      "message": "Conformance gate evaluated 4 required levels for diagnostic/campaign.",
+      "evidence": [
+        {
+          "level": "N00",
+          "verdict": "PASS",
+          "effective_verdict": "PASS"
+        },
+        {
+          "level": "N01",
+          "verdict": "PASS",
+          "effective_verdict": "PASS"
+        },
+        {
+          "level": "N02",
+          "verdict": "PASS",
+          "effective_verdict": "PASS"
+        },
+        {
+          "level": "K32",
+          "verdict": "FAIL",
+          "effective_verdict": "FAIL"
+        }
+      ],
+      "impact": "This verdict qualifies evidence; it does not grant execution authority."
+    }
+  ],
+  "artifacts": [],
+  "metadata": {
+    "required_levels": [
+      "N00",
+      "N01",
+      "N02",
+      "K32"
+    ]
+  }
+}

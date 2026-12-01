@@ -1,3 +1,9 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
+> **6.0.3 — Politique actuelle :** [Profil Développement](../../GUIDE-DEVELOPPEMENT-V603.md). Les verrous d’intégrité des validations natives 6.0.2 sont retirés. Les descriptions 6.0.2 ci-dessous sont historiques ; ne pas les interpréter comme le comportement courant.
+
 <!-- kOA Doc Server · Docs IA · lot 01 · source datée, non-certifiante -->
 # Documentation IA — kOADiag
 
@@ -28,7 +34,7 @@
 
 ## Incertitudes et limites explicites
 
-- La version observée dans le snapshot est documentée 5.7.0; le poste peut avoir une version différente.
+- Les références historiques sont 5.7.0; le snapshot du 26 novembre à 19 h 12 contient 6.0.1. L’overlay 6.0.2 ajoute les validations natives C0 / Doc Server; vérifier la version réellement installée.
 - La collecte peut ignorer des fichiers volumineux, sans que ceux-ci soient corrompus.
 
 ## Sources à relire
@@ -41,3 +47,11 @@
 - [`koa_ecosystem_diag/documentary_scope.py`](../../koa_ecosystem_diag/documentary_scope.py) — Périmètre documentaire.
 - [`koa_ecosystem_diag/full_validation.py`](../../koa_ecosystem_diag/full_validation.py) — Vérification intégrale.
 - [`koa-ecosystem-diag.config.json`](../../koa-ecosystem-diag.config.json) — Configuration déclarée.
+
+## Validation native documentaire — 6.0.2
+
+Lire le [guide des validations natives](../../GUIDE-VALIDATIONS-NATIVES-V602.md) avant toute exécution. L’onglet Validation et la CLI partagent le profil Documentaire (C0/Doc Server). Les commandes épinglées et les preuves restent sous les autorités propriétaires; aucun effet E2E ou publication implicite.
+
+## Konstellation / Koreograph
+
+Les contrôles Node locaux sont raccordés dans le [guide Développement](../../GUIDE-DEVELOPPEMENT-V603.md). Les preuves des campagnes réelles restent chez Konstellation ; aucun démarrage ou accès aux Kristals privés implicite.

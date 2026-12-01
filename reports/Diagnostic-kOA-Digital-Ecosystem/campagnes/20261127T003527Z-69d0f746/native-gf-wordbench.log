@@ -1,0 +1,45 @@
+
+=================================== ERRORS ====================================
+________ ERROR collecting tests/contracts/test_environment_contract.py ________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_environment_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_environment_contract.py:14: in <module>
+    from gf_wordbench.config import environment as config_environment
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+________ ERROR collecting tests/contracts/test_filesystem_contract.py _________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_filesystem_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_filesystem_contract.py:12: in <module>
+    from gf_wordbench.infrastructure.atomic_io import (
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+__________ ERROR collecting tests/contracts/test_model_contracts.py ___________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_model_contracts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_model_contracts.py:13: in <module>
+    from gf_wordbench.kernel.serialization import ProducerInfo
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+__________ ERROR collecting tests/contracts/test_process_contract.py __________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_process_contract.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_process_contract.py:12: in <module>
+    from gf_wordbench.infrastructure import process as process_api
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+__________ ERROR collecting tests/contracts/test_product_boundary.py __________
+ImportError while importing test module 'C:\mycode\Grammatical-Framework\GF_Wordbench\tests\contracts\test_product_boundary.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests\contracts\test_product_boundary.py:13: in <module>
+    from gf_wordbench.config.models import ConfigurationResolutionRequest, RunConfig
+E   ModuleNotFoundError: No module named 'gf_wordbench'
+=========================== short test summary info ===========================
+ERROR tests/contracts/test_environment_contract.py
+ERROR tests/contracts/test_filesystem_contract.py
+ERROR tests/contracts/test_model_contracts.py
+ERROR tests/contracts/test_process_contract.py
+ERROR tests/contracts/test_product_boundary.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 5 errors during collection !!!!!!!!!!!!!!!!!!!
+5 errors in 8.73s

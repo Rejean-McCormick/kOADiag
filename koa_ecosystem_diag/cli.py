@@ -7,6 +7,13 @@ from .framework import load_manifest,load_config,read_json
 
 
 def main(argv=None):
+    args = sys.argv[1:] if argv is None else list(argv)
+    if args and args[0] == 'alignment':
+        from .alignment_cli import cli
+        return cli(args[1:])
+    if args and args[0] == 'campagne':
+        from .ecosystem_campaign import cli
+        return cli(args[1:])
     p=argparse.ArgumentParser(description='Diagnostic du kOA Digital Ecosystem - architecture LevelUpDiag')
     p.add_argument('action',nargs='?',default='run',choices=['run','history','manifest','export-audit','ports','_worker'])
     p.add_argument('selection',nargs='?',default='complet')

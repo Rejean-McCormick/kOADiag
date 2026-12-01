@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-defluens-console",
+  "owner": "Defluens",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T13:56:42.393922+00:00",
+  "ended_at_utc": "2026-11-27T13:56:43.665903+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\ars-magna-defluens",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_console.py",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 5,
+      "passed": 5
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T135402Z-91368f96\\native-defluens-console.log"
+}

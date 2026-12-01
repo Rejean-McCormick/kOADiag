@@ -3,12 +3,12 @@
   "standard": "LevelUpDiag",
   "standard_version": "1.0.0",
   "suite": "Diagnostic du kOA Digital Ecosystem",
-  "suite_version": "5.7.0",
-  "run_id": "20261125T031522Z-f7aeaddd",
+  "suite_version": "6.0.3",
+  "run_id": "20261127T204501Z-77cf04cf",
   "selection": "validation-integrale",
   "target_repo_root": "C:\\mycode",
-  "started_at": "2026-11-25T03:15:22+00:00",
-  "ended_at": "2026-11-25T03:17:19+00:00",
+  "started_at": "2026-11-27T20:45:01+00:00",
+  "ended_at": "2026-11-27T20:46:55+00:00",
   "verdict": "PARTIAL",
   "counts": {
     "PASS": 0,
@@ -27,15 +27,15 @@
       "declared": 55,
       "truncated": 0,
       "complete": false,
-      "eligible_files": 21854,
-      "scanned_files": 21833,
+      "eligible_files": 22053,
+      "scanned_files": 22032,
       "unselected_files": 0,
       "oversized_files": 21,
       "unreadable_files": 0,
       "empty_repo_surfaces": 0,
       "scan_scope": "code/configuration (hors dossiers exclus)"
     },
-    "relations": 66,
+    "relations": 67,
     "api": {
       "static_calls": 5,
       "routes_matched": 0,
@@ -58,9 +58,9 @@
       "explanation": "La validation A à Z exige un référentiel exhaustif de parcours et des preuves indépendantes de chaque frontière; les exports restent des observations, pas une preuve universelle."
     },
     "boundary_registry": {
-      "registered": 66,
-      "observed": 66,
-      "new_or_unreviewed": 25,
+      "registered": 67,
+      "observed": 67,
+      "new_or_unreviewed": 26,
       "approved": 11,
       "required": 4,
       "optional": 7,
@@ -72,7 +72,7 @@
       "global_e2e_certified": false
     },
     "boundary_evidence": {
-      "registered": 66,
+      "registered": 67,
       "required": 4,
       "required_in_journey": 2,
       "required_without_journey": 2,
@@ -85,7 +85,7 @@
       "required_integrated_proven": 0,
       "documentary_aligned": false,
       "required_scope_complete": false,
-      "review_pending": 49,
+      "review_pending": 50,
       "attested_not_e2e": 0,
       "global_certified": false
     },
@@ -101,7 +101,7 @@
   },
   "comparison": {
     "available": true,
-    "previous_run_id": "20261125T004130Z-3c91e39f",
+    "previous_run_id": "20261127T135406Z-1e3f1d4e",
     "report": "delta.json"
   },
   "expected_levels": [
@@ -233,7 +233,7 @@
     "counts": {
       "SKIP": 62,
       "PASS": 50,
-      "PARTIAL": 79
+      "PARTIAL": 81
     },
     "required_total": 65,
     "required_pass": 50,

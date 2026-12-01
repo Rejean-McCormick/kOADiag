@@ -1,0 +1,136 @@
+kOADiag — diagnostic local de développement
+Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.
+Mode: developpement | Verdict: FAIL
+Début: 2026-11-27T13:50:42.076161+00:00 | Fin: 2026-11-27T13:52:02.332703+00:00
+
+[PASS] native-doc-tests — Doc Server — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 92, "skipped": 2, "passed": 90}
+
+[PASS] native-doc-sources — Doc Server — Résolution du catalogue courant
+Résolution du catalogue courant; aucun total historique imposé.
+Comptes: {"sources": 87, "languages": 12, "missing": 0}
+Observations: {"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": [], "missing_languages": [], "policy_source": "C0-local"}
+
+[PASS] native-c0-inventory — C0 — Synchronisation de l’inventaire courant
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-observatory — GF Observatory — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 51, "skipped": 1, "passed": 50}
+
+[PASS] native-gf-albanian — GF Albanian — CI légère propriétaire (sans compilation GF)
+Validation propriétaire terminée.
+Comptes: {}
+
+[FAIL] native-gf-wordbench — GF Wordbench — Wordbench Python — contrats ciblés et noyau (non exhaustif)
+La validation propriétaire a signalé un écart.
+Comptes: {"failed": 4, "passed": 489}
+--- extrait final de la sortie locale ---
+y::test_status_values_round_trip_through_canonical_boundaries[ChangeKind-expected5] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[ValidationMode-expected6] PASSED [ 93%]
+tests/unit/kernel/test_statuses.py::test_status_values_round_trip_through_canonical_boundaries[TargetKind-expected7] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ValidationStatus-expected0] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[OverallStatus-expected1] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ExecutionState-expected2] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[DiagnosticClass-expected3] PASSED [ 94%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ErrorKind-expected4] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ChangeKind-expected5] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[ValidationMode-expected6] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_status_enums_are_string_enums_without_aliases[TargetKind-expected7] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ValidationStatus-expected0] PASSED [ 95%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[OverallStatus-expected1] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ExecutionState-expected2] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[DiagnosticClass-expected3] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ErrorKind-expected4] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ChangeKind-expected5] PASSED [ 96%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[ValidationMode-expected6] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_unknown_status_values_are_rejected[TargetKind-expected7] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ValidationStatus-expected0] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[OverallStatus-expected1] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ExecutionState-expected2] PASSED [ 97%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[DiagnosticClass-expected3] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ErrorKind-expected4] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ChangeKind-expected5] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[ValidationMode-expected6] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_member_names_are_case_sensitive[TargetKind-expected7] PASSED [ 98%]
+tests/unit/kernel/test_statuses.py::test_module_exports_only_the_canonical_status_owners PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_equal_text_does_not_merge_distinct_contract_dimensions PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_validation_and_overall_status_have_different_terminal_domains PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_execution_state_does_not_encode_not_started PASSED [ 99%]
+tests/unit/kernel/test_statuses.py::test_mode_and_target_dimensions_remain_independent PASSED [100%]
+
+================================== FAILURES ===================================
+_______________ test_functional_module_import_graph_is_acyclic ________________
+tests\contracts\test_dependency_directions.py:485: in test_functional_module_import_graph_is_acyclic
+    assert not cycles, "Functional-module import cycles are prohibited: " + "; ".join(
+E   AssertionError: Functional-module import cycles are prohibited: diagnostics -> reporting -> runs -> validation
+E   assert not (frozenset({'diagnostics', 'reporting', 'runs', 'validation'}),)
+________ test_entrypoints_do_not_import_concrete_mechanisms_or_stages _________
+tests\contracts\test_dependency_directions.py:541: in test_entrypoints_do_not_import_concrete_mechanisms_or_stages
+    assert not violations, (
+E   AssertionError: Entrypoints must use bootstrap or public application contracts:
+E     C:\mycode\Grammatical-Framework\GF_Wordbench\src\gf_wordbench\entrypoints\gui\runtime.py:22: gf_wordbench.entrypoints.gui.runtime -> gf_wordbench.config.environment (GF_EXECUTABLE_ENV, OUTPUT_ROOT_ENV)
+E     C:\mycode\Grammatical-Framework\GF_Wordbench\src\gf_wordbench\entrypoints\gui\runtime.py:25: gf_wordbench.entrypoints.gui.runtime -> gf_wordbench.config.resolver (resolve_configuration)
+E     C:\mycode\Grammatical-Framework\GF_Wordbench\src\gf_wordbench\entrypoints\gui\startup.py:1541: gf_wordbench.entrypoints.gui.startup -> gf_wordbench.state.repository (StateRepository)
+E   assert not [ImportEdge(importer='gf_wordbench.entrypoints.gui.runtime', imported='gf_wordbench.config.environment', path=WindowsPath('C:/mycode/Grammatical-Framework/GF_Wordbench/src/gf_wordbench/entrypoints/gui/runtime.py'), line=22, imported_names=('GF_EXECUTABLE_ENV', 'OUTPUT_ROOT_ENV')), ImportEdge(importer='gf_wordbench.entrypoints.gui.runtime', imported='gf_wordbench.config.resolver', path=WindowsPath('C:/mycode/Grammatical-Framework/GF_Wordbench/src/gf_wordbench/entrypoints/gui/runtime.py'), line=25, imported_names=('resolve_configuration',)), ImportEdge(importer='gf_wordbench.entrypoints.gui.startup', imported='gf_wordbench.state.repository', path=WindowsPath('C:/mycode/Grammatical-Framework/GF_Wordbench/src/gf_wordbench/entrypoints/gui/startup.py'), line=1541, imported_names=('StateRepository',))]
+_____ test_language_probe_does_not_reimplement_recursive_source_inventory _____
+tests\contracts\test_dependency_directions.py:580: in test_language_probe_does_not_reimplement_recursive_source_inventory
+    assert not violations, (
+E   AssertionError: The language probe must delegate recursive source inventory to the existing selection service through an injected port:
+E     C:\mycode\Grammatical-Framework\GF_Wordbench\src\gf_wordbench\projects\languages\probe.py:1250: language probe performs os.walk
+E   assert not ['C:\\mycode\\Grammatical-Framework\\GF_Wordbench\\src\\gf_wordbench\\projects\\languages\\probe.py:1250: language probe performs os.walk']
+___________ test_runtime_startup_does_not_import_catalog_authority ____________
+tests\contracts\test_dependency_directions.py:606: in test_runtime_startup_does_not_import_catalog_authority
+    assert not violations, (
+E   AssertionError: ADR-0015 normal startup must not import or reference the retired catalog/bundle authority:
+E     C:\mycode\Grammatical-Framework\GF_Wordbench\src\gf_wordbench\entrypoints\gui\runtime.py:36: gf_wordbench.entrypoints.gui.runtime -> gf_wordbench.entrypoints.gui.panels.validation (ValidationChoice, ValidationPanel, ValidationPanelCatalog, ValidationPanelValues)
+E   assert not ['C:\\mycode\\Grammatical-Framework\\GF_Wordbench\\src\\gf_wordbench\\entrypoints\\gui\\runtime.py:36: gf_wordbench.entrypoints.gui.runtime -> gf_wordbench.entrypoints.gui.panels.validation (ValidationChoice, ValidationPanel, ValidationPanelCatalog, ValidationPanelValues)']
+=========================== short test summary info ===========================
+FAILED tests/contracts/test_dependency_directions.py::test_functional_module_import_graph_is_acyclic
+FAILED tests/contracts/test_dependency_directions.py::test_entrypoints_do_not_import_concrete_mechanisms_or_stages
+FAILED tests/contracts/test_dependency_directions.py::test_language_probe_does_not_reimplement_recursive_source_inventory
+FAILED tests/contracts/test_dependency_directions.py::test_runtime_startup_does_not_import_catalog_authority
+======================= 4 failed, 489 passed in 38.31s ========================
+
+--- fin de l’extrait ---
+
+[PASS] native-defluens-console — Defluens — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-dik — diK — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 357, "skipped": 2}
+
+[PASS] native-phrase-ops — Phrase Ops — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-semantik-phrase — SemantiK Architect — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 8}
+
+[PASS] native-runtime-orchestrator — Runtime Orchestrator — Suite pytest courante (résumé explicite)
+Suite pytest courante terminée.
+Comptes: {"passed": 49}
+
+[PASS] native-spek — Spek — Suite pytest courante (CI propriétaire)
+Suite pytest courante terminée.
+Comptes: {"passed": 317, "skipped": 3}
+
+[PASS] native-kristal-v11 — Kristal — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 48, "passed": 48}
+
+[BLOCKED] native-compendium-pending — Compendium — Validation exécutable du Compendium
+Procédure documentaire disponible, aucun validateur exécutable complet vérifié. Pas de contrôle de hachage ajouté.
+
+[PASS] native-gf-real-pending — GF Wordbench — Tests GF réels (opt-in local)
+Suite pytest courante terminée.
+Comptes: {"passed": 12, "deselected": 1}
+
+[BLOCKED] native-multilingual-e2e-pending — SemantiK Architect — Chaîne Kristal → diK → SA → GF → Spek
+Parcours officiel de bout en bout, runtime de test et autorisation éditoriale non établis. Aucun faux PASS.
+

@@ -1,0 +1,17 @@
+{
+  "schema": "kristaldiag.evidence-manifest.v1",
+  "run_id": "20261126T170347Z-e538c736",
+  "tool_version": "1.0.0-alpha.4",
+  "files": {
+    "conformance-verdict.json": "c7fa1bb5f43d3eb004e05b803f04fd5f553da859c0be15e6fafcfe0d9e10b28e",
+    "effective_config.json": "93783d07555966f533c4dd624c8d1a23be05ae0d70d887f60eae02e02627d9cc",
+    "levels/K14/result.json": "45170c3c49c8c9c99457bd3dba736e31f5c5e38c9d64f34b23e74cf63db0efb8",
+    "levels/K32/result.json": "5b8853cee289442d278ce2285fbdbffc73a534464f878cb083333f05665ce98b",
+    "levels/N00/result.json": "c6b6750cf90d602d1e6541e83b2019f812d6fc2c3730a624f41429de313f0e62",
+    "levels/N01/result.json": "eccb7ee2b5a7166cc442d0251c78d9118cd0f6ba439ac33108f6f1e0185dcf9a",
+    "levels/N02/result.json": "5453f096b858f444772cb595cb9ff18bec0780b3b8b1d0253dffca988a30378d",
+    "report.md": "cd0895883cde77dfc5e486137b24486a142be3ffb250b605e1bf7e9da81e17d0",
+    "summary.json": "1f110fbc98be157bb5d4a4eaa69bbf4fdd75eb7f1ee3af94e53994403c32dc39",
+    "summary.txt": "05880f801488cfb4b3c4d2b2548595d2f784e7bd3b9e11e04fdcad966a60c39c"
+  }
+}

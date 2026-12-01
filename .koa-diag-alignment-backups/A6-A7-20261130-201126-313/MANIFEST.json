@@ -1,0 +1,56 @@
+{
+  "format": "koa.alignment.overlay.v1",
+  "base": "kOADiag 6.0.3 + A1 Fix1 + A2-A5",
+  "files": [
+    {
+      "path": "koa_ecosystem_diag/alignment_qualification.py",
+      "before_sha256": null,
+      "after_sha256": "05b318b617699ee63d6794cc6d9d549cea1f5d473bf7dbb181d4cd4dcf61db15"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_release_cli.py",
+      "before_sha256": null,
+      "after_sha256": "c4e6c426a645594c8a8eb9efdcfe1bdf78e10a5266ddfeb14a719d1c26eb8cbf"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_release_ui.py",
+      "before_sha256": null,
+      "after_sha256": "482c108c9cabb93b7fc2c7f58be9d304a09e6a95ff00fac5dea991fcafc6bbb5"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_cli.py",
+      "before_sha256": "0f750b1b9b843550a47503b34e08c9d725e557ad42fece5f5f9288434641e165",
+      "after_sha256": "eee47da02158ee74f56daa6630865b369ce4838798afda4bc522d5dbfd50230e"
+    },
+    {
+      "path": "koa_ecosystem_diag/alignment_ui.py",
+      "before_sha256": "594ce828a3b22d4cba0d9bf9920d2977aa582b061b1ce2921447d87d6848f38f",
+      "after_sha256": "ab4a027a3454632a792b4a03260012b99de84075a2d2749059cc655a4ca2c757"
+    },
+    {
+      "path": "koa_ecosystem_diag/schemas/alignment-proof-policy.v1.schema.json",
+      "before_sha256": null,
+      "after_sha256": "9e3007f66c8de1069ac0466940443b26f3ed43423f2d781468b3f00b9c38f8cb"
+    },
+    {
+      "path": "koa_ecosystem_diag/schemas/alignment-native-receipt.v1.schema.json",
+      "before_sha256": null,
+      "after_sha256": "3df3d113aeeb789ee4a45924791ea815ec3c1f60bf5a718dac68f269936df83a"
+    },
+    {
+      "path": "koa_ecosystem_diag/schemas/alignment-audit-candidate.v1.schema.json",
+      "before_sha256": null,
+      "after_sha256": "4e98694996d6f4bf9f0fe4e68198f6d6d9e1801b552e69fa2d8906343db7635e"
+    },
+    {
+      "path": "tests/test_alignment_qualification.py",
+      "before_sha256": null,
+      "after_sha256": "d366edc399a431fe9adb19d66180b42883ed871fe27aac141f3ae5e6b375e9b7"
+    },
+    {
+      "path": "docs/ALIGNMENT-A6-A7.md",
+      "before_sha256": null,
+      "after_sha256": "79f029ee22a9206bd916a86e4ee13a0bc70359495073756dfb184e1a4f10d6b9"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "kristaldiag.summary.v1",
+  "tool": "KristalDiag",
+  "tool_version": "1.0.0-alpha.4",
+  "kristal_standard_target": "10.0.0-draft.3.1",
+  "run_id": "20261126T164811Z-02294a92",
+  "target_root": "C:\\mycode\\Kristal\\Kristal-Framework",
+  "target_kind": "standard-repository",
+  "profile": null,
+  "campaign": null,
+  "started_at": "2026-11-26T16:48:11.919709Z",
+  "ended_at": "2026-11-26T16:48:22.908237Z",
+  "verdict": "FAIL",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 2
+  },
+  "levels": [
+    {
+      "id": "N00",
+      "name": "Diagnostic Integrity",
+      "verdict": "PASS",
+      "result": "levels/N00/result.json"
+    },
+    {
+      "id": "N01",
+      "name": "Target Context",
+      "verdict": "PASS",
+      "result": "levels/N01/result.json"
+    },
+    {
+      "id": "N02",
+      "name": "Repository Inventory",
+      "verdict": "PASS",
+      "result": "levels/N02/result.json"
+    },
+    {
+      "id": "K32",
+      "name": "V10 Standard / Contract-Set Alignment",
+      "verdict": "FAIL",
+      "result": "levels/K32/result.json"
+    },
+    {
+      "id": "K14",
+      "name": "Conformance & Release Gate",
+      "verdict": "FAIL",
+      "result": "levels/K14/result.json"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-gf-real-pending",
+  "owner": "GF Wordbench",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T13:36:51.159691+00:00",
+  "ended_at_utc": "2026-11-27T13:37:01.403203+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench",
+  "python_executable": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "-m",
+    "gf",
+    "-ra",
+    "--tb=short"
+  ],
+  "result": {
+    "verdict": "FAIL",
+    "detail": "La validation propriétaire a signalé un écart.",
+    "source": "execution",
+    "exit_code": 1,
+    "counts": {
+      "failed": 2,
+      "passed": 5,
+      "skipped": 5,
+      "deselected": 4950
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T130648Z-86d150c1\\native-gf-real-pending.log"
+}

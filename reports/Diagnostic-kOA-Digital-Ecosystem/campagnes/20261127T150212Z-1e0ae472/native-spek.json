@@ -1,0 +1,28 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-spek",
+  "owner": "Spek",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T15:03:04.843280+00:00",
+  "ended_at_utc": "2026-11-27T15:03:38.704280+00:00",
+  "cwd": "C:\\mycode\\Spek_Semantic-publishing\\Spek",
+  "python_executable": "C:\\mycode\\Spek_Semantic-publishing\\Spek\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "--tb=short"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 317,
+      "skipped": 3
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T150212Z-1e0ae472\\native-spek.log"
+}

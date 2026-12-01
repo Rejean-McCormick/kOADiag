@@ -1,0 +1,29 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-doc-tests",
+  "owner": "Doc Server",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T00:35:27.718379+00:00",
+  "ended_at_utc": "2026-11-27T00:36:01.550134+00:00",
+  "cwd": "C:\\mycode\\DocServer\\kOA-Doc-Server",
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 92,
+      "skipped": 2,
+      "passed": 90
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T003527Z-69d0f746\\native-doc-tests.log"
+}

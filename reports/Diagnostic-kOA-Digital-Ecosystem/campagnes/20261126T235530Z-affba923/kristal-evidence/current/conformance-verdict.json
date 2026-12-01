@@ -1,0 +1,24 @@
+{
+  "schema": "kristaldiag.conformance-verdict.v1",
+  "tool": "KristalDiag",
+  "tool_version": "1.0.0-alpha.4",
+  "kristal_standard_target": "10.0.0-draft.3.1",
+  "run_id": "20261126T235557Z-71bf98eb",
+  "subject": {
+    "target_root": "C:\\mycode\\Kristal\\Kristal-Framework",
+    "kind": "standard-repository"
+  },
+  "profile": null,
+  "campaign": null,
+  "verdict": "FAIL",
+  "qualification_only": true,
+  "authority_granted": false,
+  "required_levels": [
+    "N00",
+    "N01",
+    "N02",
+    "K32"
+  ],
+  "evidence_root": "levels/",
+  "issued_at": "2026-11-26T23:56:07.253253Z"
+}

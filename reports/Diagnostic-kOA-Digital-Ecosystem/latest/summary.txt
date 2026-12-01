@@ -1,5 +1,5 @@
 Diagnostic du kOA Digital Ecosystem - validation-integrale
-Run: 20261125T031522Z-f7aeaddd
+Run: 20261127T204501Z-77cf04cf
 Verdict: PARTIAL
 Racine: C:\mycode
 
@@ -23,7 +23,7 @@ N14  SKIP         Kit métier officiel Konnaxion–Orgo (pile locale d’essai)
 COUVERTURE : 55/55 dépôts; 0 tronqués
 PARCOURS : 0/1 suffisamment corroborés
 E2E GLOBAL : NON CERTIFIÉ
-FRONTIÈRES À QUALIFIER : 25
+FRONTIÈRES À QUALIFIER : 26
 
 PRIORITÉS
 Collecte : 21 fichiers volumineux et 0 fichiers illisibles ignorés.

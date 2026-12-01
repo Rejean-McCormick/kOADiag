@@ -1,0 +1,434 @@
+
+=================================== ERRORS ====================================
+__________ ERROR collecting tests/test_branch02_framework_parity.py ___________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_branch02_framework_parity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_branch02_framework_parity.py:7: in <module>
+    from dik.framework_compatibility import inspect_schema_parity, FrameworkCompatibilityError
+E   ModuleNotFoundError: No module named 'dik'
+___________ ERROR collecting tests/test_canonical_selection_v511.py ___________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_canonical_selection_v511.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_canonical_selection_v511.py:8: in <module>
+    from dik import federated_registry as fed
+E   ModuleNotFoundError: No module named 'dik'
+________ ERROR collecting tests/test_canonical_v11_federation_v510.py _________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_canonical_v11_federation_v510.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_canonical_v11_federation_v510.py:7: in <module>
+    from dik import canonical_v11, federated_registry as fed
+E   ModuleNotFoundError: No module named 'dik'
+___________________ ERROR collecting tests/test_compact.py ____________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_compact.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_compact.py:12: in <module>
+    from dik.cli import main
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_conciliation.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_conciliation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_conciliation.py:12: in <module>
+    from dik.operations import DiKError, load_project
+E   ModuleNotFoundError: No module named 'dik'
+_____________________ ERROR collecting tests/test_dik.py ______________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_dik.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_dik.py:20: in <module>
+    from dik import FRAMEWORK_CONTRACT
+E   ModuleNotFoundError: No module named 'dik'
+____________ ERROR collecting tests/test_federated_registry_v59.py ____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_federated_registry_v59.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_federated_registry_v59.py:9: in <module>
+    from dik import federated_registry as fed
+E   ModuleNotFoundError: No module named 'dik'
+______________ ERROR collecting tests/test_gf_manifest_guard.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_gf_manifest_guard.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_gf_manifest_guard.py:7: in <module>
+    from dik.resolution14 import _gf_sources
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_iana_fetch.py __________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_iana_fetch.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_iana_fetch.py:5: in <module>
+    from dik.iana_fetch import _check_url, fetch_iana_registry, REGISTRY_URL
+E   ModuleNotFoundError: No module named 'dik'
+________________ ERROR collecting tests/test_iana_registry.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_iana_registry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_iana_registry.py:5: in <module>
+    from dik.iana_registry import RegistryError, check_tag, load_registry
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_kristals14.py __________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_kristals14.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_kristals14.py:11: in <module>
+    from dik.cli import main
+E   ModuleNotFoundError: No module named 'dik'
+_____________ ERROR collecting tests/test_large_import_alpha7.py ______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_large_import_alpha7.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_large_import_alpha7.py:15: in <module>
+    from dik.large_import import import_large
+E   ModuleNotFoundError: No module named 'dik'
+__________ ERROR collecting tests/test_local_lexical_library_v57.py ___________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_local_lexical_library_v57.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_local_lexical_library_v57.py:9: in <module>
+    from dik.local_lexical_library import (
+E   ModuleNotFoundError: No module named 'dik'
+______ ERROR collecting tests/test_mediawiki_redirect_adapter_alpha6.py _______
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_mediawiki_redirect_adapter_alpha6.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_mediawiki_redirect_adapter_alpha6.py:10: in <module>
+    from dik.cli import make_parser, run
+E   ModuleNotFoundError: No module named 'dik'
+______________ ERROR collecting tests/test_online_sources_v56.py ______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_online_sources_v56.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_online_sources_v56.py:11: in <module>
+    from dik.online_sources import (DEFAULT_USER_AGENT, PROVIDERS, TARGET_LOCALES,
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_projection.py __________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_projection.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_projection.py:11: in <module>
+    from dik.cli import main
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_resolution14.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_resolution14.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_resolution14.py:12: in <module>
+    from dik.cli import main
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_resource_locator.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_resource_locator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_resource_locator.py:10: in <module>
+    from dik.cli import main
+E   ModuleNotFoundError: No module named 'dik'
+____________________ ERROR collecting tests/test_scan14.py ____________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_scan14.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_scan14.py:13: in <module>
+    from dik.cli import main
+E   ModuleNotFoundError: No module named 'dik'
+___________ ERROR collecting tests/test_selection_graph_pin_v02.py ____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_selection_graph_pin_v02.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_selection_graph_pin_v02.py:12: in <module>
+    from dik import canonical_selection as selection
+E   ModuleNotFoundError: No module named 'dik'
+_________ ERROR collecting tests/test_semantic_evidence_bridge_v58.py _________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_semantic_evidence_bridge_v58.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_semantic_evidence_bridge_v58.py:10: in <module>
+    from dik.local_lexical_library import build,read_only_db
+E   ModuleNotFoundError: No module named 'dik'
+_____________ ERROR collecting tests/test_semantik_handoff_v09.py _____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_semantik_handoff_v09.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_semantik_handoff_v09.py:6: in <module>
+    from dik.wikidata_lexemes import import_lexeme_observations
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_source_inventory.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_source_inventory.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_source_inventory.py:10: in <module>
+    from dik.source_inventory import inspect_inventory
+E   ModuleNotFoundError: No module named 'dik'
+___________ ERROR collecting tests/test_source_qualification_v5.py ____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_source_qualification_v5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_source_qualification_v5.py:10: in <module>
+    from dik.resource_locator import discover_resources, save_registry
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_v1_modules.py __________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_v1_modules.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_v1_modules.py:9: in <module>
+    from dik.operations import load_project,DiKError
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_v53_export.py __________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_v53_export.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_v53_export.py:7: in <module>
+    from dik.v53_export import export_v53
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_webapp_workbench.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_webapp_workbench.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_webapp_workbench.py:12: in <module>
+    from dik.operations import load_project, DiKError
+E   ModuleNotFoundError: No module named 'dik'
+__________ ERROR collecting tests/test_wikidata_evolution_alpha5.py ___________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_evolution_alpha5.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_evolution_alpha5.py:11: in <module>
+    from dik.cli import make_parser, run
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_wikidata_lexemes.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_lexemes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_lexemes.py:8: in <module>
+    from dik.wikidata_lexemes import LexemeError, import_lexeme_observations, audit_lexeme_observations
+E   ModuleNotFoundError: No module named 'dik'
+____________ ERROR collecting tests/test_wikidata_mirror_alpha4.py ____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_mirror_alpha4.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_mirror_alpha4.py:9: in <module>
+    from dik.mirror import fetch_dump
+E   ModuleNotFoundError: No module named 'dik'
+____________ ERROR collecting tests/test_wikidata_thematic_v52.py _____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_thematic_v52.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_thematic_v52.py:9: in <module>
+    from dik.resource_locator import discover_resources, save_registry
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_wikidata_v53.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_v53.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_v53.py:8: in <module>
+    from dik.scan14 import TARGET_LOCALES
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_wikidata_v54.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_v54.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_v54.py:10: in <module>
+    from dik.scan14 import TARGET_LOCALES
+E   ModuleNotFoundError: No module named 'dik'
+_________________ ERROR collecting tests/test_wikidata_v55.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_wikidata_v55.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_wikidata_v55.py:8: in <module>
+    from dik.scan14 import TARGET_LOCALES
+E   ModuleNotFoundError: No module named 'dik'
+__________________ ERROR collecting tests/test_world_cli.py ___________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_cli.py:3: in <module>
+    from dik.cli import make_parser, run, main
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_world_collection.py _______________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_collection.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_collection.py:5: in <module>
+    from dik.world_collection import build_collection_slots, audit_collection_slots
+E   ModuleNotFoundError: No module named 'dik'
+_______________ ERROR collecting tests/test_world_languages.py ________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_languages.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_languages.py:12: in <module>
+    from dik.world_languages import inspect_language_candidates, _canonical_line
+E   ModuleNotFoundError: No module named 'dik'
+_____________ ERROR collecting tests/test_world_reconciliation.py _____________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_reconciliation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_reconciliation.py:6: in <module>
+    from dik.world_reconciliation import build_reconciliation, audit_reconciliation
+E   ModuleNotFoundError: No module named 'dik'
+________________ ERROR collecting tests/test_world_sources.py _________________
+ImportError while importing test module 'C:\mycode\diK\diK\tests\test_world_sources.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_world_sources.py:5: in <module>
+    from dik.world_sources import inspect_resource_catalog
+E   ModuleNotFoundError: No module named 'dik'
+=========================== short test summary info ===========================
+ERROR tests/test_branch02_framework_parity.py
+ERROR tests/test_canonical_selection_v511.py
+ERROR tests/test_canonical_v11_federation_v510.py
+ERROR tests/test_compact.py
+ERROR tests/test_conciliation.py
+ERROR tests/test_dik.py
+ERROR tests/test_federated_registry_v59.py
+ERROR tests/test_gf_manifest_guard.py
+ERROR tests/test_iana_fetch.py
+ERROR tests/test_iana_registry.py
+ERROR tests/test_kristals14.py
+ERROR tests/test_large_import_alpha7.py
+ERROR tests/test_local_lexical_library_v57.py
+ERROR tests/test_mediawiki_redirect_adapter_alpha6.py
+ERROR tests/test_online_sources_v56.py
+ERROR tests/test_projection.py
+ERROR tests/test_resolution14.py
+ERROR tests/test_resource_locator.py
+ERROR tests/test_scan14.py
+ERROR tests/test_selection_graph_pin_v02.py
+ERROR tests/test_semantic_evidence_bridge_v58.py
+ERROR tests/test_semantik_handoff_v09.py
+ERROR tests/test_source_inventory.py
+ERROR tests/test_source_qualification_v5.py
+ERROR tests/test_v1_modules.py
+ERROR tests/test_v53_export.py
+ERROR tests/test_webapp_workbench.py
+ERROR tests/test_wikidata_evolution_alpha5.py
+ERROR tests/test_wikidata_lexemes.py
+ERROR tests/test_wikidata_mirror_alpha4.py
+ERROR tests/test_wikidata_thematic_v52.py
+ERROR tests/test_wikidata_v53.py
+ERROR tests/test_wikidata_v54.py
+ERROR tests/test_wikidata_v55.py
+ERROR tests/test_world_cli.py
+ERROR tests/test_world_collection.py
+ERROR tests/test_world_languages.py
+ERROR tests/test_world_reconciliation.py
+ERROR tests/test_world_sources.py
+!!!!!!!!!!!!!!!!!! Interrupted: 39 errors during collection !!!!!!!!!!!!!!!!!!!
+39 errors in 3.59s

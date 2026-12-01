@@ -1,0 +1,35 @@
+{
+  "format": "koa.alignment.report.v1",
+  "run_id": "fixture-001",
+  "mode": "FIXTURE",
+  "inventory_sha256": "472253ce5397563f31b89eb31dbe3abac70c29473550c5954135d4d12947f433",
+  "dependencies_sha256": "cea8f604ddddd6ab68c85721b79ef552e8efa47f9b57a937e08a58ea006971a0",
+  "rule_revision": "candidate-0.1",
+  "coverage": "PARTIAL",
+  "results": [
+    {
+      "edge_id": "demo-edge",
+      "status": "MISALIGNED",
+      "reasons": [
+        "SYNTHETIC_RANGE_MISMATCH: 2.0.0 outside ^1.0.0"
+      ],
+      "evidence": []
+    }
+  ],
+  "actions": [
+    {
+      "id": "demo-action",
+      "kind": "ADAPT",
+      "owner": "demo/consumer",
+      "edge_ids": [
+        "demo-edge"
+      ],
+      "depends_on": [],
+      "reasons": [
+        "SYNTHETIC_RANGE_MISMATCH"
+      ],
+      "test_ids": [],
+      "acceptance": "Owner selects supported range and provides exact compatibility evidence."
+    }
+  ]
+}

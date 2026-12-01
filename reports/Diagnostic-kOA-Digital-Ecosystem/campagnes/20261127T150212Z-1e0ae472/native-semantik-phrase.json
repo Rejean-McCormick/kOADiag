@@ -1,0 +1,26 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-semantik-phrase",
+  "owner": "SemantiK Architect",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T15:02:58.538681+00:00",
+  "ended_at_utc": "2026-11-27T15:03:00.831567+00:00",
+  "cwd": "C:\\mycode\\SemantiK_Architect\\SemantiK_Architect",
+  "python_executable": "C:\\mycode\\SemantiK_Architect\\SemantiK_Architect\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "-q",
+    "tests/integration/test_phrase_prototype.py"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 8
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T150212Z-1e0ae472\\native-semantik-phrase.log"
+}

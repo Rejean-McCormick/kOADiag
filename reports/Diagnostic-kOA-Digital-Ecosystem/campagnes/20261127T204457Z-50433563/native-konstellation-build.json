@@ -1,0 +1,21 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-konstellation-build",
+  "owner": "Konstellation",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T20:49:58.003336+00:00",
+  "ended_at_utc": "2026-11-27T20:49:58.005980+00:00",
+  "cwd": "C:\\mycode\\Konstellation\\Konstellation",
+  "python_executable": null,
+  "node_executable": null,
+  "arguments": [
+    "node_modules/astro/astro.js",
+    "build"
+  ],
+  "result": {
+    "verdict": "BLOCKED",
+    "detail": "Répertoire ou point d’entrée propriétaire absent.",
+    "source": "execution"
+  },
+  "local_log": null
+}

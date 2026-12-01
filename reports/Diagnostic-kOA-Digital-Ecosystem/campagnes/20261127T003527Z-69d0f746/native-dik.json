@@ -1,0 +1,24 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-dik",
+  "owner": "diK",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T00:35:40.301359+00:00",
+  "ended_at_utc": "2026-11-27T00:35:45.307006+00:00",
+  "cwd": "C:\\mycode\\diK\\diK",
+  "arguments": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "result": {
+    "verdict": "FAIL",
+    "detail": "La validation propriétaire a signalé un écart.",
+    "source": "execution",
+    "exit_code": 2,
+    "counts": {
+      "errors": 39
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T003527Z-69d0f746\\native-dik.log"
+}

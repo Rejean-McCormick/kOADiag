@@ -1,0 +1,26 @@
+{
+  "schema": "koa.diag.ik.e2e.v1",
+  "type": "transaction",
+  "source": "terminal_import",
+  "world_key": "fp-electromecanique-informatique",
+  "release_id": 1,
+  "imported_at_utc": "2026-11-26T13:42:44.141789+00:00",
+  "verdict": "PASS",
+  "pass_marker_observed": true,
+  "observations": {
+    "status": "METADONNEES_PRESENTES",
+    "raw_sha256": "33d6122512e7e09aab166fa1fed2bd731a67953ef924d3784ce0ab3e70217a9c",
+    "correlation_sha256_prefix": "8f788118abec21f2",
+    "decision_status": "accepted",
+    "impact_status": "succeeded",
+    "timestamps_utc": {
+      "decision_sent": "2026-11-25T21:03:19.406399+00:00",
+      "decision_received": "2026-11-25T21:03:21.672000+00:00",
+      "decision_response": "2026-11-25T21:03:21.850000+00:00",
+      "impact_sent": "2026-11-25T21:03:23.238000+00:00",
+      "impact_received": "2026-11-25T21:03:24.003907+00:00",
+      "impact_response": "2026-11-25T21:03:24.014279+00:00"
+    }
+  },
+  "details": "PASS déclaré dans une sortie du kit officiel importée. Aucune exécution kOADiag."
+}

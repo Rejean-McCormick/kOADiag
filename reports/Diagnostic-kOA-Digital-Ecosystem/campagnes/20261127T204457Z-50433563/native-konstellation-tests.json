@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-konstellation-tests",
+  "owner": "Konstellation",
+  "mode": "approfondie",
+  "started_at_utc": "2026-11-27T20:49:50.790348+00:00",
+  "ended_at_utc": "2026-11-27T20:49:55.660681+00:00",
+  "cwd": "C:\\mycode\\Konstellation\\Konstellation",
+  "python_executable": null,
+  "node_executable": "C:\\Program Files\\Volta\\node.EXE",
+  "arguments": [
+    "--test",
+    "--test-reporter=tap",
+    "tests/*.test.mjs"
+  ],
+  "result": {
+    "verdict": "PARTIAL",
+    "detail": "Suite Node locale; les tests ignorés restent explicites.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 276,
+      "pass": 275,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T204457Z-50433563\\native-konstellation-tests.log"
+}

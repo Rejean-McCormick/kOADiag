@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+GF test executable: C:\mycode\Grammatical-Framework\gf-3.12-windows\gf.exe
+GF test RGL root: C:\mycode\Grammatical-Framework\gf-rgl
+rootdir: C:\mycode\Grammatical-Framework\GF_Wordbench
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 13 items / 1 deselected / 12 selected
+
+tests\integration\gf\test_artifact_observation.py .                      [  8%]
+tests\integration\gf\test_compile_failure.py .                           [ 16%]
+tests\integration\gf\test_compile_success.py .                           [ 25%]
+tests\integration\gf\test_paths_with_spaces.py .                         [ 33%]
+tests\integration\gf\test_pgf_build.py ..                                [ 50%]
+tests\integration\gf\test_scenario_execution.py ..                       [ 66%]
+tests\integration\gf\test_unicode.py ..                                  [ 83%]
+tests\integration\gf\test_version_probe.py ..                            [100%]
+
+====================== 12 passed, 1 deselected in 1.91s =======================

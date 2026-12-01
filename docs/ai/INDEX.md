@@ -1,3 +1,9 @@
+<!-- koa-multilingual-v6-20261129:begin -->
+> **Référence de développement multilingue :** [Architecture multilingue du dépôt](../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
+<!-- koa-multilingual-v6-20261129:end -->
+
+> **6.0.3 — Politique actuelle :** [Profil Développement](../../GUIDE-DEVELOPPEMENT-V603.md). Les verrous d’intégrité des validations natives 6.0.2 sont retirés. Les descriptions 6.0.2 ci-dessous sont historiques ; ne pas les interpréter comme le comportement courant.
+
 <!-- kOA Doc Server · Docs IA · lot 01 · source datée, non-certifiante -->
 # Documentation IA — kOADiag
 
@@ -33,3 +39,7 @@
 ## Procédure opérationnelle proposée (lot 04)
 
 - [`OPERATIONS.md`](OPERATIONS.md) — parcours concret et points de contrôle à vérifier avant tout effet.
+
+## Validation native documentaire — 6.0.2
+
+Lire le [guide des validations natives](../../GUIDE-VALIDATIONS-NATIVES-V602.md) avant toute exécution. L’onglet Validation et la CLI partagent le profil Documentaire (C0/Doc Server). Les commandes épinglées et les preuves restent sous les autorités propriétaires; aucun effet E2E ou publication implicite.

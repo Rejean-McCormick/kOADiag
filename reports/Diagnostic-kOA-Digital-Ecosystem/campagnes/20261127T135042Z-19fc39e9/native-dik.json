@@ -1,0 +1,26 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-dik",
+  "owner": "diK",
+  "mode": "developpement",
+  "started_at_utc": "2026-11-27T13:50:55.786967+00:00",
+  "ended_at_utc": "2026-11-27T13:52:02.291640+00:00",
+  "cwd": "C:\\mycode\\diK\\diK",
+  "python_executable": "C:\\mycode\\diK\\diK\\.venv\\Scripts\\python.exe",
+  "arguments": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 357,
+      "skipped": 2
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261127T135042Z-19fc39e9\\native-dik.log"
+}

@@ -1,0 +1,18 @@
+{"at_utc": "2026-11-27T00:09:25.247936+00:00", "event": "Vérification des ports C0 et des identités locales…"}
+{"at_utc": "2026-11-27T00:09:26.784837+00:00", "event": "Sondes de santé locales en lecture seule…"}
+{"at_utc": "2026-11-27T00:09:26.785002+00:00", "event": "Campagne LevelUpDiag intermédiaire · preuves développeur…"}
+{"at_utc": "2026-11-27T00:09:27.103116+00:00", "event": "RUN_ROOT"}
+{"at_utc": "2026-11-27T00:09:27.103340+00:00", "event": "LevelUpDiag : LEVEL_START=N00|Intégrité des références et sécurité"}
+{"at_utc": "2026-11-27T00:09:27.504869+00:00", "event": "LevelUpDiag : LEVEL=N00|WARN|Intégrité des références et sécurité"}
+{"at_utc": "2026-11-27T00:09:27.505067+00:00", "event": "LevelUpDiag : LEVEL_START=N01|Collecte de preuves inter-repos"}
+{"at_utc": "2026-11-27T00:09:52.709013+00:00", "event": "LevelUpDiag : LEVEL=N01|PARTIAL|Collecte de preuves inter-repos"}
+{"at_utc": "2026-11-27T00:09:52.809444+00:00", "event": "LevelUpDiag : LEVEL_START=N03|Contrats IK et dérive de schémas"}
+{"at_utc": "2026-11-27T00:09:52.809680+00:00", "event": "LevelUpDiag : LEVEL_START=N08|Obligations de frontière"}
+{"at_utc": "2026-11-27T00:09:52.809859+00:00", "event": "LevelUpDiag : LEVEL_START=N09|Traces, enveloppes et reçus IK"}
+{"at_utc": "2026-11-27T00:09:53.211463+00:00", "event": "LevelUpDiag : LEVEL=N03|PARTIAL|Contrats IK et dérive de schémas"}
+{"at_utc": "2026-11-27T00:09:53.211699+00:00", "event": "LevelUpDiag : LEVEL=N08|PARTIAL|Obligations de frontière"}
+{"at_utc": "2026-11-27T00:09:53.212418+00:00", "event": "LevelUpDiag : LEVEL=N09|PARTIAL|Traces, enveloppes et reçus IK"}
+{"at_utc": "2026-11-27T00:09:53.212503+00:00", "event": "LevelUpDiag : VERDICT=PARTIAL"}
+{"at_utc": "2026-11-27T00:09:53.212568+00:00", "event": "SUMMARY"}
+{"at_utc": "2026-11-27T00:09:53.237318+00:00", "event": "Index des preuves développeur terminé."}
+{"at_utc": "2026-11-27T00:09:53.237415+00:00", "event": "Inventaire des suites applicatives déclarées…"}
