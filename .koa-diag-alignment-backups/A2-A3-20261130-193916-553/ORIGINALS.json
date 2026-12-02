@@ -1,9 +1,0 @@
-{
-  "tests/test_alignment_analysis.py": null,
-  "koa_ecosystem_diag/alignment_analysis.py": null,
-  "koa_ecosystem_diag/schemas/alignment-report.v1.schema.json": null,
-  "koa_ecosystem_diag/alignment_cli.py": "5B67C0473A0BEFEC285CEE7043EFA55C82F588A91E8E2FDD2B8757C41526200C",
-  "docs/ALIGNMENT-A2-A3.md": null,
-  "koa_ecosystem_diag/schemas/alignment-dependencies.v1.schema.json": null,
-  "koa_ecosystem_diag/alignment_ui.py": "F1DCF2261D4D73DC6D0785C31987EF05151955005EBFF08CB8CF35EF36C4AE89"
-}
