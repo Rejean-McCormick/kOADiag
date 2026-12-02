@@ -133,6 +133,28 @@ def evaluate(result, analysis, policy, evidence_dir, *, accepted_policy_sha256):
     return {'format':'koa.alignment.proof-assessment.v1','run_id':inv['run_id'],'inventory_sha256':digest(inv),'report_sha256':digest(report),'policy_sha256':actual,'coverage':'PARTIAL','qualification':'NOT_EVALUATED','scope':'HISTORICAL_OBSERVATION','results':rows,'revalidation_plan':plan,'limits':['LOCAL_REVIEW_NOT_AUTHENTICATION','NO_NATIVE_TEST_EXECUTION','GLOBAL_QUALIFICATION_BLOCKED','NO_CURRENT_CHECKOUT_ASSERTION']}
 
 
+def review_catalog(result,analysis):
+    """Private C0 review dossier; intentionally not a canonical registry or approvals."""
+    inv,details,deps,report,extra=_checked(result,analysis)
+    rows=[]
+    verdicts={x['edge_id']:x for x in report['results']}
+    for e in deps['edges']:
+        info=extra['observations'][e['edge_id']]
+        rows.append({'edge_id':e['edge_id'],'consumer':e['consumer'],'provider':e['provider'],
+                     'capability':e['capability'],'source':e['source'],'constraint':e['constraint'],
+                     'dialect':e['dialect'],'rule_sha256':info['rule_sha256'],
+                     'current_review':e['review'],'current_required':e['required'],
+                     'static_status':verdicts[e['edge_id']]['status'],
+                     'contextual':bool(info.get('contextual')),'ambiguous':bool(info.get('ambiguous_declaration')),
+                     'decision_required':e['review']!='APPROVED'})
+    return {'format':'koa.alignment.review-catalog.v1','run_id':inv['run_id'],
+            'report_sha256':digest(report),'classification':'PRIVATE_REVIEW_REQUIRED',
+            'qualification':'NOT_EVALUATED','coverage':'PARTIAL','proposals':rows,
+            'version_gaps':[{'repo_id':r['repo_id'],'gaps':r['gaps']} for r in details['repositories'] if not any(p['version'] for p in r['packages'])],
+            'historical_flows':extra['historical_flows'],'analysis_gaps':extra['gaps'],
+            'limits':['C0_OWNER_REVIEW_REQUIRED','FLOW_NOT_DEPENDENCY','NO_APPROVALS_GENERATED','NO_REGISTRY_WRITES','NO_GLOBAL_QUALIFICATION']}
+
+
 def mandates(result,analysis):
     inv,_,deps,report,extra=_checked(result,analysis)
     components={r['id']:r for r in inv['components']}; edges={e['edge_id']:e for e in deps['edges']}; byid={r['edge_id']:r for r in report['results']}; grouped={}
@@ -171,7 +193,7 @@ def validate_audit(data):
 
 def write_private(base, category, data, *, markdown=None):
     """Store only under caller's private history root, unique immutable filenames."""
-    if category not in ('mandates','proof-requests','assessments','audit-candidates','scoped-reviews'): raise ValueError('CATEGORY_INVALID')
+    if category not in ('mandates','proof-requests','assessments','audit-candidates','scoped-reviews','review-catalogs'): raise ValueError('CATEGORY_INVALID')
     if not isinstance(data.get('run_id'),str) or not RUN.fullmatch(data['run_id']): raise ValueError('RUN_ID_INVALID')
     base=Path(base).absolute(); base.mkdir(parents=True,exist_ok=True)
     if base.is_symlink() or getattr(base.lstat(),'st_file_attributes',0)&0x400: raise ValueError('PRIVATE_LINK_REFUSED')

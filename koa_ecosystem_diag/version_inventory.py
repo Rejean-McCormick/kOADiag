@@ -283,8 +283,8 @@ def _manifest_versions(root, repo, rid, stop):
                     else:
                         gaps.append({'code': 'DEPTH_LIMIT', 'path': relative})
                     continue
-                kind = {'package.json': 'npm', 'pyproject.toml': 'python', 'Cargo.toml': 'cargo'}.get(name)
-                if name == 'VERSION' and depth == 0:
+                kind = {'package.json': 'npm', 'pyproject.toml': 'python', 'Cargo.toml': 'cargo', 'setup.cfg': 'setup-cfg'}.get(name)
+                if name in ('VERSION', 'VERSION.txt') and depth == 0:
                     kind = 'version-file'
                 if rid.lower().endswith('/koadiag') and relative == 'koa_ecosystem_diag/__init__.py':
                     kind = 'koadiag-version'
@@ -307,6 +307,10 @@ def _manifest_versions(root, repo, rid, stop):
                         for label, section in [('pep621', obj.get('project')), ('poetry', obj.get('tool', {}).get('poetry'))]:
                             if isinstance(section, dict):
                                 rows.append((label, section.get('name'), section.get('version')))
+                elif kind == 'setup-cfg':
+                    from .alignment_discovery import cfg_version
+                    package, version = cfg_version(raw)
+                    if package or version: rows = [(kind, package, version)]
                 elif kind == 'version-file':
                     rows = [(kind, None, text.strip())]
                 else:
@@ -388,7 +392,9 @@ def observe(root, *, registry=None, stop=None, notify=None, progress=None):
         versions = record['packages']
         repo_version = next((p for p in versions if p['kind'] == 'koadiag-version'), None)
         if repo_version is None:
-            repo_version = next((p for p in versions if p['key'] == 'VERSION#version-file'), None)
+            declared = [p for p in versions if p['key'] in ('VERSION#version-file', 'VERSION.txt#version-file')]
+            if len(declared) == 1: repo_version = declared[0]
+            elif len(declared) > 1: record['gaps'].append({'code':'MULTIPLE_REPOSITORY_VERSION_SOURCES','path':'.'})
         def component(cid, kind, package=None):
             source = package['source'] if package else _source('GIT_HEAD', rid+':HEAD')
             local = {'version': package['version'] if package else None, 'revision': git['revision'], 'source': source}

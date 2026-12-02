@@ -1,7 +1,7 @@
 """Explicit A6/A7 local operations. Existing exit codes are preserved."""
 import argparse, json, sys
 from .alignment_history import load_run
-from .alignment_qualification import (private_base, proof_requests, evaluate, mandates, mandates_markdown, audit_projection, validate_audit, read_json_file, write_private, scoped_review)
+from .alignment_qualification import (private_base, proof_requests, evaluate, mandates, mandates_markdown, audit_projection, validate_audit, read_json_file, write_private, scoped_review, review_catalog)
 
 
 def release_cli(argv):
@@ -20,6 +20,7 @@ def release_cli(argv):
             data,_=read_json_file(args.input); validate_audit(data); print(json.dumps(data,ensure_ascii=True,indent=2)); return 10
         result,analysis=load_run(args.run); base=private_base(args.root); md=None
         if action=='mandates': data=mandates(result,analysis); category='mandates'; md=mandates_markdown(data,args.locale)
+        elif action=='review-catalog': data=review_catalog(result,analysis); category='review-catalogs'
         elif action=='proof-requests': data=proof_requests(result,analysis); category='proof-requests'
         elif action=='audit-export': data=validate_audit(audit_projection(result,analysis)); category='audit-candidates'
         else:

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json, os, subprocess, sys, tempfile
 from collections import Counter
 from pathlib import Path
+from .alignment_trusted_code import verified_bytes, BOOTSTRAP
 from .alignment_analysis import digest, sha
 from .alignment_qualification import (private_base, read_json_file, evaluate, audit_projection,
                                      validate_audit, write_private, _checked)
@@ -75,17 +76,19 @@ def audit_import(root,result,analysis,audit_root):
     """Execute only the exact A6 importer supplied previously. Explicit local call."""
     audit_root=_plain(audit_root)
     script=_plain(audit_root/'koa_audit'/'alignment_import.py')
-    if not script.is_file() or script.stat().st_size>100_000 or sha(script.read_bytes())!=AUDIT_IMPORT_SHA256: raise ValueError('AUDIT_IMPORTER_NOT_APPROVED')
+    if not script.is_file() or script.stat().st_size>100_000: raise ValueError('AUDIT_IMPORTER_NOT_APPROVED')
+    try: verified_bytes(script.read_bytes(),AUDIT_IMPORT_SHA256)
+    except ValueError: raise ValueError('AUDIT_IMPORTER_NOT_APPROVED') from None
     projection=validate_audit(audit_projection(result,analysis))
     source=write_private(private_base(root),'audit-candidates',projection)
     # -I isolates imports from checkout and user environment. Verify bytes again
     # inside the process; execute exactly the checked bytes, not a mutable path.
-    bootstrap="import sys,hashlib; from pathlib import Path; p=Path(sys.argv[1]); b=p.read_bytes(); sys.exit(3) if hashlib.sha256(b).hexdigest()!=sys.argv[2] else None; sys.argv=[str(p),'import','--input',sys.argv[3]]; exec(compile(b,str(p),'exec'),{'__name__':'__main__','__file__':str(p)})"
+    bootstrap=BOOTSTRAP
     kw={'creationflags':subprocess.CREATE_NO_WINDOW} if sys.platform=='win32' else {}
     if sys.platform=='win32' and Path(sys.executable).name.lower()=='pythonw.exe':
         executable=str(Path(sys.executable).with_name('python.exe'))
     else: executable=sys.executable
-    proc=subprocess.run([executable,'-I','-c',bootstrap,str(script),AUDIT_IMPORT_SHA256,str(source)],cwd=str(audit_root),stdin=subprocess.DEVNULL,capture_output=True,timeout=30,check=False,**kw)
+    proc=subprocess.run([executable,'-I','-c',bootstrap,str(script),AUDIT_IMPORT_SHA256,"import","--input",str(source)],cwd=str(audit_root),stdin=subprocess.DEVNULL,capture_output=True,timeout=30,check=False,**kw)
     if proc.returncode!=0 or len(proc.stdout)>100_000: raise ValueError('AUDIT_IMPORT_FAILED')
     response=json.loads(proc.stdout)
     if response.get('state') not in ('IMPORTED_CANDIDATE','ALREADY_IMPORTED') or response.get('run_id')!=projection['run_id']: raise ValueError('AUDIT_RESPONSE_INVALID')

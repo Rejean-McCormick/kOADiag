@@ -107,7 +107,7 @@ def history_cli(argv):
 
 def cli(argv=None):
     argv=list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] in ('mandates','proof-requests','assess-proofs','review-scope','audit-export','audit-check'):
+    if argv and argv[0] in ('mandates','review-catalog','proof-requests','assess-proofs','review-scope','audit-export','audit-check'):
         from .alignment_release_cli import release_cli
         return release_cli(argv)
     if argv and argv[0] in ('history','compare','simulate','baseline','csv'):

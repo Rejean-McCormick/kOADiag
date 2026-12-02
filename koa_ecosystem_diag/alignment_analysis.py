@@ -11,8 +11,9 @@ from collections import defaultdict, deque
 from pathlib import Path, PurePosixPath
 from .version_inventory import REGISTRY, _registry, _read, _safe, _source, _check, _git
 from . import boundary_registry
+from .alignment_discovery import REQ_FILE, cfg, requirements, extra_manifest_rows
 
-RULE = 'koa.alignment.local-candidate/1'
+RULE = 'koa.alignment.local-candidate/2'
 PRIORITY = {'UNKNOWN':0, 'REVALIDATE':1, 'BLOCKED':2, 'MISALIGNED':3}
 TOOL = Path(__file__).resolve().parents[1]
 
@@ -38,7 +39,7 @@ def _name(name, kind):
 
 
 def _ecosystem(kind):
-    return 'python' if kind in ('pep621','poetry') else kind
+    return 'python' if kind in ('pep621','poetry','setup-cfg') else kind
 
 
 def constraint_result(dialect, constraint, version):
@@ -229,7 +230,14 @@ def analyse(root, inventory, details, *, registry=None, reference=None, stop=Non
                 raw=read(rid,relative)
                 if sha(raw)!=p['source']['sha256']:
                     unstable.add(rid); raise ValueError('MANIFEST_CHANGED')
+                explicit=list(extra_manifest_rows(raw,p['kind']))
+                for name,section,target,optional in explicit:
+                    matches=[r for r in repos if r.casefold()==target]
+                    if len(matches)==1 and matches[0]!=rid:
+                        add(rid+'::'+p['key'],matches[0],f'git-declaration:{name}:{section}',p['source'],info={'kind':'DECLARATION','constraint_result':'UNKNOWN','contextual':optional})
                 for name,dialect,constraint,section,optional in manifest_requirements(raw,p['kind']):
+                    if any(n==name and sec==section for n,sec,_,_ in explicit): continue
+                    if dialect=='OPAQUE' and constraint is None and p['kind']=='pep621': continue
                     kind=_ecosystem(p['kind']); candidates=sorted(lookup[(kind,_name(name,kind))])
                     if not candidates: continue # external or undiscovered; never assert non-dependency
                     if len(candidates)!=1:
@@ -240,6 +248,43 @@ def analyse(root, inventory, details, *, registry=None, reference=None, stop=Non
                     verdict=constraint_result(dialect,constraint,local.get('version')) if not optional else 'UNKNOWN'
                     add(consumer,provider,f'package:{name}:{section}',p['source'],dialect=dialect,constraint=constraint,info={'kind':'PACKAGE','constraint_result':verdict,'contextual':optional,'provider_version':local.get('version')})
             except (OSError,ValueError,TypeError,AttributeError,ImportError): gap('MANIFEST_REQUIREMENTS_UNAVAILABLE',rid,relative)
+    # Root requirements files and observed setup.cfg install_requires. No includes.
+    from itertools import islice
+    for rid,record in repos.items():
+        _check(stop)
+        if record['coverage']=='MISSING': continue
+        sources_to_scan=[]
+        try:
+            root_dir=_safe(root,paths[rid]); entries=list(islice(root_dir.iterdir(),4001))
+            if len(entries)>4000: gap('REQUIREMENTS_DIRECTORY_LIMIT',rid)
+            else:
+                for f in sorted(entries,key=lambda p:p.name):
+                    if REQ_FILE.fullmatch(f.name): sources_to_scan.append((f.name,None,f.name.casefold()!='requirements.txt'))
+        except (OSError,ValueError): gap('REQUIREMENTS_DIRECTORY_UNAVAILABLE',rid)
+        for p in record['packages']:
+            if p['kind']=='setup-cfg': sources_to_scan.append((p['key'].rsplit('#',1)[0],p,False))
+        if len(sources_to_scan)>100:
+            gap('REQUIREMENTS_FILE_LIMIT',rid); continue
+        for relative,p,contextual in sources_to_scan:
+            _check(stop)
+            try:
+                raw=read(rid,relative)
+                if p and sha(raw)!=p['source']['sha256']:
+                    unstable.add(rid); raise ValueError('MANIFEST_CHANGED')
+                text=cfg(raw).get('options','install_requires',fallback='') if p else raw.decode('utf-8-sig')
+                reqs,skipped=requirements(text,contextual)
+                if skipped: gap('UNSUPPORTED_REQUIREMENT_LINES',rid,relative)
+                consumer=rid+'::'+p['key'] if p else rid
+                source=_source('OWNER_MANIFEST',rid+':'+relative,raw)
+                for name,dialect,constraint,optional,target in reqs:
+                    _check(stop)
+                    candidates=([r for r in repos if r.casefold()==target] if target else sorted(lookup[('python',_name(name,'python'))]))
+                    if len(candidates)>1: gap('AMBIGUOUS_PACKAGE',rid,name); continue
+                    if not candidates or repo_of[candidates[0]]==rid: continue
+                    provider=candidates[0]; local=components[provider]['positions']['local'] or {}
+                    verdict=constraint_result(dialect,constraint,local.get('version')) if not optional and not target else 'UNKNOWN'
+                    add(consumer,provider,'requirement:'+ (name or provider),source,dialect=dialect,constraint=constraint,info={'kind':'DECLARATION' if target else 'PACKAGE','constraint_result':verdict,'contextual':optional,'provider_version':local.get('version')})
+            except (OSError,ValueError,TypeError,AttributeError): gap('REQUIREMENTS_UNAVAILABLE',rid,relative)
     # Actual Daat owner inventory (two copies) and IK contract layout from the snapshots.
     short=defaultdict(list)
     for rid in repos: short[rid.split('/')[-1].casefold()].append(rid)

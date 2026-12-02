@@ -3,12 +3,13 @@ from __future__ import annotations
 import hashlib, json, os, re, subprocess, sys, tempfile
 from collections import Counter
 from pathlib import Path
+from .alignment_trusted_code import verified_bytes, BOOTSTRAP
 from .alignment_analysis import digest, sha
 from .alignment_history import list_runs, load_run
 from .alignment_qualification import private_base, _checked
 from .alignment_operations import _plain
 
-IMPORT_SHA='1246fb2887a7a41e134036563187cd007edd64860f59db6c0dac155a07ce1ee3'
+IMPORT_SHA='c5e1c60d1b0e464efdb9cc828931bfb731d9e1bfee4d32224f8ecbe6c9ec5c62'
 VER=re.compile(r'[A-Za-z0-9][A-Za-z0-9.+_!-]{0,127}\Z')
 
 def scope_id(root): return hashlib.sha256(os.path.normcase(str(Path(root).resolve())).encode()).hexdigest()
@@ -29,7 +30,9 @@ def atomic(path,obj):
 
 def check_importer(audit_root):
     script=_plain(Path(audit_root)/'koa_audit'/'alignment_observatory.py')
-    if not script.is_file() or script.stat().st_size>100000 or sha(script.read_bytes())!=IMPORT_SHA: raise ValueError('AUDIT_V2_IMPORTER_NOT_APPROVED')
+    if not script.is_file() or script.stat().st_size>100000: raise ValueError('AUDIT_V2_IMPORTER_NOT_APPROVED')
+    try: verified_bytes(script.read_bytes(),IMPORT_SHA)
+    except ValueError: raise ValueError('AUDIT_V2_IMPORTER_NOT_APPROVED') from None
     return script
 
 def configure(root,audit_root=None):
@@ -51,17 +54,18 @@ def projection(root,result,analysis):
     return {'format':'koa.alignment.private-observatory.v2','scope':scope_id(root),'run_id':inv['run_id'],'as_of':inv['as_of'],'reference_run_id':extra['reference_run_id'],'inventory_sha256':digest(inv),'report_sha256':digest(report),'classification':'PRIVATE','qualification':'NOT_EVALUATED','coverage':'PARTIAL','repositories':repositories,'edges':[{'consumer':c,'provider':p,'status':s,'count':n} for (c,p,s),n in sorted(edges.items())]}
 
 def canonical(d): return (json.dumps(d,sort_keys=True,ensure_ascii=True,indent=2)+'\n').encode()
-def send(root,audit_root,projection_data):
+def send(root,audit_root,projection_data, *, command="import"):
+    if command not in ("import","contracts-import"): raise ValueError("UNKNOWN_IMPORT_COMMAND")
     script=check_importer(audit_root); b=private_base(root); b.mkdir(parents=True,exist_ok=True)
     fd,n=tempfile.mkstemp(prefix='.a9-transfer-',suffix='.json',dir=b)
     try:
         with os.fdopen(fd,'wb') as f: f.write(canonical(projection_data))
-        bootstrap="import sys,hashlib; from pathlib import Path; p=Path(sys.argv[1]); b=p.read_bytes(); sys.exit(3) if hashlib.sha256(b).hexdigest()!=sys.argv[2] else None; sys.argv=[str(p),'import','--input',sys.argv[3]]; exec(compile(b,str(p),'exec'),{'__name__':'__main__','__file__':str(p)})"
+        bootstrap=BOOTSTRAP
         executable=sys.executable; kw={}
         if sys.platform=='win32':
             kw['creationflags']=subprocess.CREATE_NO_WINDOW
             if Path(executable).name.lower()=='pythonw.exe': executable=str(Path(executable).with_name('python.exe'))
-        p=subprocess.run([executable,'-I','-c',bootstrap,str(script),IMPORT_SHA,n],cwd=str(Path(audit_root)),stdin=subprocess.DEVNULL,capture_output=True,timeout=60,**kw)
+        p=subprocess.run([executable,'-I','-c',bootstrap,str(script),IMPORT_SHA,command,"--input",n],cwd=str(Path(audit_root)),stdin=subprocess.DEVNULL,capture_output=True,timeout=60,**kw)
         if p.returncode!=0 or len(p.stdout)>100000: raise ValueError('AUDIT_V2_IMPORT_FAILED')
         response=json.loads(p.stdout); expected=sha(canonical(projection_data))
         if response.get('state') not in ('IMPORTED','ALREADY_IMPORTED') or response.get('run_id')!=projection_data['run_id'] or response.get('sha256')!=expected: raise ValueError('AUDIT_V2_ACK_INVALID')

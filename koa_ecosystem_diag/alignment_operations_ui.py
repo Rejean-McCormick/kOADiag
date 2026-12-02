@@ -24,6 +24,7 @@ class OperationsPanel(ttk.Frame):
         ttk.Button(row,text='Priorités…',command=self.priorities).pack(side='left',padx=3)
         actions=ttk.Frame(self); actions.pack(fill='x')
         ttk.Button(actions,text='Tests natifs ciblés…',command=self.native).pack(side='left')
+        ttk.Button(actions,text='Contrats C0…',command=self.contracts).pack(side='left',padx=5)
         ttk.Button(actions,text='Annuler tests',command=self.native_cancel.set).pack(side='left',padx=3)
         self.native_progress=ttk.Progressbar(actions,mode='determinate',maximum=100,length=170); self.native_progress.pack(side='left',padx=5)
         ttk.Label(self,textvariable=self.schedule,wraplength=1100).pack(anchor='w'); ttk.Label(self,textvariable=self.info,wraplength=1100).pack(anchor='w'); ttk.Label(self,textvariable=self.proof,wraplength=1100).pack(anchor='w'); ttk.Label(self,textvariable=self.counts,wraplength=1100).pack(anchor='w')
@@ -31,6 +32,11 @@ class OperationsPanel(ttk.Frame):
         self.sync_panel=SyncPanel(self,view); self.sync_panel.pack(fill="x")
         self.bind("<Destroy>", lambda e: self.native_cancel.set() if e.widget is self else None, add="+")
         self.after(500,self.tick)
+
+    def contracts(self):
+        from .contract_catalog_ui import open_catalog
+        root=self.root()
+        if root: open_catalog(self,root)
 
     def root(self):
         value=self.view.rootvar.get().strip()

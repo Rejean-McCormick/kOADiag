@@ -1,0 +1,131 @@
+{
+  "format": "koa.alignment.dual-overlay.v1",
+  "files": [
+    {
+      "repo": "DIAG",
+      "path": "docs/ALIGNMENT-A10.md",
+      "before_sha256": null,
+      "after_sha256": "6838efd128bb51c8f2aa865b8cdb1c4aa5f830d4df0e6fa32927ce21a56fb4c3"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_analysis.py",
+      "before_sha256": "bbbc7cf29c98e74e1f8c9d8186e7d9cb9f23f6b0b30a73603aa077354e7fe07e",
+      "after_sha256": "6fd5c0dae6ba54454d169dd53542e1222a6b1dbb1bd622cc92fdf67005e5b2cb"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_cli.py",
+      "before_sha256": "eee47da02158ee74f56daa6630865b369ce4838798afda4bc522d5dbfd50230e",
+      "after_sha256": "78e685342505f52e1de45f1cfd1f3e3091518f0971d322f736e64994ae60ae32"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_discovery.py",
+      "before_sha256": null,
+      "after_sha256": "4c2965a8e391f2db2c36f95299a8c005143ec98c08e31f7b2fc333280fb5505f"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_qualification.py",
+      "before_sha256": "05b318b617699ee63d6794cc6d9d549cea1f5d473bf7dbb181d4cd4dcf61db15",
+      "after_sha256": "6202df52c7a55becb2ca2989b038593729e1700ba1b40cfb7fd3db0d4a380f28"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_release_cli.py",
+      "before_sha256": "c4e6c426a645594c8a8eb9efdcfe1bdf78e10a5266ddfeb14a719d1c26eb8cbf",
+      "after_sha256": "3245833f8c2a86b3bc5be9b7c40d5e64f11f3b034a4a1973cba2ff1d5c441924"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_release_ui.py",
+      "before_sha256": "482c108c9cabb93b7fc2c7f58be9d304a09e6a95ff00fac5dea991fcafc6bbb5",
+      "after_sha256": "b6ac79cbe997a5cec6acbaba14e2063f6d766043731459a5a1f4830dea9890a3"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_sync.py",
+      "before_sha256": "ebb065b49029748122b1782b51d50752c8035b40b0f58e7ac2f2cd17b2745f44",
+      "after_sha256": "ecc2e6aac0a72bb9a318b55d7653282291939b6eebe4471e2079a2db61d4c7fe"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/version_inventory.py",
+      "before_sha256": "57c51c81c6647774db54dce69f6a1f0880beff3c215083b035ba50645ad0dacc",
+      "after_sha256": "79039b7eb7867c6b92c2f94044993fdd16d2fbce1a7d7c41e2cf993693dc0a71"
+    },
+    {
+      "repo": "DIAG",
+      "path": "tests/test_alignment_discovery.py",
+      "before_sha256": null,
+      "after_sha256": "af3ed68fed44d672f086018d1c8640af7a128dd30236b7e16a9f19871e3e145a"
+    },
+    {
+      "repo": "DIAG",
+      "path": "tests/test_alignment_discovery_integration.py",
+      "before_sha256": null,
+      "after_sha256": "64d2692196eb0757bec6b51a768885f3a4c96cbf80e737eddaa503c4c27d8d68"
+    },
+    {
+      "repo": "AUDIT",
+      "path": "docs/ALIGNMENT-OBSERVATORY-A10.md",
+      "before_sha256": null,
+      "after_sha256": "c2a49fff996898be99fe5b4d847854b34cef69061ff32ae1d2ef2a9ac71f338b"
+    },
+    {
+      "repo": "AUDIT",
+      "path": "koa_audit/alignment_observatory.py",
+      "before_sha256": "1246fb2887a7a41e134036563187cd007edd64860f59db6c0dac155a07ce1ee3",
+      "after_sha256": "723b5b4f788e26e5423b77eee4fe7af7b60b0a1041ac114aae05c203f9643d5e"
+    },
+    {
+      "repo": "AUDIT",
+      "path": "tests/test_alignment_observatory_a10.py",
+      "before_sha256": null,
+      "after_sha256": "d986189c01227bf6e004c49214896f56e90157c027683c6c173b6b25f1b9ad57"
+    }
+  ],
+  "prerequisites": [
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_history.py",
+      "sha256": "3bfe45aea3ec95abeb354d1407643db721a2eaec797fd63e6b0c642d1172e141"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_ui.py",
+      "sha256": "f70c667dd52f7a21d5d778d842b0763514ff82c7eae221aa7de59544a29623b7"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_operations.py",
+      "sha256": "4407bb79f359be2b8bc91d142890b9740cd8dc894adb91480b4156ab66adf026"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_operations_ui.py",
+      "sha256": "b058d9b990beacf350f4f3d3c4688c4d0c6b130a467ec9531d189970a89e09dc"
+    },
+    {
+      "repo": "DIAG",
+      "path": "koa_ecosystem_diag/alignment_sync_ui.py",
+      "sha256": "7e0f17beea237dcb826aa02efc99cb9fb5049453c84718ba90857883cbb8746b"
+    },
+    {
+      "repo": "DIAG",
+      "path": "tests/test_alignment_analysis.py",
+      "sha256": "2e558ea59ffae73e577fc0925ff45419d596a54259b8291955a36b4009ded753"
+    },
+    {
+      "repo": "AUDIT",
+      "path": "kOA_GitHub_Audit_Launcher.pyw",
+      "sha256": "a9173d4c006d160914735cee5642a558de5c47c7de6570c075d448c97e464cbc"
+    },
+    {
+      "repo": "AUDIT",
+      "path": "koa_audit/alignment_import.py",
+      "sha256": "62840642026092c56530600c06e7b899ab58ff87453880d07b62e97534579517"
+    }
+  ]
+}

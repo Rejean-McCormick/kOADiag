@@ -3,11 +3,11 @@ import json, threading, queue
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from .alignment_analysis import digest
-from .alignment_qualification import (private_base, proof_requests, evaluate, mandates, mandates_markdown, audit_projection, validate_audit, read_json_file, write_private, scoped_review)
+from .alignment_qualification import (private_base, proof_requests, evaluate, mandates, mandates_markdown, audit_projection, validate_audit, read_json_file, write_private, scoped_review, review_catalog)
 
 LABELS={
- 'fr':('Preuves et mandats IA — observation historique','Demandes de preuves','Mandats IA (JSON/MD)','Export Audit privé','Évaluer les preuves…','Revue locale des PASS…','Aucune qualification globale. Aucun test propriétaire lancé.','Prêt','En cours…','Export privé : ','Erreur : ','Politique revue ?','Confirmer la politique après revue des exigences et empreintes : ','Accepter les frontières PASS de cette observation uniquement ?','Locale'),
- 'en':('Evidence and AI mandates — historical observation','Proof requests','AI mandates (JSON/MD)','Private Audit export','Assess evidence…','Local review of PASS…','No global qualification. No owner tests executed.','Ready','Working…','Private export: ','Error: ','Policy reviewed?','Confirm policy after reviewing requirements and digests: ','Accept PASS boundaries for this observation only?','Locale')}
+ 'fr':('Preuves et mandats IA — observation historique','Demandes de preuves','Mandats IA (JSON/MD)','Export Audit privé','Évaluer les preuves…','Revue locale des PASS…','Aucune qualification globale. Aucun test propriétaire lancé.','Prêt','En cours…','Export privé : ','Erreur : ','Politique revue ?','Confirmer la politique après revue des exigences et empreintes : ','Accepter les frontières PASS de cette observation uniquement ?','Locale','Dossier C0 (candidats)'),
+ 'en':('Evidence and AI mandates — historical observation','Proof requests','AI mandates (JSON/MD)','Private Audit export','Assess evidence…','Local review of PASS…','No global qualification. No owner tests executed.','Ready','Working…','Private export: ','Error: ','Policy reviewed?','Confirm policy after reviewing requirements and digests: ','Accept PASS boundaries for this observation only?','Locale','C0 review dossier')}
 
 
 def open_release(parent, root, result, analysis):
@@ -76,9 +76,12 @@ def open_release(parent, root, result, analysis):
     for idx,fn in [(1,lambda:work('proof-requests',lambda:(proof_requests(result,analysis),None))),(2,export_mandates),(3,lambda:work('audit-candidates',lambda:(validate_audit(audit_projection(result,analysis)),None))),(4,assessment),(5,review)]:
         b=ttk.Button(panel,text=L(idx),command=fn); b.pack(side='left',padx=3); buttons.append(b)
     ttk.Combobox(panel,textvariable=locale,values=('fr','en'),state='readonly',width=4).pack(side='right')
+    review_button=ttk.Button(window,text=L(15),command=lambda:work('review-catalogs',lambda:(review_catalog(result,analysis),None)))
+    review_button.pack(anchor='w',padx=10,pady=3); buttons.append(review_button)
     def localize(*_):
         window.title(L(0))
-        for idx,b in enumerate(buttons,1): b.configure(text=L(idx))
+        for idx,b in enumerate(buttons[:-1],1): b.configure(text=L(idx))
+        review_button.configure(text=L(15))
     locale.trace_add('write',localize)
     window.after(120,poll)
     return window
