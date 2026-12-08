@@ -1,0 +1,26 @@
+# Change log — current reading layer
+
+## A19.2 — documentation-only closure handoff (2026-12-03)
+
+- Freeze functional expansion at A19.2; A20 suspended. Consolidate the English AI/operator runbook and private Audit verification instructions.
+- Windows A19: 179 tests passed, one Linux-only skip. A19.2: nine documentation files, six C0 tests, explicit local Daat deferral. The subsequent A18/A19 exports confirm two required IK directions, both unverified. No release bump, new qualification, source code or runtime configuration change. Operator Audit receipt remains to be confirmed.
+
+Product version remains **6.0.3**; alignment lots are not product releases.
+
+| Lot | Scope |
+|---|---|
+| A19.2 | Architecture scope clarification and explicit historical Daat deferral procedure; no runtime change or qualification. |
+| A19 | Manual required-flow scenario plan, dated A18 context linkage, guarded existing IK launcher shortcut, private plan export, and root capture on the UI thread. No independent E2E witness or qualification. |
+| A18 | Manual qualification readiness view, exact directed flow contexts, context-bound owner claims, approved dependency impacts, minimized private Audit projection, and production A17 Git identity adapter correction. No independent E2E or global qualification. |
+| A17 | Manual A16 campaign registration, independently pinned Ed25519 keys, signed owner return import, immutable review, source freshness checks and separate evidence matrix. No automatic qualification or Audit transfer. |
+| A16 | Exact-hash candidate grouping, C0 baseline matching, priority review queue including gap-only repositories, selected/all private owner campaign ZIP, consolidated report access. No canonical adoption or attestation import. |
+| A15 | English documentation consolidation, owner/AI operational context, current C0/wiki navigation and owned Tk callback lifecycle correction. |
+| A14 | Sidebar, verified archive Overview, direct reports/mandates/matrix/settings routes, session column selection. Windows installation log: 119 passed, 1 Linux-only skip, four pending Tk callback warnings. |
+| A13 | Direct contract workspace, selected report ZIP, independent manual Audit authorization and scheduling. |
+| A12 | Bounded discovery, owner offers, private proposals, declared role matrix, logical participants, generic mandates, private Audit projection. |
+| A11 | C0 central contract reference catalogue, IK/Daat authorities, exact byte/copy checks, private contract observatory. |
+| A9–A10 | Private synchronization with retry, broader manifest discovery, C0 review dossier, Audit navigation. |
+| A6–A8 | Private audit projection, proof requests/assessments and mandates, opt-in schedules, native targeted tests and proof watch. |
+| A1–A5 | Local inventory, dependency/impact analysis, matrix, archives, comparison and simulation. |
+
+Detailed [historical source index](docs/en/LEGACY_SOURCES.md). Older change logs and evidence are not rewritten. A15 is maintenance, not an assertion of completed global qualification.

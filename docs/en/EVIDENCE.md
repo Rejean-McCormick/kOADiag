@@ -19,12 +19,20 @@ The configured report folder is `reports/Diagnostic-kOA-Digital-Ecosystem/`. A c
 
 - `latest/summary.json` and `latest/levels/Nxx/result.json` for the last observed run;
 - separate timestamped run directories under the control root;
-- detailed validation center reports, `causes.csv`, `niveaux.csv`, `remediations.csv` and `tests_applicatifs.csv`, as supported by the selected 5.7.0 center action;
+- detailed validation center reports, `causes.csv`, `niveaux.csv`, `remediations.csv` and `tests_applicatifs.csv`, as supported by the selected legacy center action;
 - passive evidence maps and plan-of-action views, with effective configuration and scan-gap summaries;
 - privacy-minimized audit ZIP packages under the separately documented handoff path.
 
-The supplied snapshot includes dated older **5.6.0** reports even though the installed code in that snapshot identifies as **5.7.0**. Never present those reports as a new 5.7.0 run.
+Older stored reports preserve their original suite versions. Never present them as a new 6.0.3 run.
 
 ## Protect private and historical materials
 
 Do not copy raw `.env`, auth tokens, owner database content, full HTTP messages or private trace payloads into documentation. Leave `reports/`, signed proof and owner-specific governance decisions unchanged when translating README or guides. kOADiag does not independently authorize release, publication, `C0/C1/C2/C3` promotion or a declaration of global maturity.
+
+## Alignment and contract evidence
+
+Private root-scoped archives have integrity manifests; the latest archive is dated and read-only in Overview. A11 checks exact bytes; A12 discovery is partial and candidate-only. A7 proof assessment and owner review are separate from static checks. No global qualification. See [alignment and contracts](ALIGNMENT_CONTRACTS.md).
+
+A17 supports authenticated signed owner statements with separate explicit local review. Only the statement provenance and checked bytes/revision are verified; execution and compatibility are not independently proven. See [signed owner evidence](OWNER_EVIDENCE.md).
+
+A18 requires exact directed flow context binding for native claims from the owner and both endpoints. READY_FOR_E2E is not independently verified execution; [readiness gate](QUALIFICATION_READINESS.md).

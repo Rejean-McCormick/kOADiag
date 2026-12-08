@@ -2,7 +2,9 @@
 import json, threading, queue
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+from .tk_lifecycle import owned_after
 from .alignment_analysis import digest
+from .report_actions_ui import ReportActions
 from .alignment_qualification import (private_base, proof_requests, evaluate, mandates, mandates_markdown, audit_projection, validate_audit, read_json_file, write_private, scoped_review, review_catalog)
 
 LABELS={
@@ -36,11 +38,11 @@ def open_release(parent, root, result, analysis):
             kind,value=messages.get_nowait(); state['busy']=False; progress.stop()
             for b in buttons: b.configure(state='normal')
             if kind=='done':
-                data,path=value; show(data); status.set(L(9)+str(path))
+                data,path=value; show(data); status.set(L(9)+str(path));reports.set_report(path)
                 if data['format']=='koa.alignment.proof-assessment.v1': state['assessment']=data
             else: status.set(L(10)+value)
         except queue.Empty: pass
-        if window.winfo_exists(): window.after(120,poll)
+        if window.winfo_exists(): owned_after(window, 120, poll)
     def assessment():
         path=filedialog.askopenfilename(parent=window,title='Proof policy JSON',filetypes=[('JSON','*.json')]);
         if not path: return
@@ -82,6 +84,7 @@ def open_release(parent, root, result, analysis):
         window.title(L(0))
         for idx,b in enumerate(buttons[:-1],1): b.configure(text=L(idx))
         review_button.configure(text=L(15))
+    reports=ReportActions(window,lambda:private_base(root),('mandates','proof-requests','assessments','audit-candidates','scoped-reviews','review-catalogs'),guard=lambda:not state['busy'],markdown=True);reports.pack(fill='x',padx=10,pady=5)
     locale.trace_add('write',localize)
-    window.after(120,poll)
+    owned_after(window, 120, poll)
     return window

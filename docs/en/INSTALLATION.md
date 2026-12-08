@@ -2,7 +2,7 @@
 
 ## Observed distribution
 
-This guide is based on the **5.7.0** snapshot: a Tkinter `.pyw` desktop application, a `.cmd` launcher, a Python CLI, the `koa_ecosystem_diag/` package, a LevelUpDiag-style manifest and tests. Nothing in this package installs or starts owner application services.
+This guide describes **6.0.3 with A14 navigation**: a Tkinter `.pyw` desktop application, a `.cmd` launcher, a Python CLI, the `koa_ecosystem_diag/` package, a LevelUpDiag-style manifest and tests. Installation and passive observation do not install or start owner services. Explicit advanced service operations and isolated test-stack paths remain separate.
 
 The local directory reported for the tool is:
 
@@ -23,9 +23,11 @@ Use a Python environment controlled by the operator to install dependencies; nev
 
 ## Launch
 
-```cmd
-Lancer-Diagnostic-kOA-Digital-Ecosystem.cmd
+```powershell
+pyw -3 .\Diagnostic-kOA-Digital-Ecosystem.pyw
 ```
+
+The existing launcher remains available.
 
 The `.cmd` launcher prefers `pyw -3`, then `pythonw`, and finally `py -3`. To print manifest metadata without using the UI:
 
@@ -42,6 +44,16 @@ py -3 Diagnostic-kOA-Digital-Ecosystem-CLI.py manifest
 
 Inspect any `--config` override before use. Private endpoints, tokens and traces are never suitable for GitHub or generic documentation exports.
 
+## Manual mode and private storage
+
+See [daily guide](USER_GUIDE.md) for startup, interval, watch and Audit scheduling. Private alignment data is scoped by root below `%LOCALAPPDATA%/kOADiag/alignment/`; do not copy the entire directory to share a report.
+
 ## Upgrade policy
 
 Back up the installed tool and local configuration, copy only release-approved code files, and avoid overwriting report history, local settings or historic proof. A snapshot copy is not an installer or a qualification report. For version-specific original migration constraints, consult [Legacy source map](LEGACY_SOURCES.md).
+
+See [maintenance](MAINTENANCE.md) for overlay checks. Python 3.11+ is required by recent overlay installers; check dependencies including `packaging` and Tk. No automatic installation.
+
+A17 adds an explicit Python dependency: [requirements-a17.txt](../../requirements-a17.txt). Use the same Python interpreter as the desktop and installer. If absent, install through your normal approved dependency procedure (`py -3 -m pip install -r requirements-a17.txt`); the overlay installer never downloads it automatically. See [owner evidence](OWNER_EVIDENCE.md).
+
+A18 retains the A17 dependency; no new Python package is needed. Coordinate the updated pinned local Audit importer with kOADiag, C0 and wiki documentation. The overlay is transactional and requires all four local roots. See [qualification readiness](QUALIFICATION_READINESS.md).

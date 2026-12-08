@@ -1,45 +1,20 @@
-<!-- koa-multilingual-v6-20261129:begin -->
-> **Référence de développement multilingue :** [Architecture multilingue du dépôt](../MULTILINGUE_ARCHITECTURE.md). Elle décrit le fonctionnement cible achevé et prévaut sur les anciennes orientations linguistiques. Les [adaptations et vérifications du code](../CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sont suivies séparément. Les états de version, preuves historiques, verrous et contrats d’exécution propriétaires restent inchangés.
-<!-- koa-multilingual-v6-20261129:end -->
+# AI reading order
 
-> **6.0.3 — Politique actuelle :** [Profil Développement](../../GUIDE-DEVELOPPEMENT-V603.md). Les verrous d’intégrité des validations natives 6.0.2 sont retirés. Les descriptions 6.0.2 ci-dessous sont historiques ; ne pas les interpréter comme le comportement courant.
+Read [OPERATIONS.md](OPERATIONS.md) first for ordinary use and the A19.2 closure recipe. Read only the specialist references needed for the task. The remaining index is reference material, not a mandatory pipeline.
 
-<!-- kOA Doc Server · Docs IA · lot 01 · source datée, non-certifiante -->
-# Documentation IA — kOADiag
+1. [Repository instructions](../../AGENTS.md) and [context](AI_CONTEXT.md).
+2. [Current documentation](../README.md), [architecture](../en/ARCHITECTURE.md), [daily workflow](../en/USER_GUIDE.md).
+3. [Contract alignment](../en/ALIGNMENT_CONTRACTS.md), [evidence](../en/EVIDENCE.md), [campaigns](../en/CAMPAIGNS.md), [integrations](../en/INTEGRATIONS.md).
+4. [Operational procedure](OPERATIONS.md) and [maintenance](../en/MAINTENANCE.md).
+5. Actual [desktop entry point](../../Diagnostic-kOA-Digital-Ecosystem.pyw), [navigation shell](../../koa_ecosystem_diag/navigation_shell_ui.py), [discovery engine](../../koa_ecosystem_diag/contract_discovery.py), [qualification](../../koa_ecosystem_diag/alignment_qualification.py), [campaign engine](../../koa_ecosystem_diag/ecosystem_campaign.py), [manifest](../../koa-ecosystem-diag.manifest.json), [config](../../koa-ecosystem-diag.config.json).
+6. [Historical sources](../en/LEGACY_SOURCES.md) when investigating a dated change; not current instructions.
 
-**Périmètre :** Diagnostic transverse indépendant : inventaire, lacunes documentaires, frontières, services locaux et preuves datées.
+Do not run tools as a consequence of reading this index. No assumption of Framework migration, owner authority, trust, or current evidence.
 
-**Origine :** snapshot local documenté (20 novembre 2026, ou archive complémentaire). Les chemins et versions actifs sont à vérifier sur le poste avant toute modification.
+For A16, read [contract consolidation](../en/CONTRACT_CONSOLIDATION.md) and [the planning engine](../../koa_ecosystem_diag/contract_consolidation.py). The owner campaign is a private review request, not a release or proof receipt.
 
-**Autorité :** kOADiag possède ses observations et rapports locaux. Les tests métier et preuves de déploiement restent sous les autorités des dépôts concernés; GitHub Audit gère ses propres historiques.
+A17: [signed owner evidence and format](../en/OWNER_EVIDENCE.md), [implementation](../../koa_ecosystem_diag/owner_evidence.py), [optional owner-side signing tool](../../tools/owner_return_pack.py).
 
-## Ordre de lecture conseillé à un agent
+A18: [qualification readiness](../en/QUALIFICATION_READINESS.md), [implementation](../../koa_ecosystem_diag/qualification_gate.py) and [private projection](../../koa_ecosystem_diag/qualification_gate_sync.py).
 
-1. [`CENTRE-VALIDATION-V570.md`](../../CENTRE-VALIDATION-V570.md) — État documenté des fonctions 5.7.0.
-2. [`GUIDE-E2E-V570.md`](../../GUIDE-E2E-V570.md) — Garde-fous E2E.
-3. [`koa_ecosystem_diag/cli.py`](../../koa_ecosystem_diag/cli.py) — CLI et options réelles.
-4. [`koa_ecosystem_diag/runner.py`](../../koa_ecosystem_diag/runner.py) — Exécution des campagnes.
-5. [`koa_ecosystem_diag/validation_hub.py`](../../koa_ecosystem_diag/validation_hub.py) — Centre de validation.
-6. [`koa_ecosystem_diag/documentary_scope.py`](../../koa_ecosystem_diag/documentary_scope.py) — Périmètre documentaire.
-7. [`koa_ecosystem_diag/full_validation.py`](../../koa_ecosystem_diag/full_validation.py) — Vérification intégrale.
-8. [`koa-ecosystem-diag.config.json`](../../koa-ecosystem-diag.config.json) — Configuration déclarée.
-
-## Documents produits par cet overlay
-
-- [`AI_CONTEXT.md`](AI_CONTEXT.md) — limites, parcours et points de contrôle.
-- `PROFIL_INGENIERIE.md` — produit **sur demande** à partir d'un scan RepoSurveyor du code local; ce fichier n'est pas fourni par le lot rédactionnel.
-- `AGENTS.md` à la racine — consignes de dépôt existantes conservées ou nouvelles si elles n'existaient pas.
-
-## Règles transversales
-
-- Une capture documentaire n'établit ni conformité, ni maturité, ni disponibilité en production.
-- Ne pas remplacer contrats, ADR, README ou preuves propriétaires par cette aide de navigation.
-- Nouveau Framework v11 : lire le profil effectivement adopté; ne jamais imposer une migration par défaut.
-
-## Procédure opérationnelle proposée (lot 04)
-
-- [`OPERATIONS.md`](OPERATIONS.md) — parcours concret et points de contrôle à vérifier avant tout effet.
-
-## Validation native documentaire — 6.0.2
-
-Lire le [guide des validations natives](../../GUIDE-VALIDATIONS-NATIVES-V602.md) avant toute exécution. L’onglet Validation et la CLI partagent le profil Documentaire (C0/Doc Server). Les commandes épinglées et les preuves restent sous les autorités propriétaires; aucun effet E2E ou publication implicite.
+A19 adds manual [E2E scenario planning](../en/E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.

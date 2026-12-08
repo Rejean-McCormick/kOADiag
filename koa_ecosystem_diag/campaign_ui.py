@@ -11,6 +11,7 @@ from threading import Event, Thread
 import time
 from tkinter import filedialog, messagebox, simpledialog, StringVar, Text, ttk
 
+from .tk_lifecycle import owned_after, cancel_owned_after
 from . import ecosystem_campaign as campaign, ik_e2e
 from .hardware_profile import format_overview
 
@@ -129,7 +130,12 @@ class CampaignWorkspace:
 
     def start(self):
         if self.running or any((self.app.running, self.app.ports_running, self.app.reboot_running,
-                                self.app.hub_running, self.app.ik_busy)):
+                                self.app.hub_running, self.app.ik_busy,
+                                getattr(getattr(self.app, "contracts_page", None), "busy", False),
+                                getattr(getattr(self.app, "qualification_gate_page", None), "busy", False),
+                                getattr(getattr(self.app, "alignment_page", None), "busy", False),
+                                getattr(getattr(getattr(self.app, "alignment_page", None), "operations", None), "busy", False),
+                                getattr(getattr(getattr(getattr(self.app, "alignment_page", None), "operations", None), "sync_panel", None), "busy", False))):
             messagebox.showwarning('Validation', 'Une autre opération est en cours.', parent=self.app)
             return
         root = Path(self.app.rootvar.get()).expanduser()
@@ -201,7 +207,7 @@ class CampaignWorkspace:
             self.timing.set(f'{len(self.completed)}/{len(self.rows)} contrôles · '
                             f'{elapsed // 60:02d}:{elapsed % 60:02d} écoulées · activité il y a {inactive}s'
                             + (f' · En cours {active}' if active else ''))
-            self.timer = self.app.after(1000, self.tick)
+            self.timer = owned_after(self.app, 1000, self.tick)
 
     def event(self, kind, key, value):
         row = self.rows[key]
@@ -228,7 +234,7 @@ class CampaignWorkspace:
         cancelled = self.cancel is not None and self.cancel.is_set()
         self.cancel = None
         if self.timer is not None:
-            self.app.after_cancel(self.timer)
+            cancel_owned_after(self.app, self.timer)
             self.timer = None
         self.stop.configure(state='disabled')
         self._enable_controls(True)

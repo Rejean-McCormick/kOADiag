@@ -1,6 +1,6 @@
 # Integration with the kOA documentation and audit ecosystem
 
-kOADiag is an **observational consumer**, never the owner of the products it inspects. It belongs in the ecosystem's map of **key documentation and diagnostics repositories**, not the primary list of 55 authoritative target-design roles.
+kOADiag is an **observational consumer**, never the owner of the products it inspects. It belongs in the ecosystem's map of **key documentation and diagnostics repositories**, outside the 55 canonical C0 identities and the separate 53-role target portfolio.
 
 | Repository or tool | Boundary with kOADiag |
 |---|---|
@@ -13,7 +13,7 @@ kOADiag is an **observational consumer**, never the owner of the products it ins
 | **kOA-Digital-Ecosystem-GitHub-Audit** | Separate app for privacy-minimized, operator-reviewed, date/revision-scoped audit publication. kOADiag can prepare an allowlisted ZIP, never publish historic proof by itself. |
 | **initkoa-docs** | Independent public documentation portal; derived wiki/portal pages are not a new authority for diagnostic results. |
 
-## Audit handoff
+## Historical campaign ZIP handoff (A6/legacy)
 
 The `export-audit` CLI action uses the allowlist implemented in `koa_ecosystem_diag/audit_export.py`. It checks report schemas and exports selected aggregate metadata and level verdicts to a deterministic ZIP. Arbitrary source paths, raw findings, credentials, URLs and trace bodies are not copied into that bundle. The export is **not a signed attestation** and is not E2E certification.
 
@@ -30,8 +30,16 @@ Verify the latest campaign's provenance and contents before any external share. 
 - **C0 remains the authority** for portfolio state and the SHA-256 reconciliation of the eight installed corrective lots. An audit import does not rewrite C0 status or requalify the 74 corrected files.
 - **Do not merge inventory denominators**: the bundled kOADiag repository-reference file declares 53 GitHub identifiers; GitHub Audit's bundled inventory has 49, all matching 49 of those 53; the archived kOADiag campaign dated 2026-11-20 reports 55 repositories observed locally. The reference-only difference is Karacter, Kolor, Kristalizer and diK. These denominators have different scopes and dates; no record is added, removed or promoted automatically. diK remains excluded from corrective overlays.
 - A successful test-only round trip on the 2026-11-20 historical campaign retained 15 of 15 level verdicts and a `PARTIAL` result, with E2E certification still `NOT_ESTABLISHED`. This is a **compatibility test of snapshots**, not a new Windows diagnostic or a qualification of production.
-- The reader of this file should treat all evidence supplied by snapshots as dated. Re-run a **passive** kOADiag campaign on Windows and review its outputs before any new audit import; never assume `latest` in the snapshot is post-lots-1–8.
+- Treat all snapshot evidence as dated. Review the source observation and its scope before a new transfer; do not interpret `latest` as current verification.
 
 ## Git identity
 
 The supplied local 5.7.0 source snapshot establishes the code's working names, not a verified GitHub remote. Do not construct a `github.com/.../kOADiag` link unless the owner and exact remote have been independently checked.
+
+## Current private alignment observatory (A9–A14)
+
+A9 queues minimized archived alignment metadata to the trusted local Audit importer; retries are idempotent. A11 and A12 have separate consent for contract references and discovery metadata. No raw contracts, proof bodies or mandates are published. A13 separates transfer authorization from automatic scheduling; A14 provides Synchronization and shared Settings routes. Manual transfer is possible with automatic sync off. Check the private Audit observatory, not public Pages. See [daily guide](USER_GUIDE.md). Older inventory counts above are historical; the observed 58 repositories on December 2, 2026 are not a permanent target.
+
+A17 return ZIPs, trust records and review matrices remain private and local; A9/A11/A12 Audit projections are unchanged. [Owner evidence](OWNER_EVIDENCE.md).
+
+A18 adds a separately confirmed minimal readiness projection to the pinned local Audit importer. It excludes owner returns, paths, keys and contexts, and is not scheduled. [Readiness handoff](QUALIFICATION_READINESS.md).

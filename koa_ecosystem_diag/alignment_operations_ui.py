@@ -4,6 +4,7 @@ import json, queue, threading, time
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
+from .tk_lifecycle import owned_after
 from .alignment_operations import (DEFAULT, INTERVALS, load_settings, save_settings,
                                     dashboard, assess_watch, audit_import, native_selection, execute_native_selection)
 from .alignment_qualification import read_json_file, private_base
@@ -14,29 +15,32 @@ class OperationsPanel(ttk.Frame):
     def __init__(self, parent, view):
         super().__init__(parent); self.view=view; self.settings=dict(DEFAULT); self.scope=None; self.next_due=None; self.startup_pending=False; self.busy=False; self.events=queue.Queue(); self.native_cancel=threading.Event(); self.assessment=None; self.assessment_run=None
         self.startup=tk.BooleanVar(value=False); self.interval=tk.StringVar(value='0'); self.info=tk.StringVar(value='Surveillance désactivée'); self.proof=tk.StringVar(value='Preuves : veille désactivée'); self.counts=tk.StringVar(value='Aucune observation actuelle'); self.schedule=tk.StringVar(value='Surveillance désactivée')
-        row=ttk.Frame(self); row.pack(fill='x')
+        self.settings_row=ttk.Frame(self);row=ttk.Frame(self.settings_row);row.pack(fill='x')
         ttk.Checkbutton(row,text='Observer au démarrage',variable=self.startup,command=self.update_settings).pack(side='left')
         ttk.Label(row,text='Intervalle (min, 0 = arrêt)').pack(side='left',padx=(12,3))
         combo=ttk.Combobox(row,textvariable=self.interval,values=tuple(str(i) for i in INTERVALS),width=5,state='readonly'); combo.pack(side='left'); combo.bind('<<ComboboxSelected>>',lambda _:self.update_settings())
-        ttk.Button(row,text='Veille des preuves…',command=self.configure_proof).pack(side='left',padx=5)
-        ttk.Button(row,text='Désactiver veille',command=self.clear_proof).pack(side='left',padx=3)
-        ttk.Button(row,text='Transférer à Audit…',command=self.transfer).pack(side='left',padx=5)
-        ttk.Button(row,text='Priorités…',command=self.priorities).pack(side='left',padx=3)
+        row2=ttk.Frame(self.settings_row);row2.pack(fill='x',pady=(3,0))
+        ttk.Button(row2,text='Veille des preuves…',command=self.configure_proof).pack(side='left',padx=5)
+        ttk.Button(row2,text='Désactiver veille',command=self.clear_proof).pack(side='left',padx=3)
+        ttk.Button(row2,text='Transfert historique A6…',command=self.transfer).pack(side='left',padx=5)
+        ttk.Button(row2,text='Priorités…',command=self.priorities).pack(side='left',padx=3)
         actions=ttk.Frame(self); actions.pack(fill='x')
         ttk.Button(actions,text='Tests natifs ciblés…',command=self.native).pack(side='left')
-        ttk.Button(actions,text='Contrats C0…',command=self.contracts).pack(side='left',padx=5)
+        self.settings_button=ttk.Button(actions,text='Réglages de surveillance…',command=self.toggle_settings);self.settings_button.pack(side='left',padx=5)
+        ttk.Button(actions,text='Priorités…',command=self.priorities).pack(side='left',padx=3)
         ttk.Button(actions,text='Annuler tests',command=self.native_cancel.set).pack(side='left',padx=3)
-        self.native_progress=ttk.Progressbar(actions,mode='determinate',maximum=100,length=170); self.native_progress.pack(side='left',padx=5)
-        ttk.Label(self,textvariable=self.schedule,wraplength=1100).pack(anchor='w'); ttk.Label(self,textvariable=self.info,wraplength=1100).pack(anchor='w'); ttk.Label(self,textvariable=self.proof,wraplength=1100).pack(anchor='w'); ttk.Label(self,textvariable=self.counts,wraplength=1100).pack(anchor='w')
+        self.native_progress=ttk.Progressbar(actions,mode='determinate',maximum=100,length=105); self.native_progress.pack(side='left',padx=5)
+        self.settings_anchor=ttk.Label(self,textvariable=self.schedule,wraplength=1100);self.settings_anchor.pack(anchor='w'); ttk.Label(self,textvariable=self.info,wraplength=850).pack(anchor='w'); ttk.Label(self,textvariable=self.proof,wraplength=850).pack(anchor='w'); ttk.Label(self,textvariable=self.counts,wraplength=850).pack(anchor='w')
         from .alignment_sync_ui import SyncPanel
         self.sync_panel=SyncPanel(self,view); self.sync_panel.pack(fill="x")
         self.bind("<Destroy>", lambda e: self.native_cancel.set() if e.widget is self else None, add="+")
-        self.after(500,self.tick)
+        owned_after(self, 500, self.tick)
 
-    def contracts(self):
-        from .contract_catalog_ui import open_catalog
-        root=self.root()
-        if root: open_catalog(self,root)
+    def toggle_settings(self):
+        app=self.winfo_toplevel()
+        if hasattr(app,'settings_page'):app.navigate('settings');return
+        if self.settings_row.winfo_manager(): self.settings_row.pack_forget();self.settings_button.configure(text='Réglages de surveillance…')
+        else:self.settings_row.pack(fill='x',before=self.settings_anchor);self.settings_button.configure(text='Masquer les réglages')
 
     def root(self):
         value=self.view.rootvar.get().strip()
@@ -67,7 +71,7 @@ class OperationsPanel(ttk.Frame):
 
     def other_busy(self):
         app=self.winfo_toplevel()
-        return any(getattr(app,k,False) for k in ('running','hub_running','ports_running','reboot_running','ik_busy')) or bool(getattr(getattr(app,'workspace',None),'running',False))
+        return any(getattr(app,k,False) for k in ('running','hub_running','ports_running','reboot_running','ik_busy')) or bool(getattr(getattr(app,'workspace',None),'running',False)) or bool(getattr(getattr(app,'contracts_page',None),'busy',False)) or bool(getattr(getattr(app,'qualification_gate_page',None),'busy',False))
 
     def tick(self):
         try:
@@ -101,14 +105,15 @@ class OperationsPanel(ttk.Frame):
         except (OSError, ValueError, RuntimeError) as exc:
             self.info.set('Surveillance suspendue : '+type(exc).__name__)
         finally:
-            self.after(1000,self.tick)
+            owned_after(self, 1000, self.tick)
 
     def started(self):
         self.refresh_scope(); self.assessment=None; self.assessment_run=None; self.startup_pending=False; self.proof.set('Preuves : en attente du nouveau scan' if self.settings['proof_watch'] else 'Preuves : veille désactivée'); self.counts.set('Observation en cours — résultats précédents historiques'); self.reset_due()
 
     def finished(self, archived):
         self.reset_due()
-        if not archived or not self.view.result or self.root()!=str(Path(self.view.active_root).resolve()): return
+        if not archived or not self.view.result or self.root()!=str(Path(self.view.active_root).resolve()):
+            self.counts.set('Aucune nouvelle observation archivée — consulter l’historique.');return
         result,analysis=self.view.result,self.view.analysis
         data=dashboard(result,analysis); c=data['statuses']; self.counts.set(f"{data['repositories']} dépôts · À aligner {c['MISALIGNED']} · Bloqués {c['BLOCKED']} · À revalider {c['REVALIDATE']} · Inconnus {c['UNKNOWN']} | Modifiés {data['changed']} · Impacts {data['impacts']} · Écarts candidats {data['candidates']} (axes distincts)")
         if self.settings['proof_watch'] and not self.busy:
@@ -151,7 +156,7 @@ class OperationsPanel(ttk.Frame):
         return self.view.result and self.view.analysis and not self.view.busy and self.root()==str(Path(self.view.active_root).resolve())
 
     def transfer(self):
-        if self.busy or not self.current(): return
+        if self.busy or self.other_busy() or self.sync_panel.busy or not self.current(): return
         path=filedialog.askdirectory(parent=self,title='Choisir le dépôt GitHub Audit (importateur A6 installé)')
         if not path: return
         if not messagebox.askyesno('Transfert privé','Importer uniquement les compteurs et empreintes de cette observation dans le stockage local Audit ? Aucun réseau ni publication.',parent=self): return
@@ -164,7 +169,7 @@ class OperationsPanel(ttk.Frame):
         t=tk.Text(w,wrap='word'); t.pack(fill='both',expand=True); t.insert('1.0','Observation '+data['run_id']+'\n\n'+'\n'.join(f'{r["status"]} — {r["repo_id"]}' for r in data['priorities'])); t.configure(state='disabled')
 
     def native(self):
-        if self.busy or self.other_busy() or not self.current(): return
+        if self.busy or self.sync_panel.busy or self.other_busy() or not self.current(): return
         if not self.settings['proof_watch'] or not self.assessment or self.assessment_run!=self.view.result[0]['run_id']:
             self.info.set('Activer la veille et effectuer une nouvelle observation avant les tests ciblés.'); return
         try: selection=native_selection(self.scope,self.assessment)

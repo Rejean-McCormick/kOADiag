@@ -43,3 +43,15 @@ For ordinary campaign execution the code maps a `PASS` or `WARN` to `0`, `FAIL` 
 ## Output
 
 The CLI prints `SUMMARY=<path>/summary.json` after a campaign, `REPORT_PORTS_C0=<directory>` after port checks and `AUDIT_EXPORT=<zip>` for an exported campaign. Treat these paths as local data and keep raw diagnostics out of public CI artifacts unless explicitly reviewed.
+
+## Additional current entry points (6.0.3 / A14)
+
+`campagne` is a separate dispatch to `ecosystem_campaign.py`; see [campaigns](CAMPAIGNS.md) for plan and execution, with its own exit codes. Alignment has its own CLI:
+
+```powershell
+py -3 -m koa_ecosystem_diag.alignment_cli --help
+py -3 -m koa_ecosystem_diag.alignment_cli observe --root C:\mycode --json
+py -3 -m koa_ecosystem_diag.alignment_cli analyze --root C:\mycode --archive
+```
+
+`--archive` is an intentional local write; `--out` exports a new private run directory. Reference comparisons are scoped to a selected prior observation. Use installed help for history, compare, baseline, simulation and CSV commands. None establishes qualification. Contract review is available from the desktop workbench.

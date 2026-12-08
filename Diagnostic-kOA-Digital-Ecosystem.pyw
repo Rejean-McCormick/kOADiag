@@ -15,6 +15,7 @@ import time
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
 from koa_ecosystem_diag import VERSION
+from koa_ecosystem_diag.tk_lifecycle import owned_after
 from koa_ecosystem_diag.campaign_ui import CampaignWorkspace
 from koa_ecosystem_diag.framework import load_manifest,load_config,read_json,resolve_campaign
 from koa_ecosystem_diag.audit_export import export_campaign
@@ -39,6 +40,12 @@ def python_console():
         c=exe.with_name('python.exe')
         if c.exists():return str(c)
     return str(exe)
+
+
+def alignment_activity(app):
+    view=getattr(app,'alignment_page',None)
+    ops=getattr(view,'operations',None)
+    return any(bool(getattr(x,'busy',False)) for x in (view,ops,getattr(ops,'sync_panel',None),getattr(app,'contracts_page',None),getattr(app,'qualification_gate_page',None)))
 
 
 class App(tk.Tk):
@@ -73,9 +80,9 @@ class App(tk.Tk):
         self.reboot_running=False;self.reboot_scope=tk.StringVar(value='Essentiels')
         self.reboot_action=tk.StringVar(value='Redémarrer')
         self.make_ui();self.refresh_history();self.render_registry();self.render_evidence_imports();self.hub_restore_latest()
-        self.after(130,self.drain)
+        owned_after(self, 130, self.drain)
         self.protocol('WM_DELETE_WINDOW',self.close_checked)
-        self.after(160,self.refresh_ports_catalog)
+        owned_after(self, 160, self.refresh_ports_catalog)
 
     def load_brand_assets(self):
         assets=HERE/'assets'
@@ -111,17 +118,17 @@ class App(tk.Tk):
             activeforeground=BRAND_DEEP,relief='flat',bd=0,cursor='hand2',font=('Segoe UI',10,'bold'),padx=17,pady=9)
 
     def make_ui(self):
-        head=tk.Frame(self,bg=BRAND_DEEP,height=118);head.pack(fill='x');head.pack_propagate(False)
-        brand=tk.Frame(head,bg=BRAND_DEEP);brand.pack(side='left',fill='y',padx=(24,18),pady=14)
+        head=tk.Frame(self,bg=BRAND_DEEP,height=68);head.pack(fill='x');head.pack_propagate(False)
+        brand=tk.Frame(head,bg=BRAND_DEEP);brand.pack(side='left',fill='y',padx=(14,12),pady=8)
         if self.logo_image is not None:
-            tk.Label(brand,image=self.logo_image,bg=BRAND_DEEP).pack(side='left',padx=(0,18))
+            self.small_logo=self.logo_image.subsample(max(1,(self.logo_image.height()+43)//44));tk.Label(brand,image=self.small_logo,bg=BRAND_DEEP).pack(side='left',padx=(0,12))
         else:
             tk.Label(brand,text='kOA',bg=BRAND_DEEP,fg=BRAND_ACCENT,font=('Segoe UI',24,'bold')).pack(side='left',padx=(0,18))
         b=tk.Frame(brand,bg=BRAND_DEEP);b.pack(side='left',fill='y')
-        tk.Label(b,text='DIAGNOSTIC DU kOA DIGITAL ECOSYSTEM',bg=BRAND_DEEP,fg='white',font=('Segoe UI',19,'bold')).pack(anchor='w')
+        tk.Label(b,text='DIAGNOSTIC DU kOA DIGITAL ECOSYSTEM',bg=BRAND_DEEP,fg='white',font=('Segoe UI',15,'bold')).pack(anchor='w')
         tk.Label(b,text='Validation des applications et des parcours métier',
                  bg=BRAND_DEEP,fg='#c4dddc',font=('Segoe UI',10)).pack(anchor='w',pady=(5,0))
-        self.verdict=tk.Label(head,text='NON EXÉCUTÉ',bg=BRAND_DARK,fg='#f2d5a1',font=('Segoe UI',11,'bold'),padx=20,pady=12)
+        self.verdict=tk.Label(head,text='NON EXÉCUTÉ',bg=BRAND_DARK,fg='#f2d5a1',font=('Segoe UI',11,'bold'),padx=12,pady=6)
         self.verdict.pack(side='right',padx=26)
 
         ctrl=tk.Frame(self,bg='#fff',highlightbackground='#d2e0ee',highlightthickness=1)
@@ -180,18 +187,41 @@ class App(tk.Tk):
         self.legacy_pack_options=[{k:v for k,v in widget.pack_info().items()
                                   if k not in ('in','before','after')}
                                   for widget in self.legacy_panels]
-        self.main_tabs=ttk.Notebook(self)
-        self.main_tabs.pack(fill='both',expand=True,padx=23,pady=(0,16))
+        self.navigation_shell=ttk.Frame(self);self.navigation_shell.pack(fill='both',expand=True,padx=8,pady=(4,5))
+        self.sidebar=tk.Frame(self.navigation_shell,bg='#e6efef',width=188);self.sidebar.pack(side='left',fill='y');self.sidebar.pack_propagate(False)
+        ttk.Style(self).layout('Side.TNotebook.Tab',[])
+        self.main_tabs=ttk.Notebook(self.navigation_shell,style='Side.TNotebook')
+        self.main_tabs.pack(side='left',fill='both',expand=True,padx=(6,0))
         self.campaign_page=ttk.Frame(self.main_tabs)
         self.campaign_history=ttk.Frame(self.main_tabs)
         self.advanced_page=ttk.Frame(self.main_tabs)
-        self.main_tabs.add(self.campaign_page,text='Validation')
         from koa_ecosystem_diag.alignment_ui import AlignmentView
         self.alignment_page=AlignmentView(self.main_tabs,self.rootvar)
-        self.main_tabs.add(self.alignment_page,text='Alignement')
-        self.main_tabs.add(self.campaign_history,text='Historique')
+        from koa_ecosystem_diag.navigation_shell_ui import ArchiveHome, ReportsHome, SettingsHome
+        self.home_page=ArchiveHome(self.main_tabs,self);self.reports_page=ReportsHome(self.main_tabs,self);self.settings_page=SettingsHome(self.main_tabs,self)
+        self.main_tabs.add(self.home_page,text='Vue d’ensemble')
+        self.main_tabs.add(self.reports_page,text='Rapports privés')
+        self.main_tabs.add(self.settings_page,text='Paramètres et synchronisation')
+        self.main_tabs.add(self.alignment_page,text='Aligner les dépôts')
+        from koa_ecosystem_diag.contracts_workspace_ui import ContractsWorkspace
+        self.contracts_page=ContractsWorkspace(self.main_tabs,self.rootvar,self.alignment_page)
+        self.main_tabs.add(self.contracts_page,text='Contrats et mandats')
+        from koa_ecosystem_diag.owner_evidence_ui import OwnerEvidencePage
+        self.owner_evidence_page=OwnerEvidencePage(self.main_tabs,self)
+        self.main_tabs.add(self.owner_evidence_page,text='Preuves propriétaires')
+        from koa_ecosystem_diag.qualification_gate_ui import QualificationGatePage
+        self.qualification_gate_page=QualificationGatePage(self.main_tabs,self)
+        self.main_tabs.add(self.qualification_gate_page,text='Qualification')
+        from koa_ecosystem_diag.e2e_planning_ui import E2EPlanningPage
+        self.e2e_planning_page=E2EPlanningPage(self.main_tabs,self,HERE)
+        self.main_tabs.add(self.e2e_planning_page,text='Campagnes E2E')
+        self.main_tabs.add(self.campaign_page,text='Validation')
+        self.main_tabs.add(self.campaign_history,text='Historique des validations')
         self.main_tabs.add(self.advanced_page,text='Outils avancés')
-        self.tabs=ttk.Notebook(self.advanced_page)
+        advanced_top=ttk.Frame(self.advanced_page);advanced_top.pack(fill='x',padx=10,pady=8)
+        ttk.Label(advanced_top,text='Outil avancé').pack(side='left')
+        self.advanced_choice=ttk.Combobox(advanced_top,state='readonly',width=43);self.advanced_choice.pack(side='left',padx=7)
+        self.tabs=ttk.Notebook(self.advanced_page,style='Side.TNotebook')
         self.tabs.pack(fill='both',expand=True)
         self.main_tabs.bind('<<NotebookTabChanged>>',self.on_main_tab_changed)
         self.tabs.bind('<<NotebookTabChanged>>',self.on_main_tab_changed)
@@ -208,6 +238,10 @@ class App(tk.Tk):
                            (self.tab_evidence,'Constats et preuves'),(self.tab_history,'Historique'),
                            (self.tab_console,'Journal d’exécution')):
             self.tabs.add(frame,text=name)
+        choices={self.tabs.tab(t,'text'):t for t in self.tabs.tabs()}
+        self.advanced_choice.configure(values=list(choices));self.advanced_choice.set(next(iter(choices)))
+        self.advanced_choice.bind('<<ComboboxSelected>>',lambda _:self.tabs.select(choices[self.advanced_choice.get()]))
+        self.tabs.bind('<<NotebookTabChanged>>',lambda _:self.advanced_choice.set(self.tabs.tab(self.tabs.select(),'text')) if self.tabs.select() else None,add='+')
         self.make_validation_center();self.make_overview();self.make_ports();self.make_levels();self.make_relations();self.make_registry();self.make_journeys()
         self.make_boundary_evidence();self.make_imports();self.make_evidence();self.make_history();self.make_console()
         self.workspace=CampaignWorkspace(self,self.campaign_page,self.campaign_history,HERE,python_console())
@@ -217,19 +251,62 @@ class App(tk.Tk):
             self.level_tree.insert('', 'end',iid=row['id'],values=(row['id'],row['name'],'À exécuter','OUI' if row['required'] else 'NON'))
         self.footer=self.label(self,'Validation : lecture seule par défaut • E2E métier : opt-in séparé • Redémarrage : confirmation',
                                bg=BG,fg=MUTED,font=('Segoe UI',9))
-        self.footer.pack(anchor='w',padx=24,pady=(0,9))
+        self.footer.pack(side='bottom',anchor='w',padx=24,pady=(0,5),before=self.navigation_shell)
+        self.make_sidebar()
+        self.main_tabs.select(self.home_page)
         self.after_idle(self.on_main_tab_changed)
 
     def on_main_tab_changed(self,_=None):
         """Show the legacy campaign toolbar only where it is relevant."""
-        show_legacy = (self.main_tabs.select() == str(self.advanced_page)
+        selected=self.main_tabs.select()
+        if selected==str(self.contracts_page):self.contracts_page.enter()
+        if selected==str(self.home_page):self.home_page.refresh()
+        if selected==str(self.owner_evidence_page):self.owner_evidence_page.enter()
+        if selected==str(self.qualification_gate_page):self.qualification_gate_page.enter()
+        if selected==str(self.settings_page):self.settings_page.enter()
+        if hasattr(self,'nav_buttons'):self.highlight_route(selected)
+        if selected in (str(self.alignment_page),str(self.contracts_page),str(self.home_page),str(self.reports_page),str(self.settings_page),str(self.owner_evidence_page),str(self.qualification_gate_page),str(self.e2e_planning_page)):
+            self.verdict.pack_forget()
+        elif not self.verdict.winfo_manager(): self.verdict.pack(side='right',padx=26)
+        show_legacy = (selected == str(self.advanced_page)
                        and self.tabs.select() == str(self.tab_levels))
         for widget,original in zip(self.legacy_panels,self.legacy_pack_options):
             packed = bool(widget.winfo_manager())
             if not show_legacy and packed:
                 widget.pack_forget()
             elif show_legacy and not packed:
-                widget.pack(before=self.main_tabs, **original)
+                widget.pack(before=self.navigation_shell, **original)
+
+    def make_sidebar(self):
+        self.nav_buttons={}
+        groups=[('PILOTAGE',[('home','Vue d’ensemble'),('alignment','Alignement'),('contracts','Contrats'),('mandates','Mandats IA'),('owner-evidence','Preuves propriétaires'),('qualification','Qualification'),('e2e','Campagnes E2E'),('validation','Validation')]),('CONSULTATION',[('matrix','Matrices contractuelles'),('history','Historique alignement'),('validation-history','Historique validation'),('reports','Rapports privés')]),('ADMINISTRATION',[('sync','Synchronisation'),('settings','Paramètres'),('advanced','Outils avancés')])]
+        for group,items in groups:
+            tk.Label(self.sidebar,text=group,bg='#e6efef',fg=MUTED,font=('Segoe UI',9,'bold'),anchor='w').pack(fill='x',padx=10,pady=(9,2))
+            for key,label in items:
+                b=tk.Button(self.sidebar,text=label,anchor='w',relief='flat',bd=0,bg='#e6efef',fg=INK,activebackground='#cfe3e2',font=('Segoe UI',9),padx=10,pady=4,command=lambda k=key:self.navigate(k));b.pack(fill='x',padx=3);self.nav_buttons[key]=b
+
+    def highlight_route(self,selected):
+        pages={'home':self.home_page,'alignment':self.alignment_page,'contracts':self.contracts_page,'owner-evidence':self.owner_evidence_page,'qualification':self.qualification_gate_page,'e2e':self.e2e_planning_page,'validation':self.campaign_page,'validation-history':self.campaign_history,'reports':self.reports_page,'advanced':self.advanced_page,'settings':self.settings_page}
+        for key,b in self.nav_buttons.items():b.configure(bg='#cfe3e2' if key in pages and str(pages[key])==selected else '#e6efef')
+
+    def navigate(self,key):
+        pages={'home':self.home_page,'alignment':self.alignment_page,'contracts':self.contracts_page,'owner-evidence':self.owner_evidence_page,'qualification':self.qualification_gate_page,'e2e':self.e2e_planning_page,'validation':self.campaign_page,'validation-history':self.campaign_history,'reports':self.reports_page,'advanced':self.advanced_page}
+        if key in pages:self.main_tabs.select(pages[key]);return
+        if key in ('mandates','matrix','discover'):
+            self.main_tabs.select(self.contracts_page);self.contracts_page.enter()
+            ws=self.contracts_page
+            if ws.context!=ws.root() or not ws.views:return
+            ws.notebook.select(ws.discovery)
+            ws.discovery.select_view({'mandates':'Mandats IA','matrix':'Matrice','discover':'Découvertes'}[key])
+            if key=='discover':ws.discovery.scan_now()
+            return
+        view=self.alignment_page
+        if key in ('sync','settings'):
+            self.main_tabs.select(self.settings_page);self.settings_page.enter();self.settings_page.tabs.select(self.settings_page.audit if key=='sync' else self.settings_page.monitor);return
+        self.main_tabs.select(view)
+        if key=='observe':view.start()
+        elif key=='history':view.open_history()
+        elif key=='sync-now':view.operations.sync_panel.now()
 
     def open_advanced(self, tab):
         self.main_tabs.select(self.advanced_page)
@@ -371,6 +448,8 @@ class App(tk.Tk):
         widget.insert('1.0',text);widget.config(state='disabled')
 
     def hub_begin(self,mode):
+        if alignment_activity(self):
+            messagebox.showwarning('Opération en cours','Une opération d’alignement ou de contrats est déjà en cours.');return
         if self.hub_running or self.running or self.ports_running or self.reboot_running or self.ik_busy:
             messagebox.showwarning('Validation','Une autre opération est déjà en cours.');return
         root=Path(self.rootvar.get()).expanduser()
@@ -618,15 +697,21 @@ class App(tk.Tk):
             'Le mode rapide et la validation approfondie ne déclenchent PAS ce test.')
 
     def hub_ik_preflight(self):
+        if alignment_activity(self):
+            messagebox.showwarning('Opération en cours','Une opération d’alignement ou de contrats est déjà en cours.');return
         self.hub_views.select(self.hub_ik)
         if self.workspace.running or self.hub_running or self.reboot_running or self.ik_busy or self.running:
             messagebox.showwarning('Interaction Kernel','Une opération est déjà en cours.');return
         world=self.ik_world.get().strip()
+        root_text=self.rootvar.get().strip()
+        if not root_text or not Path(root_text).expanduser().is_dir():
+            messagebox.showerror('Interaction Kernel','Racine des dépôts invalide.');return
+        root=Path(root_text).expanduser().resolve()
         self.ik_busy=True;self.ik_preflight_btn.config(state='disabled');self.ik_run_btn.config(state='disabled')
         self.hub_set_text(self.ik_text,'Précontrôle IK en cours (sans écriture ni démarrage de service)…')
         def worker():
             try:
-                result=ik_e2e.preflight(Path(self.rootvar.get()),HERE,world_key=world)
+                result=ik_e2e.preflight(root,HERE,world_key=world)
                 self.q.put(('ik_preflight_done',result))
             except Exception as exc:
                 self.q.put(('ik_error',type(exc).__name__))
@@ -681,6 +766,8 @@ class App(tk.Tk):
             messagebox.showerror('Attestation',str(exc))
 
     def hub_ik_run(self):
+        if alignment_activity(self):
+            messagebox.showwarning('Opération en cours','Une opération d’alignement ou de contrats est déjà en cours.');return
         if self.workspace.running or self.hub_running or self.ports_running or self.reboot_running or self.ik_busy or self.running:
             messagebox.showwarning('Interaction Kernel','Une autre opération est en cours.');return
         world=self.ik_world.get().strip()
@@ -694,11 +781,15 @@ class App(tk.Tk):
         typed=simpledialog.askstring('Autorisation E2E',
                 'Pour autoriser cette exécution unique, saisis exactement TEST E2E :',parent=self)
         if typed != ik_e2e.CONFIRM_PHRASE:return
+        root_text=self.rootvar.get().strip()
+        if not root_text or not Path(root_text).expanduser().is_dir():
+            messagebox.showerror('Interaction Kernel','Racine des dépôts invalide.');return
+        root=Path(root_text).expanduser().resolve()
         self.ik_busy=True;self.ik_preflight_btn.config(state='disabled');self.ik_run_btn.config(state='disabled')
         self.hub_set_text(self.ik_text,'Nouveau précontrôle complet, puis appel du script officiel si autorisé…')
         def worker():
             try:
-                result=ik_e2e.run_e2e(Path(self.rootvar.get()),HERE,
+                result=ik_e2e.run_e2e(root,HERE,
                     world_key=world,confirmation=typed,
                     progress=lambda line:self.q.put(('ik_progress',line)))
                 self.q.put(('ik_run_done',result))
@@ -1201,6 +1292,8 @@ class App(tk.Tk):
                                  fg=INK)
 
     def start_ports(self):
+        if alignment_activity(self):
+            messagebox.showwarning('Opération en cours','Une opération d’alignement ou de contrats est déjà en cours.');return
         if self.workspace.running:
             messagebox.showwarning('Validation','Une campagne est en cours.')
             return
@@ -1278,6 +1371,8 @@ class App(tk.Tk):
         dialog.grab_set();dialog.focus_set()
 
     def start_reboot(self):
+        if alignment_activity(self):
+            messagebox.showwarning('Opération en cours','Une opération d’alignement ou de contrats est déjà en cours.');return
         if self.workspace.running:
             messagebox.showwarning('Validation','Une campagne est en cours.')
             return
@@ -1328,6 +1423,8 @@ class App(tk.Tk):
         self.start_ports()
 
     def close_checked(self):
+        if self.contracts_page.busy or self.alignment_page.operations.busy or self.alignment_page.operations.sync_panel.busy:
+            messagebox.showwarning('Opération en cours','Attends la fin de la lecture, du transfert ou des tests ciblés avant de fermer.');return
         if self.alignment_page.busy:
             self.alignment_page.cancel.set()
             messagebox.showwarning('Observation en cours','Annulation demandée. Ferme kOADiag après la fin de l’observation.');return
@@ -1404,6 +1501,8 @@ class App(tk.Tk):
         if folder:self.audit_dir.set(folder)
 
     def start(self):
+        if alignment_activity(self):
+            messagebox.showwarning('Opération en cours','Une opération d’alignement ou de contrats est déjà en cours.');return
         if self.workspace.running:
             messagebox.showwarning('Validation','Une campagne est en cours.')
             return
@@ -1542,7 +1641,7 @@ class App(tk.Tk):
                     messagebox.showerror('Diagnostic',value)
         except queue.Empty:pass
         self.hub_tick()
-        self.after(130,self.drain)
+        owned_after(self, 130, self.drain)
 
     def load_run(self,path):
         path=Path(path);self.run_root=path

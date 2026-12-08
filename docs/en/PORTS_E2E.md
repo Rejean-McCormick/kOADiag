@@ -16,7 +16,7 @@ Default scans are passive. `--network` enables only explicitly configured probes
 
 ## Separate official Konnaxion–Orgo test path
 
-The 5.7.0 Validation Center documents a **two-stage, operator-confirmed** path to the owner-maintained official Konnaxion–Orgo IK test kit. It is not automatically run by deep validation:
+The preserved owner-kit guide documents a **two-stage, operator-confirmed** path to the owner-maintained official Konnaxion–Orgo IK test kit. It is not automatically run by deep validation:
 
 1. Choose a named **test World** with the required active test release.
 2. Independently verify that both backing databases and volumes are isolated, synthetic and free of production/personal data. Environment variable names or a user checkbox are not technical proof of isolation.
@@ -32,7 +32,7 @@ The E2E summary is sanitized: return code, script digest, PASS marker and option
 
 See preserved [`GUIDE-E2E-V570.md`](../../GUIDE-E2E-V570.md) for the exact version-specific original procedure and its safeguards.
 
-## C0 host-port consumers (24 November 2026)
+## Historical C0 host-port evidence (24 November 2026)
 
 The GUI launcher `Konnaxion-Orgo-E2E.pyw` and the legacy N14
 `local_runtime.py` / `test_stack.py` path now **read** the two API host
@@ -57,3 +57,7 @@ The separate `ik_e2e.py` path already reads the C0 registry and requires
 explicit authorization before executing the owner kit. The optional
 disabled example in `ik_diag_core.py` is historical and not evidence
 of a live service; do not enable it without checking its URL against C0.
+
+A14 Advanced tools provides access to the existing port and E2E controls. Navigation is not authorization; check current registry, owner prerequisites and explicit confirmations.
+
+A19 adds manual [E2E scenario planning](E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.

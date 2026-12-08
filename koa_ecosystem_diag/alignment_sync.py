@@ -9,7 +9,7 @@ from .alignment_history import list_runs, load_run
 from .alignment_qualification import private_base, _checked
 from .alignment_operations import _plain
 
-IMPORT_SHA='c5e1c60d1b0e464efdb9cc828931bfb731d9e1bfee4d32224f8ecbe6c9ec5c62'
+IMPORT_SHA='4d97966a1f907da360f56f6a9019a247d9fb68a056aea309403e898e83256d85'
 VER=re.compile(r'[A-Za-z0-9][A-Za-z0-9.+_!-]{0,127}\Z')
 
 def scope_id(root): return hashlib.sha256(os.path.normcase(str(Path(root).resolve())).encode()).hexdigest()
@@ -55,7 +55,7 @@ def projection(root,result,analysis):
 
 def canonical(d): return (json.dumps(d,sort_keys=True,ensure_ascii=True,indent=2)+'\n').encode()
 def send(root,audit_root,projection_data, *, command="import"):
-    if command not in ("import","contracts-import"): raise ValueError("UNKNOWN_IMPORT_COMMAND")
+    if command not in ("import","contracts-import","discovery-import","qualification-import"): raise ValueError("UNKNOWN_IMPORT_COMMAND")
     script=check_importer(audit_root); b=private_base(root); b.mkdir(parents=True,exist_ok=True)
     fd,n=tempfile.mkstemp(prefix='.a9-transfer-',suffix='.json',dir=b)
     try:

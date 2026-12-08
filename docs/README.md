@@ -1,18 +1,31 @@
-# kOADiag Documentation (English)
+# Documentation — current English reading path
 
-<!-- koa-docs-validation-2026-11-27 -->
-> **Campagnes de validation (27 novembre 2026).** Consulter le [guide d'exploitation](EXPLOITATION-CAMPAGNES.md) pour le moteur de campagne, les profils, les rapports et le parcours IK de test.
-<!-- /koa-docs-validation-2026-11-27 -->
+## Start with the operating runbook
 
-This is the current **English reading path** for the kOADiag 5.7.0 snapshot. The original versioned French release notes, validation reports, historical evidence and provenance files remain untouched. No documentation update is itself a diagnostic run, security audit or maturity qualification.
+[AI and operator runbook](ai/OPERATIONS.md) is the current minimal manual workflow, including private Audit receipt verification. A19.2 is the stabilization point; A20 is suspended. Formal proof and E2E requirements remain unchanged.
 
-1. [Install and configure safely](en/INSTALLATION.md)
-2. [Understand the N00–N14 diagnostics and campaigns](en/ARCHITECTURE.md)
-3. [Run the CLI and interpret exit codes](en/CLI.md)
-4. [Read the evidence and qualification rules](en/EVIDENCE.md)
-5. [Distinguish C0 readiness, safe probes and real E2E tests](en/PORTS_E2E.md)
-6. [Understand GitHub Audit and documentation ecosystem integration](en/INTEGRATIONS.md)
-7. [Troubleshoot partial coverage or missing owner evidence](en/TROUBLESHOOTING.md)
-8. [Find preserved legacy source guides](en/LEGACY_SOURCES.md)
+Product 6.0.3 with A1–A19.2 capabilities; these maintenance and alignment lots do not promote a release. The installed source and configuration govern actual behavior. Historical records are not current qualification.
 
-For a short product overview, see [the English README](../README.md). Source-of-truth remains the actual code, configuration manifest and separately dated reports.
+| Intent | Guide |
+|---|---|
+| Start, navigate, operate manually | [User guide](en/USER_GUIDE.md) |
+| Install or maintain safely | [Installation](en/INSTALLATION.md) · [Maintenance](en/MAINTENANCE.md) |
+| Observe versions, dependencies and contracts | [Alignment and contracts](en/ALIGNMENT_CONTRACTS.md) |
+| Consolidate candidate occurrences and prepare owner review requests | [Contract consolidation](en/CONTRACT_CONSOLIDATION.md) |
+| Plan/run/stop owner tests | [Campaigns](en/CAMPAIGNS.md) |
+| Understand modules and levels | [Architecture](en/ARCHITECTURE.md) |
+| Use terminal entry points | [CLI](en/CLI.md) |
+| Interpret reports and proof | [Evidence](en/EVIDENCE.md) |
+| Check ports or isolated E2E | [Ports and E2E](en/PORTS_E2E.md) |
+| Transfer private metadata | [Integrations](en/INTEGRATIONS.md) |
+| Diagnose issues | [Troubleshooting](en/TROUBLESHOOTING.md) |
+| Prepare an AI intervention | [AI index](ai/INDEX.md) |
+| Trace old behavior | [Legacy sources and A1–A14 index](en/LEGACY_SOURCES.md) |
+
+Maintain this reading layer, the README, agent context and changelog with each overlay. Keep historical files in place so existing links and proof references continue to resolve. English is the documentation language for new work; the existing UI and language architecture are not changed by this decision.
+
+[Signed owner returns and review (A17)](en/OWNER_EVIDENCE.md): manual trust, response format, private review matrix and limitations.
+
+[Qualification readiness (A18)](en/QUALIFICATION_READINESS.md): explicit assessment, directed flow context and private projection; no green qualification.
+
+A19 adds manual [E2E scenario planning](en/E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.

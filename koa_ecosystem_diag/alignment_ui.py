@@ -4,6 +4,7 @@ import queue
 import threading
 import tkinter as tk
 from tkinter import ttk, filedialog
+from .tk_lifecycle import owned_after
 from .version_inventory import observe, Cancelled
 from .alignment_cli import validate, save, validate_analysis
 from .alignment_analysis import analyse, load_reference
@@ -26,18 +27,29 @@ class AlignmentView(ttk.Frame):
         ttk.Entry(toolbar, textvariable=rootvar, width=38).pack(side='left', padx=5)
         self.start_btn = ttk.Button(toolbar, text='Observer', command=self.start); self.start_btn.pack(side='left', padx=4)
         self.cancel_btn = ttk.Button(toolbar, text='Annuler', command=self.request_cancel, state='disabled'); self.cancel_btn.pack(side='left')
-        self.save_btn = ttk.Button(toolbar, text='Exporter JSON privé…', command=self.export, state='disabled'); self.save_btn.pack(side='left', padx=4)
-        self.plan_btn=ttk.Button(toolbar,text='Plan d’action…',command=self.show_plan,state='disabled'); self.plan_btn.pack(side='left',padx=4)
-        refpanel = ttk.Frame(self); refpanel.pack(fill='x', padx=12, pady=(0,4))
+        self.save_btn = ttk.Button(toolbar, text='Exporter JSON privé…', command=self.export, state='disabled'); # Export accessible from the actions menu.
+        self.plan_btn=ttk.Button(toolbar,text='Plan d’action…',command=self.show_plan,state='disabled'); # Plan accessible from the actions menu.
+        refpanel = ttk.Frame(self)
         self.ref_btn=ttk.Button(refpanel,text='Choisir référence…',command=self.choose_reference); self.ref_btn.pack(side='left')
         self.clear_btn=ttk.Button(refpanel,text='Effacer',command=self.clear_reference); self.clear_btn.pack(side='left',padx=4)
         ttk.Label(refpanel,textvariable=self.reference_label).pack(side='left',padx=6)
         tools=ttk.Frame(self); tools.pack(fill='x',padx=12,pady=(0,4))
-        self.history_btn=ttk.Button(tools,text='Historique / baselines…',command=self.open_history); self.history_btn.pack(side='left')
-        self.matrix_btn=ttk.Button(tools,text='Matrice…',command=lambda:show_matrix(self,self.result,self.analysis),state='disabled'); self.matrix_btn.pack(side='left',padx=4)
-        self.sim_btn=ttk.Button(tools,text='Simulation…',command=lambda:show_simulation(self,self.result,self.analysis),state='disabled'); self.sim_btn.pack(side='left',padx=4)
-        self.csv_btn=ttk.Button(tools,text='Exporter CSV privé…',command=self.export_csv,state='disabled'); self.csv_btn.pack(side='left',padx=4)
-        self.release_btn=ttk.Button(tools,text='Preuves / mandats IA…',command=self.open_release,state='disabled'); self.release_btn.pack(side='left',padx=4)
+        self.history_btn=ttk.Button(tools,text='Historique / baselines…',command=self.open_history); # History accessible from the actions menu and sidebar.
+        def reference_options():
+            if refpanel.winfo_manager():refpanel.pack_forget()
+            else:refpanel.pack(fill='x',padx=12,pady=(0,4),before=tools)
+        ttk.Button(tools,text='Référence du scan…',command=reference_options).pack(side='left',padx=4)
+        self.matrix_btn=ttk.Button(tools,text='Matrice des dépendances…',command=lambda:show_matrix(self,self.result,self.analysis),state='disabled'); self.matrix_btn.pack(side='left',padx=4)
+        self.sim_btn=ttk.Button(tools,text='Simulation…',command=lambda:show_simulation(self,self.result,self.analysis),state='disabled'); # Simulation accessible from the actions menu.
+        self.csv_btn=ttk.Button(tools,text='Exporter CSV privé…',command=self.export_csv,state='disabled'); # CSV accessible from the actions menu.
+        self.release_btn=ttk.Button(tools,text='Preuves d’alignement…',command=self.open_release,state='disabled'); # Proofs accessible from the actions menu.
+        more=ttk.Menubutton(tools,text='Actions et exports…');menu=tk.Menu(more,tearoff=False)
+        secondary=[self.plan_btn,self.save_btn,self.csv_btn,self.release_btn,self.sim_btn,self.history_btn]
+        def menu_state():
+            for i,b in enumerate(secondary):menu.entryconfigure(i,state='disabled' if b.instate(['disabled']) else 'normal')
+        for b in secondary:menu.add_command(label=b.cget('text'),command=b.invoke)
+        menu.configure(postcommand=menu_state);more.configure(menu=menu);more.pack(side='left',padx=5)
+        columns=ttk.Menubutton(tools,text='Colonnes…');cm=tk.Menu(columns,tearoff=False);columns.configure(menu=cm);columns.pack(side='left',padx=5)
         from .alignment_operations_ui import OperationsPanel
         self.operations=OperationsPanel(self,self); self.operations.pack(fill='x',padx=12,pady=3)
         ttk.Label(self, textvariable=self.status, wraplength=1100).pack(anchor='w', padx=12)
@@ -61,20 +73,38 @@ class AlignmentView(ttk.Frame):
         titles = ('Dépôt','Composante','Périmètre','Locale','SHA HEAD','Distante','Publiée','Cible','Qualifiée','Git','Couverture','Alignement','Évolution','Impact potentiel')
         for col, title in zip(cols, titles):
             self.tree.heading(col, text=title); self.tree.column(col, width=210 if col in ('repo','component') else 115, stretch=False)
-        self.tree.heading('#0',text='Dépôt'); self.tree.column('#0',width=210,stretch=False)
-        self.tree.configure(displaycolumns=('local','compat','change','impact','dirty','revision','scope','coverage','remote','release','target','qualified'))
-        self.tree.column('repo',width=180); self.tree.column('component',width=180); self.tree.column('compat',width=140); self.tree.column('change',width=120); self.tree.column('impact',width=120)
+        self.tree.heading('#0',text='Dépôt'); self.tree.column('#0',width=175,minwidth=110,stretch=True)
+        self.column_order=('local','compat','change','impact','dirty','revision','scope','coverage','remote','release','target','qualified')
+        self.column_vars={key:tk.BooleanVar(self,value=key in ('local','compat','change','impact','dirty')) for key in self.column_order}
+        def set_columns():self.tree.configure(displaycolumns=tuple(k for k in self.column_order if self.column_vars[k].get()))
+        for key in self.column_order:cm.add_checkbutton(label=self.tree.heading(key,'text'),variable=self.column_vars[key],command=set_columns)
+        set_columns()
+        self.tree.column('repo',width=180); self.tree.column('component',width=180); self.tree.column('compat',width=112); self.tree.column('change',width=96); self.tree.column('impact',width=100); self.tree.column('local',width=110); self.tree.column('dirty',width=75)
         for code, color in [('MISSING','#fce1e2'),('DIRTY','#e1efff'),('UNKNOWN','#e8e8e8'),('PARTIAL','#fff1d8'),('MISALIGNED','#f6cccc'),('BLOCKED','#ead9fa'),('REVALIDATE','#ffe3b3'),('IMPACT','#e1efff'),('CHANGED','#d7e7ff'),('CANDIDATE','#fff1d8')]:
             self.tree.tag_configure(code, background=color, foreground='#182d38')
         sy = ttk.Scrollbar(panel, orient='vertical', command=self.tree.yview); sx = ttk.Scrollbar(panel, orient='horizontal', command=self.tree.xview)
         self.tree.configure(yscrollcommand=sy.set, xscrollcommand=sx.set)
         self.tree.grid(row=0,column=0,sticky='nsew'); sy.grid(row=0,column=1,sticky='ns'); sx.grid(row=1,column=0,sticky='ew')
         panel.rowconfigure(0,weight=1); panel.columnconfigure(0,weight=1)
-        detail_panel=ttk.Frame(self); detail_panel.pack(fill='x',padx=12,pady=(0,8))
-        self.details = tk.Text(detail_panel, height=9, wrap='word', state='disabled'); self.details.pack(side='left',fill='both',expand=True)
+        detail_panel=ttk.Frame(self); detail_panel.pack(side='bottom',fill='x',padx=12,pady=(0,8),before=panel)
+        self.details = tk.Text(detail_panel, height=4, wrap='word', state='disabled'); self.details.pack(side='left',fill='both',expand=True)
         scroll=ttk.Scrollbar(detail_panel,orient='vertical',command=self.details.yview); scroll.pack(side='right',fill='y'); self.details.configure(yscrollcommand=scroll.set)
         self.tree.bind('<<TreeviewSelect>>', self.show_details)
-        self.after(120, self.poll)
+        owned_after(self, 120, self.poll)
+        self.rootvar.trace_add('write',self.root_changed)
+
+    def root_changed(self,*_):
+        from pathlib import Path
+        current=self.rootvar.get().strip()
+        try:
+            if self.active_root and current and Path(current).resolve()==Path(self.active_root).resolve():return
+        except (OSError,ValueError):pass
+        if self.busy:self.request_cancel()
+        self.reference_path=None;self.reference=None;self.skip_reference=False
+        self.reference_label.set('Référence : dernière archive de la racine sélectionnée')
+        self.result=None;self.analysis=None;self.summary.set('');self.render()
+        for b in (self.save_btn,self.plan_btn,self.matrix_btn,self.sim_btn,self.csv_btn,self.release_btn):b.configure(state='disabled')
+        if not self.busy:self.progress_value.set(0);self.progress_text.set('Prêt — 0 %');self.status.set('Racine modifiée — consulter les archives ou observer à la demande.')
 
     def choose_reference(self):
         if self.busy: return
@@ -96,7 +126,8 @@ class AlignmentView(ttk.Frame):
             self.status.set('Annulation demandée — fin de l’opération locale en cours…')
 
     def start(self):
-        if self.busy or self.operations.busy: return
+        if self.busy or self.operations.busy or self.operations.other_busy() or self.operations.sync_panel.busy:
+            self.status.set('Autre opération en cours — aucun nouveau scan lancé.'); return
         root = self.rootvar.get().strip()
         if not root:
             self.status.set('Racine requise.'); return
@@ -174,7 +205,7 @@ class AlignmentView(ttk.Frame):
                         self.progress_text.set('Annulé — scan incomplet')
                         self.status.set('Observation annulée ; aucun résultat enregistré.'); self.operations.finished(False)
         except queue.Empty: pass
-        self.after(120,self.poll)
+        owned_after(self, 120, self.poll)
 
     def render(self):
         for item in self.tree.get_children(): self.tree.delete(item)
