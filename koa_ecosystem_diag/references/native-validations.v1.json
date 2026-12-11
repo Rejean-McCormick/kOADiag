@@ -13,7 +13,8 @@
     "Runtime Orchestrator": "SemantiK_Architect/SemantiK_Runtime_Orchestrator",
     "Spek": "Spek_Semantic-publishing/Spek",
     "Kristal": "Kristal/Kristal-Framework",
-    "Konstellation": "Konstellation/Konstellation"
+    "Konstellation": "Konstellation/Konstellation",
+    "Katalyse": "Katalyse/Katalyse"
   },
   "entries": [
     {
@@ -449,6 +450,76 @@
       "required": "node_modules/astro/astro.js",
       "timeout": 300,
       "modes": [
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-katalyse-tests",
+      "owner": "Katalyse",
+      "label": "Katalyse — suite native isolée",
+      "kind": "script",
+      "args": [
+        "scripts/qualify-local.py"
+      ],
+      "required": "scripts/qualify-local.py",
+      "required_more": [
+        "tests",
+        "backend/katalyse/api.py"
+      ],
+      "marker": "KATALYSE_NATIVE_PASS:",
+      "timeout": 900,
+      "modes": [
+        "developpement",
+        "intermediaire",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-katalyse-owner-e2e",
+      "owner": "Katalyse",
+      "label": "Katalyse — qualification des échanges propriétaires",
+      "kind": "pending",
+      "args": [],
+      "reason": "Local FakePlant IK draft exchange passed; independent production identity, authorization and admission remain blocked. Historical readback is a separate development control.",
+      "timeout": 60,
+      "modes": [
+        "intermediaire",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-katalyse-fakeplant-return",
+      "owner": "Katalyse",
+      "label": "Katalyse — retour FakePlant (développement)",
+      "kind": "script",
+      "args": [
+        "scripts/qualify-fakeplant-return.py"
+      ],
+      "required": "scripts/qualify-fakeplant-return.py",
+      "marker": "KATALYSE_FAKEPLANT_RETURN_PASS:",
+      "timeout": 90,
+      "modes": [
+        "intermediaire",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-katalyse-ik-dev-readback",
+      "owner": "Katalyse",
+      "label": "Katalyse — boucle IK FakePlant (relecture)",
+      "kind": "script",
+      "args": [
+        "scripts/qualify-fakeplant-ik.py"
+      ],
+      "required": "scripts/qualify-fakeplant-ik.py",
+      "marker": "KATALYSE_IK_DEV_READBACK_PASS:",
+      "timeout": 120,
+      "modes": [
+        "intermediaire",
         "approfondie"
       ],
       "after": []

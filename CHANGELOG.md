@@ -24,3 +24,18 @@ Product version remains **6.0.3**; alignment lots are not product releases.
 | A1–A5 | Local inventory, dependency/impact analysis, matrix, archives, comparison and simulation. |
 
 Detailed [historical source index](docs/en/LEGACY_SOURCES.md). Older change logs and evidence are not rewritten. A15 is maintenance, not an assertion of completed global qualification.
+
+
+## 2026-12-11 — Katalyse native coverage
+
+Add current owner repository path, isolated native suite and explicit blocked cross-owner gate. No campaign promotion or new orchestration. See docs/en/KATALYSE_NATIVE.md.
+
+
+## FakePlant operator-mediated return — 2026-12-11
+
+The intermediate/deep native campaign checks the saved Atlas-47 candidate, local Katalyse cycle/job and live Konnaxion resource metadata read-only. Prerequisites: successful pilot, local artifacts, running backend and valid saved owner session. No new proposal is sent; no IK admission, independent qualification or owner acceptance. The cross-owner gate remains BLOCKED.
+
+
+## FakePlant IK development roundtrip — 2026-12-11
+
+Operator report: PASS for intake, return, feedback, author review denial, tampered MAC rejection, exact replay and expired lane denial. The native diagnostic reads the historical packet/receipt structures, durable Katalyse records and live Konnaxion owner records. It does not reauthenticate destroyed ephemeral MAC keys or recreate proposals. No production activation, acceptance or independent qualification.

@@ -369,5 +369,12 @@
     "local_root": "C:\\mycode\\UCKK\\UCKK_ops_console",
     "scope": "PUBLIC",
     "status": "local_git_marker_seen"
+  },
+  {
+    "github_repo": "Rejean-McCormick/Katalyse",
+    "github_url": "https://github.com/Rejean-McCormick/Katalyse",
+    "local_root": "C:\\mycode\\Katalyse\\Katalyse",
+    "scope": "PUBLIC",
+    "status": "source_root_reported_owner_registry_runtime_unqualified"
   }
 ]

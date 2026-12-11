@@ -27,3 +27,8 @@ A17 regressions: `py -3 -m unittest discover -s tests -p test_alignment_owner_ev
 A18 regression tests: `py -3 -m unittest discover -s tests -p test_alignment_qualification_gate.py -v`. Run full alignment and Audit suites when updating the pinned importer. Fixtures use synthetic proofs and temporary local Git repositories. [Readiness gate](QUALIFICATION_READINESS.md).
 
 A19 adds manual [E2E scenario planning](E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.
+
+
+## Katalyse native coverage
+
+See [Katalyse native tests and owner-chain boundary](KATALYSE_NATIVE.md).
