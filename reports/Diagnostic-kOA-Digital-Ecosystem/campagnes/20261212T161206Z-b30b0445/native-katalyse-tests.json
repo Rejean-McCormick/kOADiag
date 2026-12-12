@@ -1,0 +1,22 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-katalyse-tests",
+  "owner": "Katalyse",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-12T16:13:07.300222+00:00",
+  "ended_at_utc": "2026-12-12T16:13:18.329281+00:00",
+  "cwd": "C:\\mycode\\Katalyse\\Katalyse",
+  "python_executable": "C:\\mycode\\Katalyse\\Katalyse\\.venv\\Scripts\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "scripts/qualify-local.py"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Validation propriétaire terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261212T161206Z-b30b0445\\native-katalyse-tests.log"
+}

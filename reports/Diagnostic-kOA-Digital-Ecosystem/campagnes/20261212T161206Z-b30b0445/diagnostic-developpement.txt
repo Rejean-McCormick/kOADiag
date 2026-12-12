@@ -1,0 +1,239 @@
+kOADiag — diagnostic local de développement
+Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.
+Mode: developpement | Verdict: FAIL
+Début: 2026-12-12T16:12:06.719524+00:00 | Fin: 2026-12-12T16:13:50.978643+00:00
+
+[PASS] native-doc-tests — Doc Server — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 148, "skipped": 2, "passed": 146}
+
+[WARN] native-doc-sources — Doc Server — Résolution du catalogue courant
+Résolution du catalogue courant; aucun total historique imposé.
+Comptes: {"sources": 87, "languages": 12, "missing": 1}
+Observations: {"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": ["LocalSnapshot/LevelUpDiag_EncyK"], "missing_languages": [], "policy_source": "C0-local"}
+--- extrait final de la sortie locale ---
+KOA_NATIVE_SOURCES={"catalog_sources": 87, "catalog_reported_sources": 87, "language_count": 12, "language_domains_present": true, "missing_sources": ["LocalSnapshot/LevelUpDiag_EncyK"], "missing_languages": [], "policy_source": "C0-local"}
+
+--- fin de l’extrait ---
+
+[PASS] native-c0-inventory — C0 — Synchronisation de l’inventaire courant
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-observatory — GF Observatory — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 51, "skipped": 1, "passed": 50}
+
+[PASS] native-gf-albanian — GF Albanian — CI légère propriétaire (sans compilation GF)
+Validation propriétaire terminée.
+Comptes: {}
+
+[PASS] native-gf-wordbench — GF Wordbench — Wordbench Python — contrats ciblés et noyau (non exhaustif)
+Suite pytest courante terminée.
+Comptes: {"passed": 493}
+
+[PASS] native-defluens-console — Defluens — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[FAIL] native-dik — diK — Tests pytest documentés
+La validation propriétaire a signalé un écart.
+Comptes: {"failed": 18, "passed": 509, "skipped": 2}
+--- extrait final de la sortie locale ---
+lk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+_______________________________ R5.test_tamper ________________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FEBBC10>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+=========================== short test summary info ===========================
+FAILED tests/test_admission_r7.py::R5::test_build_query - PermissionError: [W...
+FAILED tests/test_admission_r7.py::R5::test_no_overwrite - PermissionError: [...
+FAILED tests/test_admission_r7.py::R5::test_source_tamper - PermissionError: ...
+FAILED tests/test_admission_r7.py::R5::test_tamper - PermissionError: [WinErr...
+FAILED tests/test_canonical_alignment_r2.py::Alignment::test_local_validation
+FAILED tests/test_capitalisation_r4.py::R4::test_query_and_integrity - Permis...
+FAILED tests/test_consolidation_r6.py::Fixture::test_build_query - Permission...
+FAILED tests/test_consolidation_r6.py::Fixture::test_no_overwrite - Permissio...
+FAILED tests/test_consolidation_r6.py::Fixture::test_source_tamper - Permissi...
+FAILED tests/test_consolidation_r6.py::Fixture::test_tamper - PermissionError...
+FAILED tests/test_cygnet_bridge.py::Tests::test_duplicate_yaml_refused - Runt...
+FAILED tests/test_cygnet_bridge.py::Tests::test_pinned_git_and_cili - Runtime...
+FAILED tests/test_local_federation_r1.py::R1::test_compact_and_wiki - Permiss...
+FAILED tests/test_local_federation_r1.py::R1::test_pinned_exceptions - Module...
+FAILED tests/test_qualification_r5.py::R5::test_build_query - PermissionError...
+FAILED tests/test_qualification_r5.py::R5::test_no_overwrite - PermissionErro...
+FAILED tests/test_qualification_r5.py::R5::test_source_tamper - PermissionErr...
+FAILED tests/test_qualification_r5.py::R5::test_tamper - PermissionError: [Wi...
+18 failed, 509 passed, 2 skipped, 45 subtests passed in 90.55s (0:01:30)
+
+--- fin de l’extrait ---
+
+[PASS] native-phrase-ops — Phrase Ops — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 5, "passed": 5}
+
+[PASS] native-semantik-phrase — SemantiK Architect — Tests pytest documentés
+Suite pytest courante terminée.
+Comptes: {"passed": 8}
+
+[PASS] native-runtime-orchestrator — Runtime Orchestrator — Suite pytest courante (résumé explicite)
+Suite pytest courante terminée.
+Comptes: {"passed": 49}
+
+[PASS] native-spek — Spek — Suite pytest courante (CI propriétaire)
+Suite pytest courante terminée.
+Comptes: {"passed": 317, "skipped": 3}
+
+[PASS] native-kristal-v11 — Kristal — Suite unittest courante
+Suite unittest courante terminée.
+Comptes: {"tests": 48, "passed": 48}
+
+[BLOCKED] native-gf-real-pending — GF Wordbench — Tests GF réels (opt-in local)
+Tests GF réels : opt-in explicite et chemins locaux GF/RGL requis.
+
+[BLOCKED] native-multilingual-e2e-pending — SemantiK Architect — Parcours multilingue privé existant — UNESCO mt1.10
+Recettes propriétaires UNESCO/Defluens existantes ; parcours intégré non raccordé à kOADiag, runtime local et entrées de test non sélectionnés. Ne pas confondre exécution privée et autorisation de publication.
+
+[PASS] native-konstellation-koreograph — Konstellation — Koreograph — tests propriétaires ciblés
+Suite Node locale; les tests ignorés restent explicites.
+Comptes: {"tests": 33, "pass": 33, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}
+
+[PASS] native-konstellation-security — Konstellation — Konstellation — sécurité front-end
+Contrôle propriétaire local.
+Comptes: {"problems": 0, "files": 58}
+
+[PASS] native-konstellation-svelte — Konstellation — Konstellation — structure Svelte
+Contrôle propriétaire local.
+Comptes: {"problems": 0, "files": 30}
+
+[PASS] native-konstellation-docs — Konstellation — Konstellation — liens documentaires
+Contrôle propriétaire local.
+Comptes: {"problems": 0, "markdownFiles": 135, "checkedLocalLinks": 307}
+
+[PASS] native-katalyse-tests — Katalyse — Katalyse — suite native isolée
+Validation propriétaire terminée.
+Comptes: {}
+

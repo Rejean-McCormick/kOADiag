@@ -1,0 +1,1258 @@
+F.....F.FF.......s......F......................F................ [ 12%]
+F.....F.FF.......................F..F................................... [ 25%]
+........................................................................ [ 39%]
+......................F....F........................ [ 49%]
+.................................F.....F.FF............ [ 59%]
+........................................................................ [ 73%]
+........................................................................ [ 86%]
+......s...............................................................   [100%]
+================================== FAILURES ===================================
+_____________________________ R5.test_build_query _____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpphkgn2qf', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49CB4B060>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpphkgn2qf\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpphkgn2qf\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpphkgn2qf\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+____________________________ R5.test_no_overwrite _____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpdgarunfi', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49C9497A0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpdgarunfi\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpdgarunfi\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpdgarunfi\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+____________________________ R5.test_source_tamper ____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpqf24jezt', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49C94AAE0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpqf24jezt\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpqf24jezt\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpqf24jezt\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+_______________________________ R5.test_tamper ________________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpwlb4yawv', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49C971220>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpwlb4yawv\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpwlb4yawv\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpwlb4yawv\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+_______________________ Alignment.test_local_validation _______________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpr9_pfq36', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49CC79BC0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpr9_pfq36\\compact.db'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_canonical_alignment_r2.Alignment testMethod=test_local_validation>
+
+    def test_local_validation(self):
+>       with tempfile.TemporaryDirectory() as td:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_canonical_alignment_r2.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:971: in __exit__
+    self.cleanup()
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpr9_pfq36\\compact.db'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpr9_pfq36\\compact.db'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+_________________________ R4.test_query_and_integrity _________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmper7wk307', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49F8928D0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmper7wk307\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmper7wk307\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmper7wk307\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+__________________________ Fixture.test_build_query ___________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzlyro2_7', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FF900F0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzlyro2_7\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzlyro2_7\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzlyro2_7\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+__________________________ Fixture.test_no_overwrite __________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpknw6d4rq', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FFC00F0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpknw6d4rq\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpknw6d4rq\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpknw6d4rq\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+_________________________ Fixture.test_source_tamper __________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpd980b7xx', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FFC1430>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpd980b7xx\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpd980b7xx\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpd980b7xx\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+_____________________________ Fixture.test_tamper _____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpbzcrzm3f', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FFC2CF0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpbzcrzm3f\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpbzcrzm3f\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpbzcrzm3f\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+______________________ Tests.test_duplicate_yaml_refused ______________________
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+>           import yaml
+E           ModuleNotFoundError: No module named 'yaml'
+
+src\dik\cygnet_bridge.py:103: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_cygnet_bridge.Tests testMethod=test_duplicate_yaml_refused>
+
+    def test_duplicate_yaml_refused(self):
+        repo,_=self.git_fixture('00000001-n:\n  ili: i1\n  wikidata: Q5\n  wikidata: Q6\n')
+>       with self.assertRaises(ValueError): b.oewn_links(repo)
+                                            ^^^^^^^^^^^^^^^^^^
+
+tests\test_cygnet_bridge.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+            import yaml
+        except ImportError as exc:
+>           raise RuntimeError('PyYAML required for OEWN YAML (install explicitly)') from exc
+E           RuntimeError: PyYAML required for OEWN YAML (install explicitly)
+
+src\dik\cygnet_bridge.py:105: RuntimeError
+_______________________ Tests.test_pinned_git_and_cili ________________________
+
+repo = WindowsPath('C:/Users/rejea/AppData/Local/Temp/tmps1ghv7ia/repo')
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+>           import yaml
+E           ModuleNotFoundError: No module named 'yaml'
+
+src\dik\cygnet_bridge.py:103: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_cygnet_bridge.Tests testMethod=test_pinned_git_and_cili>
+
+    def test_pinned_git_and_cili(self):
+        repo,path=self.git_fixture('00000001-n:\n  ili: i1\n  wikidata: Q5\n00000002-n:\n  ili: in\n  wikidata: Q8\n')
+        path.write_text('uncommitted change')
+>       data=b.oewn_links(repo);self.assertEqual(len(data['links']),1);self.assertEqual(data['issues'],{'NO_VALID_ILI':1})
+             ^^^^^^^^^^^^^^^^^^
+
+tests\test_cygnet_bridge.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/rejea/AppData/Local/Temp/tmps1ghv7ia/repo')
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+            import yaml
+        except ImportError as exc:
+>           raise RuntimeError('PyYAML required for OEWN YAML (install explicitly)') from exc
+E           RuntimeError: PyYAML required for OEWN YAML (install explicitly)
+
+src\dik\cygnet_bridge.py:105: RuntimeError
+__________________________ R1.test_compact_and_wiki ___________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmps6fe6goj', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C4A270BCC0>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmps6fe6goj\\compact.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmps6fe6goj\\compact.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmps6fe6goj\\compact.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+__________________________ R1.test_pinned_exceptions __________________________
+
+self = <test_local_federation_r1.R1 testMethod=test_pinned_exceptions>
+
+    def test_pinned_exceptions(self):
+        repo=self.root/'repo';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True)
+        name='src/yaml/noun.test.yaml'; f=repo/name;f.parent.mkdir(parents=True);f.write_text('00000001-n:\n  wikidata: [Q5, Q6]\n  ili: i1\n00000002-n:\n  wikidata: Q7\n  ili: null\n')
+        b.git(repo,'add','.');b.git(repo,'-c','user.name=T','-c','user.email=t@x.test','commit','-qm','fixture');commit=b.git(repo,'rev-parse','HEAD').decode().strip()
+        ref={'oewn_commit':commit,'source_files':{name:hashlib.sha256(f.read_bytes()).hexdigest()},'parse_issues':{'INVALID_OR_UNSUPPORTED_WIKIDATA_FIELD':1,'NO_VALID_ILI':1}}
+>       out=r.exceptions(repo,ref);self.assertEqual(len(out['rows']),2);self.assertEqual(len(out['additional_explicit_candidates']),2);self.assertFalse(out['additional_explicit_candidates'][0]['publication_authorized'])
+            ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_local_federation_r1.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/rejea/AppData/Local/Temp/tmprk4i09x9/repo')
+reference = {'oewn_commit': 'd7b50f451b2f63bc00ff019dcc38654bf9f9117e', 'source_files': {'src/yaml/noun.test.yaml': '0c1567d2c171d...7fc1800fbbf3de0fc957eb82c8fde15502b'}, 'parse_issues': {'INVALID_OR_UNSUPPORTED_WIKIDATA_FIELD': 1, 'NO_VALID_ILI': 1}}
+
+    def exceptions(repo,reference):
+>       import yaml
+E       ModuleNotFoundError: No module named 'yaml'
+
+src\dik\local_federation_r1.py:113: ModuleNotFoundError
+_____________________________ R5.test_build_query _____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp9cwkmfph', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C4A250EF00>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp9cwkmfph\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp9cwkmfph\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp9cwkmfph\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+____________________________ R5.test_no_overwrite _____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzj92f42p', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FEB9220>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzj92f42p\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzj92f42p\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmpzj92f42p\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+____________________________ R5.test_source_tamper ____________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FEBA560>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmp1qb2o3pw\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+_______________________________ R5.test_tamper ________________________________
+
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih', dir_fd = None
+onexc = <function TemporaryDirectory._rmtree.<locals>.onexc at 0x000002C49FEBBC10>
+
+    def _rmtree_unsafe(path, dir_fd, onexc):
+        if dir_fd is not None:
+            raise NotImplementedError("dir_fd unavailable on this platform")
+        try:
+            st = os.lstat(path)
+        except OSError as err:
+            onexc(os.lstat, path, err)
+            return
+        try:
+            if _rmtree_islink(st):
+                # symlinks to directories are forbidden, see bug #1669
+                raise OSError("Cannot call rmtree on a symbolic link")
+        except OSError as err:
+            onexc(os.path.islink, path, err)
+            # can't continue even if onexc hook returns
+            return
+        def onerror(err):
+            if not isinstance(err, FileNotFoundError):
+                onexc(os.scandir, err.filename, err)
+        results = os.walk(path, topdown=False, onerror=onerror, followlinks=os._walk_symlinks_as_files)
+        for dirpath, dirnames, filenames in results:
+            for name in dirnames:
+                fullname = os.path.join(dirpath, name)
+                try:
+                    os.rmdir(fullname)
+                except FileNotFoundError:
+                    continue
+                except OSError as err:
+                    onexc(os.rmdir, fullname, err)
+            for name in filenames:
+                fullname = os.path.join(dirpath, name)
+                try:
+>                   os.unlink(fullname)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:701: PermissionError
+
+During handling of the above exception, another exception occurred:
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:975: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:955: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:852: in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py:705: in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+func = <built-in function unlink>
+path = 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih\\r4\\linguistic.sqlite'
+exc = PermissionError(13, 'Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus')
+
+    def onexc(func, path, exc):
+        if isinstance(exc, PermissionError):
+            if repeated and path == name:
+                if ignore_errors:
+                    return
+                raise
+    
+            try:
+                if path != name:
+                    _resetperms(_os.path.dirname(path))
+                _resetperms(path)
+    
+                try:
+>                   _os.unlink(path)
+E                   PermissionError: [WinError 32] Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus: 'C:\\Users\\rejea\\AppData\\Local\\Temp\\tmptxw3o1ih\\r4\\linguistic.sqlite'
+
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:930: PermissionError
+---------------------------- Captured stdout call -----------------------------
+Attestations natives et correspondances externes classees.
+=========================== short test summary info ===========================
+FAILED tests/test_admission_r7.py::R5::test_build_query - PermissionError: [W...
+FAILED tests/test_admission_r7.py::R5::test_no_overwrite - PermissionError: [...
+FAILED tests/test_admission_r7.py::R5::test_source_tamper - PermissionError: ...
+FAILED tests/test_admission_r7.py::R5::test_tamper - PermissionError: [WinErr...
+FAILED tests/test_canonical_alignment_r2.py::Alignment::test_local_validation
+FAILED tests/test_capitalisation_r4.py::R4::test_query_and_integrity - Permis...
+FAILED tests/test_consolidation_r6.py::Fixture::test_build_query - Permission...
+FAILED tests/test_consolidation_r6.py::Fixture::test_no_overwrite - Permissio...
+FAILED tests/test_consolidation_r6.py::Fixture::test_source_tamper - Permissi...
+FAILED tests/test_consolidation_r6.py::Fixture::test_tamper - PermissionError...
+FAILED tests/test_cygnet_bridge.py::Tests::test_duplicate_yaml_refused - Runt...
+FAILED tests/test_cygnet_bridge.py::Tests::test_pinned_git_and_cili - Runtime...
+FAILED tests/test_local_federation_r1.py::R1::test_compact_and_wiki - Permiss...
+FAILED tests/test_local_federation_r1.py::R1::test_pinned_exceptions - Module...
+FAILED tests/test_qualification_r5.py::R5::test_build_query - PermissionError...
+FAILED tests/test_qualification_r5.py::R5::test_no_overwrite - PermissionErro...
+FAILED tests/test_qualification_r5.py::R5::test_source_tamper - PermissionErr...
+FAILED tests/test_qualification_r5.py::R5::test_tamper - PermissionError: [Wi...
+18 failed, 509 passed, 2 skipped, 45 subtests passed in 90.55s (0:01:30)

@@ -1,0 +1,44 @@
+Diagnostic kOA · Clôture
+Campagne 20261212T150833Z-f7164ec1
+VALIDATIONS_RESTANTES
+
+Frontières obligatoires corroborées
+- autonome : 0/4
+- integre : 0/4
+
+Décisions de revue ouvertes : 29
+Frontières optionnelles à documenter : 7
+Sources documentaires alignées : non
+
+Contrôles obligatoires à reprendre
+- depot · diK  · COLLECTE_PARTIELLE
+  Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json.
+- depot · Ekole-Quebec  · COLLECTE_PARTIELLE
+  Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json.
+- depot · EncyKlopedia  · COLLECTE_PARTIELLE
+  Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json.
+- depot · Iconik  · COLLECTE_PARTIELLE
+  Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json.
+- depot · Kristal-Manager  · COLLECTE_PARTIELLE
+  Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json.
+- parcours · konnaxion-orgo-decision-impact autonome · PREUVES_INSUFFISANTES
+  Exporter le reçu terminal émis par le récepteur après traitement.
+  Relever les révisions des services réellement déployés et les inclure dans les exports.
+- frontiere · 5ccf0084e563d648f67b (Konnaxion → Orgo) autonome · REPONSE_NON_TERMINALE
+  Exporter le reçu terminal émis par le récepteur après traitement.
+- frontiere · b269e34addc74b408fac (Orgo → Konnaxion) autonome · REVISION_NON_VERIFIEE
+  Relever les révisions des services réellement déployés et les inclure dans les exports.
+- obligation-documentaire · 1f2498730e97c890bdcf (Daat → Kristal-Framework) autonome · DECISION_OBLIGATOIRE_MANQUANTE
+- obligation-documentaire · 4870ff5c8d8f61490fff (EncyKlopedia → Daat) autonome · DECISION_OBLIGATOIRE_MANQUANTE
+- parcours · konnaxion-orgo-decision-impact integre · PREUVES_INSUFFISANTES
+  Consulter les motifs de chaque saut dans validation-integrale.json.
+- frontiere · 5ccf0084e563d648f67b (Konnaxion → Orgo) integre · PARCOURS_DECLARE_NON_PROUVE
+  Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut.
+- frontiere · b269e34addc74b408fac (Orgo → Konnaxion) integre · PARCOURS_DECLARE_NON_PROUVE
+  Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut.
+- obligation-documentaire · 1f2498730e97c890bdcf (Daat → Kristal-Framework) integre · DECISION_OBLIGATOIRE_MANQUANTE
+- obligation-documentaire · 4870ff5c8d8f61490fff (EncyKlopedia → Daat) integre · DECISION_OBLIGATOIRE_MANQUANTE
+- Inventaire · Diag seulement · Rejean-McCormick/Karacter, Rejean-McCormick/Katalyse, Rejean-McCormick/Kolor, Rejean-McCormick/Kristalizer, Rejean-McCormick/diK
+- niveau N13 · BLOCKED
+
+Consulter cloture.json pour les détails. La décision de certification appartient au responsable.

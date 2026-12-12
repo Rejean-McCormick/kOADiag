@@ -1,5 +1,9 @@
 # Qualification documentaire des frontières kOA — 11 novembre 2026
 
+## Décision de périmètre du 12 décembre 2026
+
+Le propriétaire déclare DaaT sans connexion active. Les frontières Daat → Kristal-Framework et EncyKlopedia → Daat, déjà `DEFERRED` / `required=null` dans le registre, sont sorties du **plan actif obligatoire**, mais restent dans le registre et dans le [plan historique intégral](plan-preuves-obligatoires.historique-2026-11-10.csv). Les deux frontières Konnaxion ↔ Orgo demeurent obligatoires. Aucune qualification runtime n'est créée, aucune décision `APPROVED` ajoutée, aucune empreinte C0 réécrite. Les statistiques du 11 novembre ci-dessous restent historiques.
+
 **Autorité :** `/docs` du snapshot kOA Digital Ecosystem fourni, explicitement autorisé comme référence officielle. Toutes les décisions ci-dessous reflètent une **attente documentaire** ou un classement de périmètre; **aucune preuve réseau ou runtime n'a été produite**.
 
 ## Résultats

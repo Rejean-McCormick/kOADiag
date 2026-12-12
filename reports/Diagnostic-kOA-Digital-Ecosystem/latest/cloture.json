@@ -1,9 +1,10 @@
 {
   "inventory_alignment": {
-    "source": "dated_snapshot_2026-11-10",
+    "source": "local_audit_initial_inventory",
     "aligned": false,
     "diag_only": [
       "Rejean-McCormick/Karacter",
+      "Rejean-McCormick/Katalyse",
       "Rejean-McCormick/Kolor",
       "Rejean-McCormick/Kristalizer",
       "Rejean-McCormick/diK"
@@ -11,7 +12,7 @@
     "audit_only": []
   },
   "schema": "koa.cloture/v1",
-  "run_id": "20261127T204501Z-77cf04cf",
+  "run_id": "20261212T155926Z-1f058996",
   "suite_version": "6.0.3",
   "status": "VALIDATIONS_RESTANTES",
   "campaign_verdict": "PARTIAL",
@@ -25,7 +26,7 @@
     },
     "frontiere": {
       "pass": 0,
-      "total": 8
+      "total": 4
     },
     "parcours": {
       "pass": 0,
@@ -35,17 +36,17 @@
   "mandatory_boundaries_by_mode": {
     "autonome": {
       "pass": 0,
-      "total": 4
+      "total": 2
     },
     "integre": {
       "pass": 0,
-      "total": 4
+      "total": 2
     }
   },
   "remaining_counts": {
     "depot": 5,
     "parcours": 2,
-    "frontiere": 8
+    "frontiere": 4
   },
   "remaining": [
     {
@@ -56,22 +57,7 @@
       "verdict": "PARTIAL",
       "collection_gaps": {
         "unselected_files": 0,
-        "oversized_files": 11,
-        "unreadable_files": 0
-      },
-      "next_actions": [
-        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
-      ]
-    },
-    {
-      "kind": "depot",
-      "id": "Ekole-Atelier-Images",
-      "mode": "",
-      "status": "COLLECTE_PARTIELLE",
-      "verdict": "PARTIAL",
-      "collection_gaps": {
-        "unselected_files": 0,
-        "oversized_files": 5,
+        "oversized_files": 14,
         "unreadable_files": 0
       },
       "next_actions": [
@@ -101,7 +87,22 @@
       "verdict": "PARTIAL",
       "collection_gaps": {
         "unselected_files": 0,
-        "oversized_files": 2,
+        "oversized_files": 1,
+        "unreadable_files": 0
+      },
+      "next_actions": [
+        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
+      ]
+    },
+    {
+      "kind": "depot",
+      "id": "Iconik",
+      "mode": "",
+      "status": "COLLECTE_PARTIELLE",
+      "verdict": "PARTIAL",
+      "collection_gaps": {
+        "unselected_files": 0,
+        "oversized_files": 5,
         "unreadable_files": 0
       },
       "next_actions": [
@@ -134,47 +135,18 @@
           "source": "Konnaxion",
           "target": "Orgo",
           "contract": "governance.decision.execute/1.0.0",
-          "status": "PREUVE_MANQUANTE"
+          "status": "REPONSE_NON_TERMINALE"
         },
         {
           "source": "Orgo",
           "target": "Konnaxion",
           "contract": "accountability.impact.publish/1.0.0",
-          "status": "PREUVE_MANQUANTE"
+          "status": "REVISION_NON_VERIFIEE"
         }
       ],
       "next_actions": [
-        "Consulter les motifs de chaque saut dans validation-integrale.json."
-      ]
-    },
-    {
-      "kind": "frontiere",
-      "id": "1f2498730e97c890bdcf",
-      "mode": "autonome",
-      "source": "Daat",
-      "target": "Kristal-Framework",
-      "status": "CONTRAT_SANS_PREUVE_RUNTIME",
-      "verdict": "PARTIAL",
-      "declared_journeys": 0,
-      "historical_contract": "kristal_state/6.0.0",
-      "technical_status": "REFERENCE_FIGEE_VALIDEE",
-      "next_actions": [
-        "Exécuter le contrat sur les versions actives et exporter les observations des deux services."
-      ]
-    },
-    {
-      "kind": "frontiere",
-      "id": "4870ff5c8d8f61490fff",
-      "mode": "autonome",
-      "source": "EncyKlopedia",
-      "target": "Daat",
-      "status": "QUALIFICATION_DU_PROFIL_HISTORIQUE_REQUISE",
-      "verdict": "PARTIAL",
-      "declared_journeys": 0,
-      "historical_contract": "encyklopedia.corpus-harvest-handoff/1.0.0",
-      "technical_status": "REVUE_CONTRAT_HISTORIQUE",
-      "next_actions": [
-        "Faire confirmer le profil historique par les propriétaires avant de qualifier son exécution."
+        "Exporter le reçu terminal émis par le récepteur après traitement.",
+        "Relever les révisions des services réellement déployés et les inclure dans les exports."
       ]
     },
     {
@@ -183,11 +155,11 @@
       "mode": "autonome",
       "source": "Konnaxion",
       "target": "Orgo",
-      "status": "PARCOURS_DECLARE_NON_PROUVE",
+      "status": "REPONSE_NON_TERMINALE",
       "verdict": "PARTIAL",
       "declared_journeys": 1,
       "next_actions": [
-        "Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut."
+        "Exporter le reçu terminal émis par le récepteur après traitement."
       ]
     },
     {
@@ -196,11 +168,11 @@
       "mode": "autonome",
       "source": "Orgo",
       "target": "Konnaxion",
-      "status": "PARCOURS_DECLARE_NON_PROUVE",
+      "status": "REVISION_NON_VERIFIEE",
       "verdict": "PARTIAL",
       "declared_journeys": 1,
       "next_actions": [
-        "Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut."
+        "Relever les révisions des services réellement déployés et les inclure dans les exports."
       ]
     },
     {
@@ -225,36 +197,6 @@
       ],
       "next_actions": [
         "Consulter les motifs de chaque saut dans validation-integrale.json."
-      ]
-    },
-    {
-      "kind": "frontiere",
-      "id": "1f2498730e97c890bdcf",
-      "mode": "integre",
-      "source": "Daat",
-      "target": "Kristal-Framework",
-      "status": "CONTRAT_SANS_PREUVE_RUNTIME",
-      "verdict": "PARTIAL",
-      "declared_journeys": 0,
-      "historical_contract": "kristal_state/6.0.0",
-      "technical_status": "REFERENCE_FIGEE_VALIDEE",
-      "next_actions": [
-        "Exécuter le contrat sur les versions actives et exporter les observations des deux services."
-      ]
-    },
-    {
-      "kind": "frontiere",
-      "id": "4870ff5c8d8f61490fff",
-      "mode": "integre",
-      "source": "EncyKlopedia",
-      "target": "Daat",
-      "status": "QUALIFICATION_DU_PROFIL_HISTORIQUE_REQUISE",
-      "verdict": "PARTIAL",
-      "declared_journeys": 0,
-      "historical_contract": "encyklopedia.corpus-harvest-handoff/1.0.0",
-      "technical_status": "REVUE_CONTRAT_HISTORIQUE",
-      "next_actions": [
-        "Faire confirmer le profil historique par les propriétaires avant de qualifier son exécution."
       ]
     },
     {
@@ -286,32 +228,35 @@
   ],
   "level_errors": [],
   "human_review_pending": [
-    "120de348fd5410e7b411",
     "17d220a58ca47ec916df",
     "1e6c331ff01a82847edf",
     "2887765582f2eac62c9a",
     "29b354d5c5f6a8785e56",
+    "34fae96c5dcadd8d0d49",
     "4d27ea2851d632d11a07",
     "5494d355f8adf8101a44",
+    "5ba0949a98d70924677d",
     "61589c3f4c66289e005c",
+    "6373df042e9603e48e90",
     "71fcae612638be2d0c44",
     "7a158ce8c1f179f078e1",
     "8191ff0e471e4317a590",
     "832d6ce0c440d4f7c483",
     "8eb7d9836d26e43cc5f0",
+    "9ae0b1879dcf5ef7f6ad",
     "a26ee56598e71cd88d89",
     "a3afa53e563907b0621b",
     "aae6f2b0b2c90037fbf2",
+    "ab9e5b7e3b62ee88d038",
     "b1e0f78115af9db7ca80",
     "bcb7062fc6d0d3f4f409",
     "c0ae80e086d1f2965e78",
     "c317947bfe71a40edf52",
     "c3bfacc56bae55bfd3d8",
-    "cbaaaf21be0ae555b4f7",
-    "cf57911018537e7a8949",
     "f3594b2a61dcc92fa913",
     "f7e9ec561b78ee415ecf",
-    "f9332599ea163c25d620"
+    "f9332599ea163c25d620",
+    "fa193b86d3a463dc1eb0"
   ],
   "optional_unproven": [
     "030dd11b2fae9c0a6b2b",

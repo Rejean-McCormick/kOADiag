@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: auto determinism, no cycles, route membership and exact segments
+ok 1 - auto determinism, no cycles, route membership and exact segments
+  ---
+  duration_ms: 11.8992
+  type: 'test'
+  ...
+# Subtest: center identity preserved and links anchored through movement
+ok 2 - center identity preserved and links anchored through movement
+  ---
+  duration_ms: 1.671
+  type: 'test'
+  ...
+# Subtest: group and qualifier targets retain semantic identity
+ok 3 - group and qualifier targets retain semantic identity
+  ---
+  duration_ms: 0.3666
+  type: 'test'
+  ...
+# Subtest: script refuses non-neighbor; capture uses explicit neutral fade
+ok 4 - script refuses non-neighbor; capture uses explicit neutral fade
+  ---
+  duration_ms: 2.3265
+  type: 'test'
+  ...
+# Subtest: reveal and holds and explicit duration
+ok 5 - reveal and holds and explicit duration
+  ---
+  duration_ms: 2.662
+  type: 'test'
+  ...
+# Subtest: context and target mismatch fail; no hidden source resolution
+ok 6 - context and target mismatch fail; no hidden source resolution
+  ---
+  duration_ms: 0.7312
+  type: 'test'
+  ...
+# Subtest: cancel prevents further commits
+ok 7 - cancel prevents further commits
+  ---
+  duration_ms: 0.568
+  type: 'test'
+  ...
+# Subtest: strict import rejects extra data and token fields
+ok 8 - strict import rejects extra data and token fields
+  ---
+  duration_ms: 0.3745
+  type: 'test'
+  ...
+# Subtest: all themes match documented catalog and preserve Bundle digest
+ok 9 - all themes match documented catalog and preserve Bundle digest
+  ---
+  duration_ms: 81.2417
+  type: 'test'
+  ...
+# Subtest: reduced motion and fixed camera at seek boundaries
+ok 10 - reduced motion and fixed camera at seek boundaries
+  ---
+  duration_ms: 4.147
+  type: 'test'
+  ...
+# Subtest: layouts recompiled for all ratios and bounds finite
+ok 11 - layouts recompiled for all ratios and bounds finite
+  ---
+  duration_ms: 4.4708
+  type: 'test'
+  ...
+# Subtest: safe SVG, no markup injection; autonomous SVG contains SMIL only
+ok 12 - safe SVG, no markup injection; autonomous SVG contains SMIL only
+  ---
+  duration_ms: 39.6099
+  type: 'test'
+  ...
+# Subtest: portable digest matches node crypto including Unicode
+ok 13 - portable digest matches node crypto including Unicode
+  ---
+  duration_ms: 5.0501
+  type: 'test'
+  ...
+# Subtest: projection normalization ignores unrelated evidence and rejects invalid kinds
+ok 14 - projection normalization ignores unrelated evidence and rejects invalid kinds
+  ---
+  duration_ms: 0.4893
+  type: 'test'
+  ...
+# Subtest: axial anticipation returns to origin; travel is straight and monotonic; camera stable
+ok 15 - axial anticipation returns to origin; travel is straight and monotonic; camera stable
+  ---
+  duration_ms: 59.8025
+  type: 'test'
+  ...
+# Subtest: custom theme strict allowlist, contrast and snapshot isolation
+ok 16 - custom theme strict allowlist, contrast and snapshot isolation
+  ---
+  duration_ms: 8.9866
+  type: 'test'
+  ...
+# Subtest: offline Bundle rejects extra fields, altered authority, missing neighbor, malformed timeline
+ok 17 - offline Bundle rejects extra fields, altered authority, missing neighbor, malformed timeline
+  ---
+  duration_ms: 4.3282
+  type: 'test'
+  ...
+# Subtest: score cannot be mutated during async projection resolution
+ok 18 - score cannot be mutated during async projection resolution
+  ---
+  duration_ms: 0.9923
+  type: 'test'
+  ...
+# Subtest: isolated focus, duplicate neighbors, dense long Unicode labels, all aspect ratios
+ok 19 - isolated focus, duplicate neighbors, dense long Unicode labels, all aspect ratios
+  ---
+  duration_ms: 94.8246
+  type: 'test'
+  ...
+# Subtest: neutral fade does not show outgoing links on the incoming half
+ok 20 - neutral fade does not show outgoing links on the incoming half
+  ---
+  duration_ms: 1.5419
+  type: 'test'
+  ...
+# Subtest: auto framing of square demo fits the stable safe area without animated camera
+ok 21 - auto framing of square demo fits the stable safe area without animated camera
+  ---
+  duration_ms: 7.6216
+  type: 'test'
+  ...
+# Subtest: isolated static focus still exports an explicit SMIL duration
+ok 22 - isolated static focus still exports an explicit SMIL duration
+  ---
+  duration_ms: 3.9313
+  type: 'test'
+  ...
+# Subtest: typed projections: all ten existing contract fixture families render deterministically, never authorize publication
+ok 23 - typed projections: all ten existing contract fixture families render deterministically, never authorize publication
+  ---
+  duration_ms: 32.1745
+  type: 'test'
+  ...
+# Subtest: reviewed hierarchy requires matching visible references; raw tree never encodes parenthood
+ok 24 - reviewed hierarchy requires matching visible references; raw tree never encodes parenthood
+  ---
+  duration_ms: 4.1784
+  type: 'test'
+  ...
+# Subtest: causal sign is rendered only from a concordant qualified edge, not from raw sign or cycle
+ok 25 - causal sign is rendered only from a concordant qualified edge, not from raw sign or cycle
+  ---
+  duration_ms: 3.1598
+  type: 'test'
+  ...
+# Subtest: convergence only groups actual shared targets; timelines use supplied dates; matrix keeps missing and complex values distinct
+ok 26 - convergence only groups actual shared targets; timelines use supplied dates; matrix keeps missing and complex values distinct
+  ---
+  duration_ms: 4.1681
+  type: 'test'
+  ...
+# Subtest: projection boundaries, budgets, escaped SVG and reduced motion
+ok 27 - projection boundaries, budgets, escaped SVG and reduced motion
+  ---
+  duration_ms: 4.0983
+  type: 'test'
+  ...
+# Subtest: bounded automatic correction preserves Bundle and saved theme; never promotes review
+ok 28 - bounded automatic correction preserves Bundle and saved theme; never promotes review
+  ---
+  duration_ms: 16.6661
+  type: 'test'
+  ...
+# Subtest: multi-Bundle batch creates independent private manifests and reports invalid inputs without claiming success
+ok 29 - multi-Bundle batch creates independent private manifests and reports invalid inputs without claiming success
+  ---
+  duration_ms: 996.001
+  type: 'test'
+  ...
+# Subtest: all Svelte Koreograph named imports match declared module exports
+ok 30 - all Svelte Koreograph named imports match declared module exports
+  ---
+  duration_ms: 33.998
+  type: 'test'
+  ...
+# Subtest: specialized integration uses the storyboard, not the legacy Bundle player
+ok 31 - specialized integration uses the storyboard, not the legacy Bundle player
+  ---
+  duration_ms: 4.7288
+  type: 'test'
+  ...
+# Subtest: specialized cards reserve cross-browser multiline spacing without shrinking text
+ok 32 - specialized cards reserve cross-browser multiline spacing without shrinking text
+  ---
+  duration_ms: 4.8823
+  type: 'test'
+  ...
+# Subtest: orbital multiline labels and captions use cross-browser baseline spacing
+ok 33 - orbital multiline labels and captions use cross-browser baseline spacing
+  ---
+  duration_ms: 23.8119
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1723.5846

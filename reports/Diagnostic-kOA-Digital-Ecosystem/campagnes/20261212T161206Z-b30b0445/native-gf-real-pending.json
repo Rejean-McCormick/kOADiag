@@ -1,0 +1,26 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-gf-real-pending",
+  "owner": "GF Wordbench",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-12T16:13:00.919627+00:00",
+  "ended_at_utc": "2026-12-12T16:13:00.919661+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench",
+  "python_executable": null,
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "pytest",
+    "tests/integration/gf",
+    "-m",
+    "gf",
+    "-ra",
+    "--tb=short"
+  ],
+  "result": {
+    "verdict": "BLOCKED",
+    "detail": "Tests GF réels : opt-in explicite et chemins locaux GF/RGL requis.",
+    "source": "execution"
+  },
+  "local_log": null
+}

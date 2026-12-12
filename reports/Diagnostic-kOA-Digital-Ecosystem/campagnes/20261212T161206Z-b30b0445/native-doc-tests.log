@@ -1,0 +1,198 @@
+test_cumulative_package_completeness (test_ai_docs.CumulativeAIDocsTests.test_cumulative_package_completeness) ... ok
+test_installed_content_and_conflict (test_ai_docs.CumulativeAIDocsTests.test_installed_content_and_conflict) ... ok
+test_new_routes_read_only (test_ai_docs.CumulativeAIDocsTests.test_new_routes_read_only) ... [local] 127.0.0.1 "GET /api/ai-docs HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/ai-docs/documents
+[local] 127.0.0.1 "GET /api/ai-docs/content
+[local] 127.0.0.1 "GET /api/ai-docs/content
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_path_and_non_manifest_access_refused (test_ai_docs.CumulativeAIDocsTests.test_path_and_non_manifest_access_refused) ... ok
+test_preview_without_installing (test_ai_docs.CumulativeAIDocsTests.test_preview_without_installing) ... ok
+test_profile_current_reading_requires_matching_hashes (test_ai_docs.CumulativeAIDocsTests.test_profile_current_reading_requires_matching_hashes) ... ok
+test_all_available_batch_no_fixed_twenty_limit (test_batch_survey.BatchTests.test_all_available_batch_no_fixed_twenty_limit) ... ok
+test_all_batch_rejects_unknown_and_excess (test_batch_survey.BatchTests.test_all_batch_rejects_unknown_and_excess) ... ok
+test_catalog_and_successful_batch (test_batch_survey.BatchTests.test_catalog_and_successful_batch) ... ok
+test_catalog_is_read_only_even_when_profile_lookup_fails (test_batch_survey.BatchTests.test_catalog_is_read_only_even_when_profile_lookup_fails) ... ok
+test_catalog_survives_invalid_current_profile_metadata (test_batch_survey.BatchTests.test_catalog_survives_invalid_current_profile_metadata) ... ok
+test_catalog_survives_unreadable_current_profile (test_batch_survey.BatchTests.test_catalog_survives_unreadable_current_profile) ... ok
+test_doc_server_fallback_requires_verified_files (test_batch_survey.BatchTests.test_doc_server_fallback_requires_verified_files) ... ok
+test_failure_does_not_overwrite_current (test_batch_survey.BatchTests.test_failure_does_not_overwrite_current) ... ok
+test_missing_engine (test_batch_survey.BatchTests.test_missing_engine) ... ok
+test_native_json_larger_than_old_ten_mb_limit_is_accepted (test_batch_survey.BatchTests.test_native_json_larger_than_old_ten_mb_limit_is_accepted) ... ok
+test_oversized_report_error_shows_actual_size (test_batch_survey.BatchTests.test_oversized_report_error_shows_actual_size) ... ok
+test_previous_current_is_replaced_without_history (test_batch_survey.BatchTests.test_previous_current_is_replaced_without_history) ... ok
+test_refuses_invalid_existing_folder (test_batch_survey.BatchTests.test_refuses_invalid_existing_folder) ... ok
+test_refuses_output_inside_owner_workspace (test_batch_survey.BatchTests.test_refuses_output_inside_owner_workspace) ... ok
+test_survey_json_size_is_64_megabytes (test_batch_survey.BatchTests.test_survey_json_size_is_64_megabytes) ... ok
+test_unknown_missing_duplicate_and_oversized_requests (test_batch_survey.BatchTests.test_unknown_missing_duplicate_and_oversized_requests) ... ok
+test_browser_requires_confirmation_and_repo_limit (test_batch_ui_contract.BatchUIContractTests.test_browser_requires_confirmation_and_repo_limit) ... ok
+test_every_ui_control_is_in_page (test_batch_ui_contract.BatchUIContractTests.test_every_ui_control_is_in_page) ... ok
+test_ui_and_server_have_static_assets_and_routes (test_batch_ui_contract.BatchUIContractTests.test_ui_and_server_have_static_assets_and_routes) ... ok
+test_exact_checkout_and_companion (test_c0_scope.ScopeTests.test_exact_checkout_and_companion) ... ok
+test_import_index_does_not_admit_references (test_c0_scope.ScopeTests.test_import_index_does_not_admit_references) ... ok
+test_missing_or_invalid_no_fallback (test_c0_scope.ScopeTests.test_missing_or_invalid_no_fallback) ... ok
+test_nested_declared_separate (test_c0_scope.ScopeTests.test_nested_declared_separate) ... ok
+test_reference_cannot_be_admitted_as_code (test_c0_scope.ScopeTests.test_reference_cannot_be_admitted_as_code) ... ok
+test_duplicate_identity_still_refused_including_unknown (test_c0_unknown_roots.UnknownC0RootsTests.test_duplicate_identity_still_refused_including_unknown) ... ok
+test_malformed_supplemental_rows_still_fail_closed (test_c0_unknown_roots.UnknownC0RootsTests.test_malformed_supplemental_rows_still_fail_closed) ... ok
+test_two_identity_only_declarations_preserve_known_roots_and_hashes (test_c0_unknown_roots.UnknownC0RootsTests.test_two_identity_only_declarations_preserve_known_roots_and_hashes) ... ok
+test_unknown_is_distinct_from_missing_declared_path (test_c0_unknown_roots.UnknownC0RootsTests.test_unknown_is_distinct_from_missing_declared_path) ... ok
+test_unknown_is_not_allowed_in_primary_or_companion (test_c0_unknown_roots.UnknownC0RootsTests.test_unknown_is_not_allowed_in_primary_or_companion) ... ok
+test_classification_and_precedence (test_content_classification.ContentClassificationTests.test_classification_and_precedence) ... ok
+test_preservation_totals_idempotence (test_content_classification.ContentClassificationTests.test_preservation_totals_idempotence) ... ok
+test_r2_index_integration_and_checksums (test_content_classification.ContentClassificationTests.test_r2_index_integration_and_checksums) ... ok
+test_roles_and_capture_provenance (test_content_classification.ContentClassificationTests.test_roles_and_capture_provenance) ... ok
+test_catalog_has_11_categories_with_82_snapshots_and_55_inventory (test_doc_server.ProductTest.test_catalog_has_11_categories_with_82_snapshots_and_55_inventory) ... ok
+test_catalog_prefers_local_v071 (test_doc_server.ProductTest.test_catalog_prefers_local_v071) ... ok
+test_diagnostic_summary_read_only (test_doc_server.ProductTest.test_diagnostic_summary_read_only) ... ok
+test_documents_exclude_private_and_backups (test_doc_server.ProductTest.test_documents_exclude_private_and_backups) ... ok
+test_each_root_document_counted_once (test_doc_server.ProductTest.test_each_root_document_counted_once) ... ok
+test_export_manifest_hashes_and_missing (test_doc_server.ProductTest.test_export_manifest_hashes_and_missing) ... ok
+test_export_validation_rejects_bad_fields (test_doc_server.ProductTest.test_export_validation_rejects_bad_fields) ... ok
+test_framework_optional_and_nonblocking (test_doc_server.ProductTest.test_framework_optional_and_nonblocking) ... ok
+test_http_service_and_csrf (test_doc_server.ProductTest.test_http_service_and_csrf) ... [local] 127.0.0.1 "GET /api/state HTTP/1.1" 200 -
+[local] 127.0.0.1 "POST /api/export HTTP/1.1" 403 -
+[local] 127.0.0.1 "POST /api/export HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/download/64e29a14-4bf5-4d8e-9633-3d4c834e6bab HTTP/1.1" 200 -
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_ia_context_is_explicitly_not_kompiler (test_doc_server.ProductTest.test_ia_context_is_explicitly_not_kompiler) ... ok
+test_invalid_local_catalog_uses_safe_fallback (test_doc_server.ProductTest.test_invalid_local_catalog_uses_safe_fallback) ... ok
+test_kompiler_rejects_non_read (test_doc_server.ProductTest.test_kompiler_rejects_non_read) ... ok
+test_oversized_document_is_reported_and_excluded (test_doc_server.ProductTest.test_oversized_document_is_reported_and_excluded) ... ok
+test_portal_local_resolution (test_doc_server.ProductTest.test_portal_local_resolution) ... ok
+test_symlink_denied (test_doc_server.ProductTest.test_symlink_denied) ... ok
+test_traversal_denied (test_doc_server.ProductTest.test_traversal_denied) ... ok
+test_windows_rebasing (test_doc_server.ProductTest.test_windows_rebasing) ... ok
+test_default_profile_independent_of_external_path (test_embedded_smartdump.EmbeddedTests.test_default_profile_independent_of_external_path) ... ok
+test_real_embedded_engine (test_embedded_smartdump.EmbeddedTests.test_real_embedded_engine) ... ok
+test_default_policy_both_exporters_and_source_unchanged (test_export_history_policy.HistoryPolicyTest.test_default_policy_both_exporters_and_source_unchanged) ... ok
+test_document_browser_and_context (test_export_history_policy.HistoryPolicyTest.test_document_browser_and_context) ... ok
+test_opt_in_does_not_disable_safety_or_leak_secrets (test_export_history_policy.HistoryPolicyTest.test_opt_in_does_not_disable_safety_or_leak_secrets) ... ok
+test_prune_before_classic_limit_and_case_insensitive (test_export_history_policy.HistoryPolicyTest.test_prune_before_classic_limit_and_case_insensitive) ... ok
+test_reject_non_boolean (test_export_history_policy.HistoryPolicyTest.test_reject_non_boolean) ... ok
+test_document_profiles_and_context (test_file_index.FileIndexTests.test_document_profiles_and_context) ... ok
+test_invalid_snapshot_keeps_legacy_artifact (test_file_index.FileIndexTests.test_invalid_snapshot_keeps_legacy_artifact) ... ok
+test_nested_exact_hash_duplicates_and_inventory (test_file_index.FileIndexTests.test_nested_exact_hash_duplicates_and_inventory) ... ok
+test_structured_and_standalone_wiki (test_file_index.FileIndexTests.test_structured_and_standalone_wiki) ... ok
+test_unsafe_ambiguous_and_hash_limit (test_file_index.FileIndexTests.test_unsafe_ambiguous_and_hash_limit) ... ok
+test_kamel_direct_document_reading_and_selection_allowed (test_kamel_exclusion.KamelIntegrationTests.test_kamel_direct_document_reading_and_selection_allowed) ... ok
+test_kamel_is_in_explorer_and_ai_docs (test_kamel_exclusion.KamelIntegrationTests.test_kamel_is_in_explorer_and_ai_docs) ... ok
+test_fallback_and_export_deduplication (test_language_domains.LanguageDomainsTests.test_fallback_and_export_deduplication) ... ok
+test_native_catalog_preserved_and_native_id_reused (test_language_domains.LanguageDomainsTests.test_native_catalog_preserved_and_native_id_reused) ... ok
+test_archive_scope_and_both_export_candidate_paths (test_path_reconciliation.PathReconciliationTest.test_archive_scope_and_both_export_candidate_paths) ... ok
+test_c0_lifecycle_policy_and_invalid_fallback (test_path_reconciliation.PathReconciliationTest.test_c0_lifecycle_policy_and_invalid_fallback) ... ok
+test_consolidated_views_not_duplicate_repositories (test_path_reconciliation.PathReconciliationTest.test_consolidated_views_not_duplicate_repositories) ... ok
+test_lifecycle_native_and_snapshot_entries (test_path_reconciliation.PathReconciliationTest.test_lifecycle_native_and_snapshot_entries) ... ok
+test_live_c0_inventory_and_safe_fallback (test_path_reconciliation.PathReconciliationTest.test_live_c0_inventory_and_safe_fallback) ... ok
+test_all_local_subprocess_calls_use_quiet_flags (test_quiet_processes.QuietTests.test_all_local_subprocess_calls_use_quiet_flags) ... ok
+test_posix_no_windows_flags (test_quiet_processes.QuietTests.test_posix_no_windows_flags) ... ok
+test_windows_flag (test_quiet_processes.QuietTests.test_windows_flag) ... ok
+test_document_security_alignment (test_refactor_exports.RefactorExports.test_document_security_alignment) ... ok
+test_empty_source_and_explicit_coverage (test_refactor_exports.RefactorExports.test_empty_source_and_explicit_coverage) ... ok
+test_fair_context_and_exact_budget (test_refactor_exports.RefactorExports.test_fair_context_and_exact_budget) ... ok
+test_parent_folder_not_auto_assigned_to_uckk (test_registry_priority_fix9.RegistryPriorityFix9Test.test_parent_folder_not_auto_assigned_to_uckk) ... ok
+test_snapshot_fallback_when_inventory_checkout_not_present (test_registry_priority_fix9.RegistryPriorityFix9Test.test_snapshot_fallback_when_inventory_checkout_not_present) ... ok
+test_unknown_identity_never_inferred_from_similar_directory (test_registry_priority_fix9.RegistryPriorityFix9Test.test_unknown_identity_never_inferred_from_similar_directory) ... ok
+test_verified_inventory_wins_over_existing_snapshot_wrapper (test_registry_priority_fix9.RegistryPriorityFix9Test.test_verified_inventory_wins_over_existing_snapshot_wrapper) ... ok
+test_docs_only (test_simple_export.SimpleExportTests.test_docs_only) ... ok
+test_invalid_selection_and_unregistered_identity (test_simple_export.SimpleExportTests.test_invalid_selection_and_unregistered_identity) ... ok
+test_missing_code_does_not_lose_docs (test_simple_export.SimpleExportTests.test_missing_code_does_not_lose_docs) ... ok
+test_selected_http_csrf_and_download (test_simple_export.SimpleExportTests.test_selected_http_csrf_and_download) ... [local] 127.0.0.1 "POST /api/smartdump/preview HTTP/1.1" 403 -
+[local] 127.0.0.1 "POST /api/smartdump/preview HTTP/1.1" 200 -
+[local] 127.0.0.1 "POST /api/smartdump/delivery HTTP/1.1" 202 -
+[local] 127.0.0.1 "GET /api/smartdump/jobs/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/smartdump/jobs/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/smartdump/jobs/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/smartdump/jobs/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/smartdump/jobs/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/smartdump/jobs/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/download/5b378221-c9e8-49a9-bea1-1bd0dd2e5b20 HTTP/1.1" 200 -
+ok
+test_selected_native_code_and_optional_wikis (test_simple_export.SimpleExportTests.test_selected_native_code_and_optional_wikis) ... ok
+test_selected_plan_exact_and_legacy_unchanged (test_simple_export.SimpleExportTests.test_selected_plan_exact_and_legacy_unchanged) ... ok
+test_ui_advanced_collapsed_and_existing_ids (test_simple_export.SimpleExportTests.test_ui_advanced_collapsed_and_existing_ids) ... ok
+test_combined (test_smartdump_delivery.DeliveryTests.test_combined) ... ok
+test_document_options_and_history (test_smartdump_delivery.DeliveryTests.test_document_options_and_history) ... ok
+test_failed_runner (test_smartdump_delivery.DeliveryTests.test_failed_runner) ... ok
+test_live_progress_and_verified_completion (test_smartdump_delivery.DeliveryTests.test_live_progress_and_verified_completion) ... ok
+test_missing_confirm (test_smartdump_delivery.DeliveryTests.test_missing_confirm) ... ok
+test_partial (test_smartdump_delivery.DeliveryTests.test_partial) ... ok
+test_plan_changes (test_smartdump_delivery.DeliveryTests.test_plan_changes) ... ok
+test_reject_changed_config_and_untrusted_profile (test_smartdump_delivery.DeliveryTests.test_reject_changed_config_and_untrusted_profile) ... ok
+test_all_82_declarations_and_categories (test_smartdump_surveyor.SmartDumpTests.test_all_82_declarations_and_categories) ... ok
+test_all_snapshots_are_selectable_and_exportable (test_smartdump_surveyor.SmartDumpTests.test_all_snapshots_are_selectable_and_exportable) ... ok
+test_import_only_indexes_and_ignores_code_zip (test_smartdump_surveyor.SmartDumpTests.test_import_only_indexes_and_ignores_code_zip) ... ok
+test_import_rejects_traversal_root (test_smartdump_surveyor.SmartDumpTests.test_import_rejects_traversal_root) ... ok
+test_native_surveyor_engine_on_small_project (test_smartdump_surveyor.SmartDumpTests.test_native_surveyor_engine_on_small_project) ... skipped 'RepoSurveyor fixture unavailable'
+test_smartdump_path_overrides_stale_c0 (test_smartdump_surveyor.SmartDumpTests.test_smartdump_path_overrides_stale_c0) ... ok
+test_surveyor_detects_versioned_zip_installation (test_smartdump_surveyor.SmartDumpTests.test_surveyor_detects_versioned_zip_installation) ... ok
+test_surveyor_optional_when_not_installed (test_smartdump_surveyor.SmartDumpTests.test_surveyor_optional_when_not_installed) ... ok
+test_surveyor_prefers_direct_engine_over_nested_engine (test_smartdump_surveyor.SmartDumpTests.test_surveyor_prefers_direct_engine_over_nested_engine) ... ok
+test_surveyor_rejects_only_a_vestibule_without_engine (test_smartdump_surveyor.SmartDumpTests.test_surveyor_rejects_only_a_vestibule_without_engine) ... ok
+test_async_job_progress_and_url (test_structured_export.StructuredExportTests.test_async_job_progress_and_url) ... ok
+test_http_csrf_async_export_and_download (test_structured_export.StructuredExportTests.test_http_csrf_async_export_and_download) ... [local] 127.0.0.1 "POST /api/export/structured HTTP/1.1" 403 -
+[local] 127.0.0.1 "POST /api/export/structured HTTP/1.1" 202 -
+[local] 127.0.0.1 "GET /api/export/structured/1cfd5386-6019-4d2d-a0fe-43971d82f897 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/export/structured/1cfd5386-6019-4d2d-a0fe-43971d82f897 HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/download/39854d94-6b9e-4141-b5d3-cd1b9b9d46ff HTTP/1.1" 200 -
+ok
+test_missing_projects_are_declared_not_silently_ignored (test_structured_export.StructuredExportTests.test_missing_projects_are_declared_not_silently_ignored) ... ok
+test_more_than_five_thousand_files_no_truncation (test_structured_export.StructuredExportTests.test_more_than_five_thousand_files_no_truncation) ... ok
+test_no_source_writes_and_bad_request_rejected (test_structured_export.StructuredExportTests.test_no_source_writes_and_bad_request_rejected) ... ok
+test_original_bytes_and_navigation_and_kamel (test_structured_export.StructuredExportTests.test_original_bytes_and_navigation_and_kamel) ... ok
+test_sensitive_name_and_budget_cause_explicit_partial (test_structured_export.StructuredExportTests.test_sensitive_name_and_budget_cause_explicit_partial) ... ok
+test_wiki_kincity_has_independent_identity (test_structured_export.StructuredExportTests.test_wiki_kincity_has_independent_identity) ... ok
+test_all_profiles_distinct_and_deterministic (test_unified_context.UnifiedContextTests.test_all_profiles_distinct_and_deterministic) ... ok
+test_bad_utf8_and_bounded_prefix (test_unified_context.UnifiedContextTests.test_bad_utf8_and_bounded_prefix) ... ok
+test_exact_character_budget_and_read_budget (test_unified_context.UnifiedContextTests.test_exact_character_budget_and_read_budget) ... ok
+test_fairness_and_per_category_diversity (test_unified_context.UnifiedContextTests.test_fairness_and_per_category_diversity) ... ok
+test_integrated_exports_context_only_and_manifest_hash (test_unified_context.UnifiedContextTests.test_integrated_exports_context_only_and_manifest_hash) ... ok
+test_metadata_vs_actual_coverage_and_duplicates (test_unified_context.UnifiedContextTests.test_metadata_vs_actual_coverage_and_duplicates) ... ok
+test_profiles_and_data_structure_without_values (test_unified_context.UnifiedContextTests.test_profiles_and_data_structure_without_values) ... ok
+test_async_delivery (test_unified_export.UnifiedExportTests.test_async_delivery) ... ok
+test_http_routes_and_csrf (test_unified_export.UnifiedExportTests.test_http_routes_and_csrf) ... [local] 127.0.0.1 "GET /api/export/unified/sources HTTP/1.1" 200 -
+[local] 127.0.0.1 "POST /api/export/unified/preview HTTP/1.1" 403 -
+[local] 127.0.0.1 "POST /api/export/unified/preview HTTP/1.1" 200 -
+[local] 127.0.0.1 "POST /api/export/unified/build HTTP/1.1" 202 -
+[local] 127.0.0.1 "GET /api/export/unified/jobs/4a5791d2-b084-4f41-9007-98c15a94802f HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/export/unified/jobs/4a5791d2-b084-4f41-9007-98c15a94802f HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/download/4a5791d2-b084-4f41-9007-98c15a94802f HTTP/1.1" 200 -
+ok
+test_partial_index_and_tampered_payload_fail_closed (test_unified_export.UnifiedExportTests.test_partial_index_and_tampered_payload_fail_closed) ... ok
+test_plan_changed_and_path_boundary (test_unified_export.UnifiedExportTests.test_plan_changed_and_path_boundary) ... ok
+test_profiles (test_unified_export.UnifiedExportTests.test_profiles) ... ok
+test_targeted_omissions_and_unknown (test_unified_export.UnifiedExportTests.test_targeted_omissions_and_unknown) ... ok
+test_total_exact_bytes_collisions_and_status (test_unified_export.UnifiedExportTests.test_total_exact_bytes_collisions_and_status) ... ok
+test_all_40_wikis_discovered_kin_city_not_aliased (test_wiki_library.LocalWikiLibraryTests.test_all_40_wikis_discovered_kin_city_not_aliased) ... ok
+test_export_only_wiki_markdown_skip_sensitive_preserve_crlf (test_wiki_library.LocalWikiLibraryTests.test_export_only_wiki_markdown_skip_sensitive_preserve_crlf) ... ok
+test_http_csrf_and_download (test_wiki_library.LocalWikiLibraryTests.test_http_csrf_and_download) ... [local] 127.0.0.1 "GET /api/wikis/local-catalog HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/wikis/local-page
+[local] 127.0.0.1 "POST /api/wikis/local-export HTTP/1.1" 403 -
+[local] 127.0.0.1 "POST /api/wikis/local-export HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/download/052e6608-5d64-4b4f-8138-d1df7c61b1e6 HTTP/1.1" 200 -
+C:\Users\rejea\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_kamel_catalog_integrated (test_wiki_library.LocalWikiLibraryTests.test_kamel_catalog_integrated) ... ok
+test_reads_exact_source_and_rejects_traversal (test_wiki_library.LocalWikiLibraryTests.test_reads_exact_source_and_rejects_traversal) ... ok
+test_explicit_wiki_path_mapping_outside_owner (test_wikis_profiles.LocalWikiTests.test_explicit_wiki_path_mapping_outside_owner) ... ok
+test_export_wiki_opt_in_provenance (test_wikis_profiles.LocalWikiTests.test_export_wiki_opt_in_provenance) ... ok
+test_external_and_nonwiki_location_denied (test_wikis_profiles.LocalWikiTests.test_external_and_nonwiki_location_denied) ... ok
+test_invalid_wiki_page_paths_denied (test_wikis_profiles.LocalWikiTests.test_invalid_wiki_page_paths_denied) ... ok
+test_mirror_refuses_incomplete_c0_sources (test_wikis_profiles.LocalWikiTests.test_mirror_refuses_incomplete_c0_sources) ... ok
+test_native_47_page_render_offline (test_wikis_profiles.LocalWikiTests.test_native_47_page_render_offline) ... skipped 'Snapshot de référence absent'
+test_readonly_api_and_csrf_gate (test_wikis_profiles.LocalWikiTests.test_readonly_api_and_csrf_gate) ... [local] 127.0.0.1 "GET /api/wikis HTTP/1.1" 200 -
+[local] 127.0.0.1 "GET /api/wikis/pages
+[local] 127.0.0.1 "POST /api/wikis/prepare-c0 HTTP/1.1" 403 -
+[local] 127.0.0.1 "GET /api/wikis/page
+ok
+test_sibling_wiki_is_distinct_from_owner (test_wikis_profiles.LocalWikiTests.test_sibling_wiki_is_distinct_from_owner) ... ok
+test_profile_and_brief_content_retrieval_is_bounded (test_wikis_profiles.SurveyContentTests.test_profile_and_brief_content_retrieval_is_bounded) ... ok
+
+----------------------------------------------------------------------
+Ran 148 tests in 45.795s
+
+OK (skipped=2)

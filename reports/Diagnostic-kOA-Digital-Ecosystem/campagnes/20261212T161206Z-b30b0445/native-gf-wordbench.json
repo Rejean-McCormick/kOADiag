@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-gf-wordbench",
+  "owner": "GF Wordbench",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-12T16:12:09.024913+00:00",
+  "ended_at_utc": "2026-12-12T16:12:44.354818+00:00",
+  "cwd": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench",
+  "python_executable": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench\\.venv\\Scripts\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "pytest",
+    "-v",
+    "tests/contracts/test_dependency_directions.py",
+    "tests/contracts/test_windows_contract.py",
+    "tests/unit/kernel",
+    "--tb=short",
+    "--maxfail=10"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 493
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261212T161206Z-b30b0445\\native-gf-wordbench.log"
+}
