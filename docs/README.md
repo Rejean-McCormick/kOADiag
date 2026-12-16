@@ -29,3 +29,7 @@ Maintain this reading layer, the README, agent context and changelog with each o
 [Qualification readiness (A18)](en/QUALIFICATION_READINESS.md): explicit assessment, directed flow context and private projection; no green qualification.
 
 A19 adds manual [E2E scenario planning](en/E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.
+
+
+<!-- ekoh-cloture-20261215 -->
+- [EkoH/FakePlant — état de qualification du 15 décembre 2026](en/EKOH_FAKEPLANT_CLOTURE_2026-12-15.md)

@@ -14,7 +14,8 @@
     "Spek": "Spek_Semantic-publishing/Spek",
     "Kristal": "Kristal/Kristal-Framework",
     "Konstellation": "Konstellation/Konstellation",
-    "Katalyse": "Katalyse/Katalyse"
+    "Katalyse": "Katalyse/Katalyse",
+    "Konnaxion": "Konnaxion/Konnaxion"
   },
   "entries": [
     {
@@ -518,6 +519,46 @@
       "required": "scripts/qualify-fakeplant-ik.py",
       "marker": "KATALYSE_IK_DEV_READBACK_PASS:",
       "timeout": 120,
+      "modes": [
+        "intermediaire",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konnaxion-fakeplant-ekoh-readback",
+      "owner": "Konnaxion",
+      "label": "EkoH — FakePlant team and work readback",
+      "kind": "script",
+      "args": [
+        "scripts/qualify-fakeplant-ekoh.py"
+      ],
+      "required": "scripts/qualify-fakeplant-ekoh.py",
+      "required_more": [
+        "scripts/fakeplant-ekoh-qualification-fixtures.json"
+      ],
+      "marker": "FAKEPLANT_EKOH_READBACK_PASS:",
+      "timeout": 720,
+      "modes": [
+        "intermediaire",
+        "approfondie"
+      ],
+      "after": []
+    },
+    {
+      "id": "native-konnaxion-fakeplant-industrial-readback",
+      "owner": "Konnaxion",
+      "label": "EkoH — FakePlant industrial project readback",
+      "kind": "script",
+      "args": [
+        "scripts/qualify-fakeplant-industrial.py"
+      ],
+      "required": "scripts/qualify-fakeplant-industrial.py",
+      "required_more": [
+        "scripts/industrial-fixtures.json"
+      ],
+      "marker": "FAKEPLANT_INDUSTRIAL_READBACK_PASS:",
+      "timeout": 720,
       "modes": [
         "intermediaire",
         "approfondie"

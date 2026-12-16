@@ -39,3 +39,7 @@ The intermediate/deep native campaign checks the saved Atlas-47 candidate, local
 ## FakePlant IK development roundtrip — 2026-12-11
 
 Operator report: PASS for intake, return, feedback, author review denial, tampered MAC rejection, exact replay and expired lane denial. The native diagnostic reads the historical packet/receipt structures, durable Katalyse records and live Konnaxion owner records. It does not reauthenticate destroyed ephemeral MAC keys or recreate proposals. No production activation, acceptance or independent qualification.
+
+
+## 2026-12-14 — FakePlant EkoH native development readback
+Existing native validation registry: Konnaxion owner readback of two qualification teams, six consent-filtered searches, five verified Orgo links and the historical Katalyse draft. No production admission.
