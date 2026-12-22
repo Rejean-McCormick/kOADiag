@@ -48,6 +48,65 @@ def alignment_activity(app):
     return any(bool(getattr(x,'busy',False)) for x in (view,ops,getattr(ops,'sync_panel',None),getattr(app,'contracts_page',None),getattr(app,'qualification_gate_page',None)))
 
 
+def _wormhole_button(parent, logo=None):
+    """Open the ecosystem navigator without sending diagnostic data."""
+    import webbrowser
+    from tkinter import PhotoImage, TclError
+
+    def open_wormhole():
+        url = "http://127.0.0.1:47653/"
+        try:
+            if webbrowser.open_new_tab(url):
+                return
+        except (OSError, webbrowser.Error):
+            pass
+        messagebox.showerror("Wormhole", f"Aucun navigateur ne s’est ouvert. Ouvrez cette adresse manuellement.\n{url}", parent=parent)
+
+    button = tk.Button(
+        parent, text="Ouvrir Wormhole", command=open_wormhole, takefocus=True,
+        bg=BRAND_DEEP, fg="white", activebackground=BRAND_DARK, activeforeground="white",
+        relief="flat", bd=0, padx=2, pady=0, cursor="hand2", font=("Segoe UI", 10),
+        highlightthickness=2, highlightcolor=BRAND_ACCENT, highlightbackground=BRAND_DEEP,
+    )
+    if logo is not None:
+        button.configure(image=logo, compound="left")
+        button.wormhole_logo = logo
+    else:
+        # Embedded UCKK symbol keeps the launcher independent of the working directory.
+        symbol = (
+            "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAjCAYAAAADp43CAAADlUlEQVR42u3aTWhdRRQH8N+LsdUmad"
+            "poq6BFEKv1WyjqQszGlVgFFd2IuFRxJdiiIEa0KH7iIlQLZuFCXAgu/ADxA1z4sQmKWqs1G6HSNrXY"
+            "hpi+fkiOizePTi+RxOTde5+QP1zenPtmztzzv2dmzpy5jYjQQazEKF7Ht7oHN2MQH3ZacaPDBA5gP/"
+            "bhOhztAvLOxc84gKs7rbynw/qm8So24pku8b6XEok7ylDeaQ+EfkxgPYbxVY3kDeMLTOJiNLvdA+Ev"
+            "bE+638RZNZG3Am+ggRfLIA9ERBnXmRGxJ1p4tqQ+5rtGUv8HI6KvrH7KNODuZMDJiNhcMXkbI6KZ+t"
+            "9WZl9lzIE5vsRN+B7X42QFQ7eBT3ELDqW5b7qsznpKNuYxBK7F1ormvgcSee0VeLrUt1WyB8J7uBPH"
+            "sRk/ldjXEH7Buiq8rwoPhMfT0F2JMZxRYl8vJ/Iq8b4yV+HitSNO4dGS+hiOiNnUxx8RMVCFbVURuD"
+            "4ippJxMxFxSYf1r4iI3dlL2lrVit9T0cR+MG3xYFUKsBsd1P8ELk/lQymZUQ0qjM36I2J/5iUPdUjv"
+            "pVnMV6n3VTmE29eDmaFTEbFhifoaEfFZpnOyzF1HnUO4jTHsTuXVaa+6FNyXxXzSnnemUotq2KPeFq"
+            "fj/kXqGUoe18a+iFhVtT1VeyB8hE8y+TWctwg9L6SUWRvP1ZHArWInMheuSSn/dlD9Lu79D+1vxNfZ"
+            "RmBvSuIer9qQOjwQfsBbmXwP7lpg217sLDz79jrIq9MDpWE7kc5RpDOLK/HnAraGz2fyb7gMJ+owoi"
+            "4PlNLsr2Ty+QV5LlyEJwv3nq6LvLo9EM7GHmzI7t2Kj/+l/gfYkskTuAJ/12VAnR4onVM8Vbi3MxvW"
+            "CvPklsK9kTrJqysOLF49ETFeiA1HC3VWR8TvhTq7Uttan79uD4TZlLnO8bDWkWQe410wh/fN1v3wdc"
+            "+BOd7H7Zn8q9bXDVfhm0Ii9ruU3Y5lAk9hE35McV4bu1K4s65Q9460oFgm8HSM4pF56ozjhm7wvm5Y"
+            "hYv4fAF1xruFvE574CD6tL6NGcCaTO7H2oK8Jiv3p/YXan2SMR8OpMTBkRQKtctHkzyl9YlJU+tgaT"
+            "r9N5P+axbaN5dCYEPr3PacZGBfgYC2PJgMzeWcsP87DuNYIvNw+j2WlZsFwifxTm8KB0YsY+0i2gz1"
+            "4u200tU9H55QdTZ56buosX8ARZxhwJ2Z4icAAAAASUVORK5CYII="
+        )
+        try:
+            button.wormhole_logo = PhotoImage(master=button, data=symbol)
+        except TclError:
+            button.configure(text="kOA · Ouvrir Wormhole")
+        else:
+            button.configure(image=button.wormhole_logo, compound="left")
+
+    def on_return(_event):
+        button.invoke()
+        return "break"
+
+    button.bind("<Return>", on_return)
+    return button
+
+
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -120,10 +179,10 @@ class App(tk.Tk):
     def make_ui(self):
         head=tk.Frame(self,bg=BRAND_DEEP,height=68);head.pack(fill='x');head.pack_propagate(False)
         brand=tk.Frame(head,bg=BRAND_DEEP);brand.pack(side='left',fill='y',padx=(14,12),pady=8)
+        self.small_logo = None
         if self.logo_image is not None:
-            self.small_logo=self.logo_image.subsample(max(1,(self.logo_image.height()+43)//44));tk.Label(brand,image=self.small_logo,bg=BRAND_DEEP).pack(side='left',padx=(0,12))
-        else:
-            tk.Label(brand,text='kOA',bg=BRAND_DEEP,fg=BRAND_ACCENT,font=('Segoe UI',24,'bold')).pack(side='left',padx=(0,18))
+            self.small_logo = self.logo_image.subsample(max(1, (self.logo_image.height()+43)//44))
+        _wormhole_button(brand, self.small_logo).pack(side="left", padx=(0, 12))
         b=tk.Frame(brand,bg=BRAND_DEEP);b.pack(side='left',fill='y')
         tk.Label(b,text='DIAGNOSTIC DU kOA DIGITAL ECOSYSTEM',bg=BRAND_DEEP,fg='white',font=('Segoe UI',15,'bold')).pack(anchor='w')
         tk.Label(b,text='Validation des applications et des parcours métier',
