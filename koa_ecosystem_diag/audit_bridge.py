@@ -6,7 +6,7 @@ import subprocess
 from .framework import read_json
 from .audit_export import export_campaign
 
-AUDIT_NAMES = ('kOA-D-E-GitHub-Audit', 'kOA-Digital-Ecosystem-GitHub-Audit')
+AUDIT_NAMES = ('kOA-D-E-GitHub-Audit', 'kOA-Digital-Ecosystem-GitHub-Audit', 'kOA-Audit')
 DIGEST = re.compile(r'[0-9a-f]{64}\Z')
 
 
@@ -17,6 +17,7 @@ def find_audit(root, requested=None):
         candidates = [parent / name for parent in
                       (root, root / AUDIT_NAMES[1], root / 'kOA_Digital_Ecosystem')
                       for name in AUDIT_NAMES]
+        candidates.extend([root / 'kOA-Audit' / 'kOA-Audit', root / 'kOA_Digital_Ecosystem' / 'kOA-Audit' / 'kOA-Audit', root.parent / 'kOA-Audit' / 'kOA-Audit'])
     matches = {candidate.resolve() for candidate in candidates
                if (candidate / 'koa_audit' / 'ecosystem_diag.py').is_file()}
     if len(matches) == 1:

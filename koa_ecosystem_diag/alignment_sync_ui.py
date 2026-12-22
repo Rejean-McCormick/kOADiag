@@ -65,7 +65,7 @@ class SyncPanel(ttk.Frame):
             wanted=self.enabled.get(); self.refresh()
             if not self.scope: raise ValueError('ROOT_REQUIRED')
             if wanted:
-                path=filedialog.askdirectory(parent=self,title='Dépôt GitHub Audit avec A9 installé',initialdir=r'C:\mycode\kOA-Digital-Ecosystem-GitHub-Audit\kOA-D-E-GitHub-Audit')
+                path=filedialog.askdirectory(parent=self,title='Dépôt GitHub Audit avec A9 installé',initialdir=r'C:\mycode\kOA_Digital_Ecosystem\kOA-Audit\kOA-Audit')
                 if not path or not messagebox.askyesno('Synchronisation privée','Autoriser le transfert local des observations archivées de cette racine (identifiants des dépôts, versions, révisions, statuts et relations agrégées) ? Aucun réseau, aucune publication.',parent=self): self.enabled.set(self.config['enabled']); return
                 write_automatic(self.scope,False)
                 self.config=bridge.configure(self.scope,path);self.automatic.set(False)
