@@ -78,9 +78,14 @@ class InventoryAlignmentV52(unittest.TestCase):
         base=Path(__file__).resolve().parents[1]
         rows=compare(base)
         self.assertEqual(rows['source'],'dated_snapshot_2026-11-10')
-        self.assertEqual(rows['diag_count'],53)
+        self.assertEqual(rows['diag_count'],54)
         self.assertEqual(rows['audit_count'],49)
-        self.assertEqual(len(rows['diag_only']),4)
+        self.assertEqual(set(rows['diag_only']), {
+            'Rejean-McCormick/diK', 'Rejean-McCormick/Katalyse',
+            'Rejean-McCormick/Kristalizer', 'Rejean-McCormick/Karacter',
+            'Rejean-McCormick/Kolor',
+        })
+        self.assertEqual(rows['audit_only'],[])
         self.assertFalse(rows['aligned'])
 
     def test_local_audit_inventory_override_is_respected(self):
