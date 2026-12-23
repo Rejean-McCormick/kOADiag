@@ -42,3 +42,7 @@ Keep local settings, private reports, source bytes, owner traces, credentials an
 The active documentation is English. French UI labels are retained in parentheses where useful; this is not a localization change. Dated guides, historical proof and legacy release notes remain unchanged. See [source map](docs/en/LEGACY_SOURCES.md) for provenance and known limitations.
 
 A19 adds manual [E2E scenario planning](docs/en/E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.
+
+<!-- koa-public-audit-links:begin -->
+**Public audit / Audit public** — [Validations / Validation dashboard](https://rejean-mccormick.github.io/kOA-Graph/index.html#validations) · [Dernier audit / Latest audit](https://rejean-mccormick.github.io/kOA-Graph/audits/latest/)
+<!-- koa-public-audit-links:end -->
