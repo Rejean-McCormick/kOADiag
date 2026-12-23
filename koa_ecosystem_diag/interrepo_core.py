@@ -198,7 +198,7 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
     max_bytes=max(2048,min(1000000,int(limits.get('max_file_bytes',220000))))
     surface={'repo':repo_name,'files_scanned':0,'files_eligible':0,'files_oversized':0,
              'files_unreadable':0,'scan_limit_reached':False,'scan_scope':'boundary-relevant code/config',
-             'boundary_scan_gaps':[], 'boundary_scan_gap_count':0,
+             'boundary_scan_gaps':[], 'boundary_scan_gap_count':0, 'file_gap_examples':[],
              'files_unselected':0,'files_index_overflow':0,'unselected_by_root':[],
              'oversized_by_root':[],
              'routes':[],'calls':[],'urls':[],'events_pub':[],'events_sub':[],
@@ -217,6 +217,14 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
         for side in ('source', 'target'):
             if rule.get(side) == repo_name and isinstance(rule.get(side + '_files'), list):
                 configured_paths.update(str(p).replace('\\', '/').casefold() for p in rule[side + '_files'])
+
+    def file_gap(relative, reason, **sizes):
+        # Include ordinary data files as well as boundary files. Do not copy
+        # file contents, absolute paths or exception text into the report.
+        examples = surface['file_gap_examples']
+        if (len(examples) < 12 and re.fullmatch(r'[a-zA-Z0-9À-ÿ ._@/()-]{1,320}', relative)
+                and all(part and not part.startswith('.') for part in relative.split('/'))):
+            examples.append(dict(path=relative, reason=reason, **sizes))
 
     def gap(relative, reason, priority):
         if priority > 0:
@@ -298,8 +306,10 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
                  and path.suffix.lower() == '.json')
             )
             file_limit = 24_000_000 if cfg.get('integral_scan') and large_data else max_bytes
-            if path.stat().st_size > file_limit:
+            size = path.stat().st_size
+            if size > file_limit:
                 surface['files_oversized']+=1
+                file_gap(relative, 'TAILLE', bytes=size, limit_bytes=file_limit)
                 gap(relative, 'TAILLE', priority)
                 rel=path.relative_to(repo_dir).as_posix()
                 oversize_counts[rel.split('/')[0] if '/' in rel else '[root]']+=1
@@ -307,6 +317,7 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
             raw=path.read_text(encoding='utf-8-sig',errors='replace')
         except (OSError, ValueError):
             surface['files_unreadable']+=1
+            file_gap(relative, 'LECTURE')
             gap(relative, 'LECTURE', priority)
             continue
         surface['files_scanned']+=1
@@ -891,6 +902,7 @@ def run(root, references, cfg, *, allow_network=False, allow_remote=False, notif
           'unreadable_files':src.get('files_unreadable',0),
           'unselected_files':src.get('files_unselected',0),
           'index_overflow_files':src.get('files_index_overflow',0),
+          'file_gap_examples':src.get('file_gap_examples',[]),
           'boundary_scan_gaps':src.get('boundary_scan_gaps',[]),
           'boundary_scan_gap_count':src.get('boundary_scan_gap_count',0),
           'unselected_by_root':src.get('unselected_by_root',[]),

@@ -111,7 +111,7 @@ class CampaignWorkspace:
         self.rows = {step['id']: step for step in entries}
         for step in entries:
             self.grid.insert('', 'end', iid=step['id'],
-                             values=(step['owner'], step['label'], 'À faire',
+                             values=(step['owner'], step['label'], 'En attente' if step.get('blocked') else 'À faire',
                                      step.get('blocked') or f"Limite {step['timeout'] // 60} min {step['timeout'] % 60:02d} s"))
         self.bar.configure(maximum=len(entries), value=0)
         self.show_detail()
@@ -239,7 +239,7 @@ class CampaignWorkspace:
         self.stop.configure(state='disabled')
         self._enable_controls(True)
         if summary is not None:
-            self.status.set(('Arrêtée · ' if cancelled else '') + VALS.get(summary['verdict'], summary['verdict']))
+            self.status.set(('Arrêtée · ' if cancelled else '') + VALS.get(summary['verdict'], summary['verdict']) + campaign.coverage_label(summary))
             self.app.verdict.config(text=summary['verdict'])
             self.summary_path = path
             self.hardware.set(format_overview(summary.get('hardware')))
@@ -270,7 +270,7 @@ class CampaignWorkspace:
                 lines.extend(f"{item['id']} · {item['status']} · {item.get('http_code') or 'sans réponse'}"
                              for item in result['health_issues'])
             if result.get('missing_essentials'):
-                lines.append('Services essentiels fermés · ' + ', '.join(result['missing_essentials']))
+                lines.append('Services essentiels absents ou indisponibles · ' + ', '.join(result['missing_essentials']))
             if result.get('counts'):
                 lines.append('Tests · ' + ', '.join(f'{key} {n}' for key, n in result['counts'].items()))
             if result.get('optional_skips'):
@@ -356,7 +356,7 @@ class CampaignWorkspace:
             self._set_result(key, result)
         self.bar.configure(value=len(summary['results']))
         self.summary_path = path
-        self.status.set('Historique · ' + VALS.get(summary['verdict'], summary['verdict']))
+        self.status.set('Historique · ' + VALS.get(summary['verdict'], summary['verdict']) + campaign.coverage_label(summary))
         self.timing.set('Résultat enregistré · ' + summary['started_at_utc'])
         self.hardware.set(format_overview(summary.get('hardware')))
 

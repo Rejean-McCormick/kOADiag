@@ -16,6 +16,14 @@ FIELDS = ['boundary_key', 'source_repo', 'target_repo', 'review_status', 'requir
 
 def matrix(registry, snapshot, policy=None):
     policy = policy or {}
+    if snapshot.get('reference_revisions'):
+        references = {row['repo']: row.get('revision') for row in snapshot['reference_revisions']}
+        if isinstance(policy.get('reference_revisions'), dict):
+            references.update(policy['reference_revisions'])
+        for row in snapshot['reference_revisions']:
+            if row.get('configuration_mismatch'):
+                references[row['repo']] = None
+        policy = dict(policy, reference_revisions=references)
     clock = datetime.now(timezone.utc)
     exchanges = snapshot.get('exchanges', [])
     static = snapshot.get('expected_api_links', [])
@@ -109,6 +117,7 @@ def matrix(registry, snapshot, policy=None):
         records.append({
             'boundary_key': entry['boundary_key'], 'source_repo': src, 'target_repo': dst,
             'review_status': review, 'required': entry.get('required'), 'protocol': protocol,
+            'contract': contract,
             'observed': bool(entry.get('observed')), 'documented': documented,
             'contract_status': contract_status, 'static_contract': historical_valid or contract_status in ('VALIDE', 'CORRESPONDANCE_STATIQUE'),
             'passive_pairs': len(pairs), 'attested_pairs': len(attest), 'fresh_attested_pairs': len(fresh),
@@ -142,7 +151,8 @@ def summary(rows, scope=None):
         'required_integrated_proven': sum(r['integrated_journeys'] > 0 for r in required),
         'documentary_aligned': bool((scope or {}).get('aligned')),
         'required_scope_complete': bool(required and (scope or {}).get('aligned')
-                                        and all(r['observed'] and r['matching_journeys'] for r in required)),
+                                        and all(r['observed'] and r['autonomous_journeys']
+                                                and r['integrated_journeys'] for r in required)),
         'review_pending': sum(r['status'] == 'REVUE_REQUISE' for r in rows),
         'attested_not_e2e': sum(r['attested_pairs'] > 0 and not r['matching_journeys'] for r in rows),
         'global_certified': False,

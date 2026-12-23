@@ -55,3 +55,11 @@ py -3 -m koa_ecosystem_diag.alignment_cli analyze --root C:\mycode --archive
 ```
 
 `--archive` is an intentional local write; `--out` exports a new private run directory. Reference comparisons are scoped to a selected prior observation. Use installed help for history, compare, baseline, simulation and CSV commands. None establishes qualification. Contract review is available from the desktop workbench.
+
+## Reading campaign coverage
+
+`campagne <profile> --plan` displays the plan without executing it. In a
+completed execution the CLI shows the overall verdict, the passed fraction
+of executable steps and the pending count. See [campaigns](CAMPAIGNS.md)
+for the denominator and [evidence](EVIDENCE.md) for the independent passive
+command `run validation-integrale`. Output paths are private.

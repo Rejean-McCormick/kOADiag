@@ -32,3 +32,33 @@ A19 adds manual [E2E scenario planning](E2E_CAMPAIGNS.md) and a direct shortcut 
 ## Katalyse native coverage
 
 See [Katalyse native tests and owner-chain boundary](KATALYSE_NATIVE.md).
+
+## Campaign evidence regression checks
+
+On an isolated, trusted copy use
+`python -B -m unittest discover -s tests -p test_obligations_r2.py -v`.
+Repeat with `test_campaign_coverage_regression.py`, `test_autonomie_v54.py`,
+`test_ecosystem_campaign.py`, `test_cloture_v542.py` and
+`test_validation_integrale_v541.py`. Native reference checks use
+`KOA_REFERENCE_IK`, `KOA_REFERENCE_LINUX` and the local IK Python runtime
+(`KOA_TEST_NATIVE_RUNTIME=1` only when available). Read any skips.
+Keep an original copy of changed files before applying the overlay. To undo
+it, restore that copy and remove only the newly added tests. Preserve local
+reviews, configuration and private reports.
+
+## Passive identity and collection checks
+
+Use a temporary copy with the local Python environment. Run each selection
+from the diagnostic root.
+
+```powershell
+python -B -m unittest discover -s tests -p test_levelup_triage_v561.py -v
+python -B -m unittest discover -s tests -p test_obligations_r2.py -v
+```
+
+A valid partial summary must retain its seven triage causes. The hub must
+reject absent or conflicting selection and target information and a wrong
+run ID before it calls triage. Direct interpretation of historical evidence
+still works. The inventory checks separate oversized files from read failures,
+limit examples and retain both directed contract identities across both modes.
+See [the reporting fields](EVIDENCE.md#locating-incomplete-work).

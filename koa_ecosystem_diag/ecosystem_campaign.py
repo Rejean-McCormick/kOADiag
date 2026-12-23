@@ -402,6 +402,8 @@ def _run_owner(root, folder, step_id, mode, activity):
 
     candidate = None
     counts = {}
+    unittest_row = {'kind': 'unittest'}
+    unittest_output = {'counts': counts, 'ok': False, 'failed': False}
     diagnostics = []
     last = 0.0
     started = time.time()
@@ -418,9 +420,12 @@ def _run_owner(root, folder, step_id, mode, activity):
             match = re.fullmatch(r'[ℹ#]\s+(tests|pass|fail|cancelled|skipped)\s+(\d+)', line)
             if match:
                 counts[match[1]] = int(match[2])
-            match = re.fullmatch(r'Ran (\d+) tests? in .*', line)
-            if match:
-                counts['tests'] = int(match[1])
+            if step_id == 'kx-contracts':
+                native_validations._parse(unittest_row, line, unittest_output)
+            else:
+                match = re.fullmatch(r'Ran (\d+) tests? in .*', line)
+                if match:
+                    counts['tests'] = int(match[1])
             if time.monotonic() - last >= 3:
                 activity('Le diagnostic propriétaire a produit une sortie.')
                 last = time.monotonic()
@@ -432,8 +437,11 @@ def _run_owner(root, folder, step_id, mode, activity):
             detail = 'La commande propriétaire a échoué.' if launched else 'Les tests n’ont pas démarré.'
             return _result('FAIL' if launched else 'ERROR', detail, exit_code=exit_code,
                            counts=counts, diagnostics=diagnostics)
-        if step_id in ('orgo-test', 'orgo-test:pglite', 'kx-contracts') and (
-            not counts.get('tests') or (step_id.startswith('orgo-') and not counts.get('pass'))
+        if step_id == 'kx-contracts':
+            # Ran N tests also includes skipped cases and expected failures.
+            return native_validations._interpret(unittest_row, exit_code, unittest_output)
+        if step_id in ('orgo-test', 'orgo-test:pglite') and (
+            not counts.get('tests') or not counts.get('pass')
         ):
             return _result('PARTIAL', 'Aucun test réussi ne peut être confirmé dans la sortie.',
                            exit_code=exit_code, counts=counts)
@@ -471,8 +479,7 @@ def _run_transversal(tool, root, mode, activity):
         verdict = 'PARTIAL'
     health_issues = [dict(id=row['id'], status=row['status'], http_code=row.get('http_code'))
                      for row in result['health'] if row['status'] in ('HTTP_NON_OK', 'ERREUR_HTTP')]
-    missing = [row['id'] for row in result['services']
-               if row['id'] in validation_hub.ESSENTIALS and not row.get('tcp')]
+    missing = summary['services_essentiels_indisponibles']
     return _result(verdict, 'Ports, santé et couverture inter-applications.',
                    report={'path': str(report_dir / 'validation.json')}, coverage=summary,
                    health_issues=health_issues, missing_essentials=missing)
@@ -551,6 +558,26 @@ def _execute_worker(python, tool, root, folder, step, mode, world, authorized, t
         return _result('ERROR', 'Le processus isolé ou son rapport est indisponible.')
 
 
+def _coverage(steps, results):
+    """Keep pending obligations in the verdict and expose executable coverage."""
+    blocked = [step.id for step in steps if step.blocked]
+    executable = [step.id for step in steps if not step.blocked]
+    passed = [key for key in executable if results.get(key, {}).get("verdict") == "PASS"]
+    return {"planned": len(steps), "pending_by_design": blocked,
+            "executable": len(executable), "passed_executable": len(passed),
+            "executable_not_passed": [key for key in executable if key not in passed],
+            "missing_results": [step.id for step in steps if step.id not in results],
+            "global_certified": False}
+
+
+def coverage_label(summary):
+    coverage = summary.get("execution_coverage")
+    if not isinstance(coverage, dict):
+        return ""
+    return (f" · {coverage.get('passed_executable', '?')}/{coverage.get('executable', '?')} contrôles exécutables réussis"
+            f" · {len(coverage.get('pending_by_design') or [])} en attente au plan")
+
+
 def _campaign_verdict(results):
     verdicts = {row['verdict'] for row in results.values()}
     if 'FAIL' in verdicts:
@@ -564,6 +591,9 @@ def _run(tool, root, mode, *, world='', authorized=False, python=None, cancel=No
     if not root.is_dir():
         raise ValueError('Racine kOA introuvable.')
     steps = plan(tool, mode)
+    ids = {step.id for step in steps}
+    if not ids or len(ids) != len(steps) or any(set(step.after) - ids for step in steps):
+        raise ValueError('Plan vide, dupliqué ou dépendance manquante.')
     cancel = cancel if cancel is not None else Event()
     notify = notify if notify is not None else lambda *_: None
     execute = execute if execute is not None else _execute
@@ -583,11 +613,15 @@ def _run(tool, root, mode, *, world='', authorized=False, python=None, cancel=No
 
     def save():
         summary['hardware'] = hardware.report()
+        summary['execution_coverage'] = _coverage(steps, results)
         _write_json(folder / 'summary.json', summary)
 
     def finish(step, result):
         elapsed = round(time.monotonic() - start_times[step.id], 2) if step.id in start_times else 0
-        result['elapsed_seconds'] = elapsed
+        if (not isinstance(result, dict) or not isinstance(result.get('verdict'), str)
+                or result['verdict'] not in VERDICTS):
+            result = _result('ERROR', 'Résultat du contrôle absent ou verdict invalide.')
+        result = dict(result, elapsed_seconds=elapsed, finished_at_utc=_now())
         results[step.id] = result
         save()
         notify('done', step.id, result)
@@ -619,6 +653,9 @@ def _run(tool, root, mode, *, world='', authorized=False, python=None, cancel=No
                 active[future] = step
                 busy.update(step.resources)
             if not active:
+                if pending and not any(set(step.after) <= results.keys() for step in pending.values()):
+                    for key in list(pending):
+                        finish(pending.pop(key), _result('CONFIG_ERROR', 'Dépendances cycliques.'))
                 continue
             for future in wait(active, timeout=0.2, return_when=FIRST_COMPLETED).done:
                 step = active.pop(future)
@@ -724,7 +761,7 @@ def cli(argv=None):
         parser.error(str(error))
     finally:
         signal.signal(signal.SIGINT, previous)
-    print(f"{summary['verdict']} · {report}")
+    print(f"{summary['verdict']}{coverage_label(summary)} · {report}")
     if args.mode in ('developpement', 'documentaire'):
         print(f"DIAGNOSTIC_LOG={report.parent / 'diagnostic-developpement.txt'}")
     return {'PASS': 0, 'PARTIAL': 10, 'FAIL': 20}[summary['verdict']]

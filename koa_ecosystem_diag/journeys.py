@@ -26,6 +26,10 @@ def _dt(value):
 
 
 def hop_status(item, response_required, policy, clock, prior_end=None):
+    # Strict request/response evidence cannot be downgraded to a one-way
+    # event merely by changing require_response in a journey declaration.
+    if policy.get('strict_evidence') is True and item.get('kind') == 'API':
+        response_required = True
     if item.get('status') == 'TENTATIVES_AMBIGUES':
         return 'TENTATIVES_AMBIGUES', None
     if item.get('status') != 'PAIRE_OBSERVEE':
@@ -54,6 +58,21 @@ def hop_status(item, response_required, policy, clock, prior_end=None):
             return 'EMPREINTE_NON_VERIFIEE', None
         if item.get('revision_status') != 'ALIGNEE':
             return 'REVISION_NON_VERIFIEE', None
+        revisions = policy.get('reference_revisions', {})
+        if not isinstance(revisions, dict):
+            return 'REVISION_NON_VERIFIEE', None
+        observed = item.get('observed_revisions')
+        if (not isinstance(observed, (list, tuple)) or len(observed) != 1
+                or not isinstance(observed[0], (list, tuple)) or len(observed[0]) != 2):
+            return 'REVISION_NON_VERIFIEE', None
+        for key, value in zip(('source', 'target'), observed[0]):
+            repo = item.get(key)
+            if not isinstance(value, str) or not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', value):
+                return 'REVISION_NON_VERIFIEE', None
+            if repo not in revisions or not revisions[repo]:
+                return 'REVISION_NON_VERIFIEE', None
+            if revisions[repo] != value:
+                return 'REVISION_INCOMPATIBLE', None
     timestamp = _dt(item.get('occurred_at'))
     end = _dt(item.get('responded_at') if response_required else item.get('received_at'))
     if strict or policy.get('require_timestamps', True) is not False:
@@ -61,6 +80,9 @@ def hop_status(item, response_required, policy, clock, prior_end=None):
         if type(max_age) is not int or not 1 <= max_age <= 8760:
             max_age = 168
         if not item.get('timestamps_valid') or not timestamp or not end:
+            return 'HORODATAGE_NON_VERIFIE', None
+        received = _dt(item.get('received_at'))
+        if not received or not timestamp <= received <= end:
             return 'HORODATAGE_NON_VERIFIE', None
         if clock - timestamp > timedelta(hours=max_age) or end > clock + timedelta(minutes=5):
             return 'PREUVE_EXPIREE', None

@@ -10,15 +10,31 @@ import csv
 from .framework import read_json,write_json
 
 
+def repository_status(repo):
+    """Use one definition in inventory coverage, scan gaps and N13."""
+    if not repo.get('exists'):
+        return 'ABSENT'
+    if (not repo.get('scanned_files') or any(repo.get(field) for field in (
+            'truncated', 'traversal_limited', 'oversized_files', 'unreadable_files', 'unselected_files'))):
+        return 'COLLECTE_PARTIELLE'
+    return 'COLLECTE_OK'
+
+
 def from_snapshot(snapshot):
     d=snapshot.get('summary',{}) if isinstance(snapshot,dict) else {}
     expected=int(d.get('inventory_repos') or 0)
     present=int(d.get('present_repos') or 0)
     truncated=int(d.get('repositories_scan_truncated') or 0)
+    repos = snapshot.get('repositories', [])
+    missing = sorted(row['repo'] for row in repos if repository_status(row) == 'ABSENT')
+    partial = sorted(row['repo'] for row in repos if repository_status(row) == 'COLLECTE_PARTIELLE')
     journeys=snapshot.get('journeys',[])
     valid=sum(row.get('status')=='EVIDENCE_COMPLETE' for row in journeys)
     return {'inventory':{'present':present,'declared':expected,'truncated':truncated,
+                          'missing_repositories':missing, 'partial_repositories':partial,
                           'complete':bool(expected and present==expected and not truncated
+                                          and len(repos)==expected and not missing and not partial
+                                          and not int(d.get('source_files_unselected',0))
                                           and not int(d.get('source_files_oversized',0))
                                           and not int(d.get('source_files_unreadable',0))
                                           and not int(d.get('source_repositories_empty',0))),

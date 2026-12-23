@@ -3,6 +3,7 @@ import csv
 from collections import Counter
 
 from .framework import write_json
+from .coverage import repository_status
 from .journeys import evaluate_journeys
 from .qualification import matrix
 
@@ -11,13 +12,23 @@ MODES = ('autonome', 'integre')
 
 def assess(snapshot, decisions, declarations, policy, *, collected, runtime_cases=()):
     cases = list(runtime_cases)
+    # Retain the expected scope independently of the rows that happen to pass.
+    expected = {row['boundary_key'] for row in decisions.get('relations', [])
+                if row.get('review_status') == 'APPROVED' and row.get('required') is True}
+    expected.update(row['boundary_key'] for row in snapshot.get('documentary_scope', {}).get('obligations', []))
+    revisions = {row['repo']: row.get('revision') for row in snapshot.get('reference_revisions', [])}
+    configured = policy.get('reference_revisions', {})
+    if isinstance(configured, dict):
+        revisions.update(configured)
+    for row in snapshot.get('reference_revisions', []):
+        if row.get('configuration_mismatch'):
+            revisions[row['repo']] = None
+    policy = dict(policy, reference_revisions=revisions)
     for repo in snapshot.get('repositories', []):
-        present = repo.get('exists')
-        incomplete = (repo.get('truncated') or repo.get('oversized_files') or
-                      repo.get('unreadable_files') or not repo.get('scanned_files'))
+        status = repository_status(repo)
+        verdict = {'ABSENT': 'BLOCKED', 'COLLECTE_PARTIELLE': 'PARTIAL', 'COLLECTE_OK': 'PASS'}[status]
         cases.append({'kind': 'depot', 'id': repo['repo'], 'mode': '',
-                      'verdict': 'BLOCKED' if not present else ('PARTIAL' if incomplete else 'PASS'),
-                      'status': 'ABSENT' if not present else ('COLLECTE_PARTIELLE' if incomplete else 'COLLECTE_OK'),
+                      'verdict': verdict, 'status': status,
                       'required': True, 'details': repo})
     if not isinstance(declarations, list):
         cases.append({'kind': 'configuration', 'id': 'journeys', 'mode': '', 'verdict': 'CONFIG_ERROR',
@@ -28,6 +39,9 @@ def assess(snapshot, decisions, declarations, policy, *, collected, runtime_case
                 row.get('mode', 'non_renseigne') not in ('non_renseigne', *MODES)):
             cases.append({'kind': 'configuration', 'id': f'journeys[{i}]', 'mode': '', 'verdict': 'CONFIG_ERROR',
                           'status': 'CONFIGURATION_PARCOURS_INVALIDE', 'required': True})
+    if len(declarations) > 120:
+        cases.append({'kind': 'configuration', 'id': 'journeys.limit', 'mode': '', 'verdict': 'CONFIG_ERROR',
+                      'status': 'LIMITE_PARCOURS_DEPASSEE', 'required': True})
     for mode in MODES:
         applicable = [dict(row, mode=mode) for row in declarations
                       if isinstance(row, dict) and row.get('enabled', True) is not False
@@ -39,6 +53,8 @@ def assess(snapshot, decisions, declarations, policy, *, collected, runtime_case
         view['journeys'] = journeys
         for journey in journeys:
             status = journey['status']
+            if not collected and status == 'EVIDENCE_COMPLETE':
+                status = 'COLLECTE_INDISPONIBLE'
             cases.append({'kind': 'parcours', 'id': journey['id'], 'mode': mode,
                           'verdict': ('PASS' if status == 'EVIDENCE_COMPLETE' else
                                       'CONFIG_ERROR' if status == 'CONFIG_INVALIDE' else
@@ -54,6 +70,7 @@ def assess(snapshot, decisions, declarations, policy, *, collected, runtime_case
                 verdict = 'BLOCKED'
             cases.append({'kind': 'frontiere', 'id': row['boundary_key'], 'mode': mode,
                           'source': row['source_repo'], 'target': row['target_repo'],
+                          'contract': row.get('contract', ''),
                           'verdict': verdict, 'status': status, 'required': row['required'] is True,
                           'details': row})
         represented = {row['boundary_key'] for row in rows if row['required'] is True}
@@ -61,12 +78,14 @@ def assess(snapshot, decisions, declarations, policy, *, collected, runtime_case
             if row['boundary_key'] not in represented:
                 cases.append({'kind': 'obligation-documentaire', 'id': row['boundary_key'], 'mode': mode,
                               'source': row['source'], 'target': row['target'],
+                              'contract': row.get('contract', ''),
                               'verdict': 'BLOCKED', 'status': 'DECISION_OBLIGATOIRE_MANQUANTE',
                               'required': True, 'details': row})
     counts = dict(Counter(row['verdict'] for row in cases))
     required = [row for row in cases if row['required']]
     return {'schema': 'koa.validation-integrale/v1', 'cases': cases, 'counts': counts,
             'required_total': len(required), 'required_pass': sum(r['verdict'] == 'PASS' for r in required),
+            'expected_boundary_ids': sorted(expected),
             'collection_available': collected,
             'documentary_aligned': snapshot.get('documentary_scope', {}).get('aligned', False),
             'global_certified': False}

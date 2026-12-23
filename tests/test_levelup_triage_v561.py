@@ -13,6 +13,7 @@ class LevelUpTriageTests(unittest.TestCase):
         (folder/'levels'/'N01').mkdir(parents=True)
         (folder/'levels'/'N14').mkdir(parents=True)
         meta = {'schema':'levelupdiag.campaign-summary.v2','run_id':folder.name,
+                'selection':'validation-integrale','target_repo_root':str(root.resolve()),
                 'verdict':'PARTIAL', 'levels':[{'id':'N01','name':'Collecte','verdict':'PARTIAL'},
                 {'id':'N14','name':'E2E','verdict':'SKIP'}],
                 'coverage':{'inventory':{'oversized_files':10,'unreadable_files':0,'present':55,'declared':55},
@@ -72,6 +73,35 @@ class LevelUpTriageTests(unittest.TestCase):
             self.assertTrue((out/'causes.csv').exists())
             self.assertTrue((out/'niveaux.csv').exists())
             self.assertIn('51/65', (out/'synthese.txt').read_text(encoding='utf-8'))
+
+    def test_passive_campaign_rejects_missing_or_foreign_identity(self):
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            path = self._campaign(base)
+            (base / 'Diagnostic-kOA-Digital-Ecosystem-CLI.py').write_text('# test', encoding='utf-8')
+            valid = json.loads(path.read_text(encoding='utf-8'))
+
+            def emit(args, cwd, receive, **kwargs):
+                receive('RUN_ROOT=' + str(path.parent))
+                receive('VERDICT=PARTIAL')
+                return 21
+
+            for field, value in (('selection', None), ('target_repo_root', None),
+                                 ('selection', 'validation-intermediaire'),
+                                 ('target_repo_root', str(base / 'other')), ('run_id', 'other-run')):
+                with self.subTest(field=field, value=value):
+                    data = dict(valid)
+                    if value is None:
+                        del data[field]
+                    else:
+                        data[field] = value
+                    path.write_text(json.dumps(data), encoding='utf-8')
+                    with patch.object(validation_hub, 'stream_process', side_effect=emit), \
+                            patch.object(validation_hub, 'interpret_report') as triage:
+                        result = validation_hub._passive_campaign(base, base)
+                    self.assertEqual(result['verdict'], 'ERROR')
+                    self.assertEqual(result['exit_code'], 21)
+                    triage.assert_not_called()
 
     def test_passive_campaign_does_not_launch_e2e(self):
         with TemporaryDirectory() as directory:

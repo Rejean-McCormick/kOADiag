@@ -1,5 +1,20 @@
 # Change log — current reading layer
 
+## Unreleased — inventory gaps and passive report identity
+
+- Name missing and partially scanned projects in inventory coverage. Report oversized and unreadable files separately with bounded relative examples.
+- Retain the declared contract for each remaining directed obligation and mode. Include open review counts and expected IDs in full campaign summaries.
+- Exercise valid partial reports alongside missing and mismatched identities. Keep existing identity checks and final review requirements.
+
+## Unreleased — campaign coverage corrections
+
+- Keep pending steps visible in plan, CLI, desktop and summary coverage. Reject incomplete or stale positive passive reports.
+- Check each mandatory boundary separately in both modes. Require matched revisions, ordered timestamps and terminal replies for strict API evidence. Preserve human review and the original registry.
+
+- Require a confirmed unittest success for the Konnaxion contract check.
+- Count all five expected service IDs in every profile. Distinguish missing registry entries, incomplete probes and HTTP failures. Keep the quick campaign's HTTP result visible.
+- Cover incomplete and duplicate observations with local regression tests. No change to owner authorization or release policy.
+
 ## A19.2 — documentation-only closure handoff (2026-12-03)
 
 - Freeze functional expansion at A19.2; A20 suspended. Consolidate the English AI/operator runbook and private Audit verification instructions.

@@ -30,6 +30,9 @@ Manual-only settings: `Observer au démarrage` off, observation interval `0`, pr
 - A16 owner packets and A17 signed responses are advanced, optional for ordinary observation and native test operation. If formal A18 readiness is requested, the existing exact context and owner trust requirements still apply. Do not enroll dozens of keys or generate mandates by default; do not replace signed-proof requirements with unauthenticated claims. See [signed returns](../en/OWNER_EVIDENCE.md) only when actually needed.
 - The local A19.2 review deferred EncyKlopedia → Daat and Daat → Kristal Framework; do not delete history or treat the deferral as a global C0 adoption. The current required scope is the Konnaxion ↔ Orgo pair through IK. Derive scope from the live review rather than hardcode two. EncyK V9 is not yet qualified and external Daat integration is deferred. Use the [E2E guide](../en/E2E_CAMPAIGNS.md) for isolation and explicit execution gates.
 
+For incomplete scans, use the [coverage fields and limits](../en/EVIDENCE.md#locating-incomplete-work).
+Check the copied file set separately. A scan cannot account for files omitted before collection.
+
 ## Private Audit handoff — acceptance recipe
 
 1. In Synchronisation → Réglages Audit… enable `Autoriser les transferts privés vers Audit` and select the installed Audit checkout. Keep automatic sync disabled. A11/A12 additional consents are unnecessary for the A18-only transfer. Do not enable unrelated projections.

@@ -193,9 +193,13 @@ def n01(cfg,report,ctx):
         _emit(report,'collection.scan.truncated','PARTIAL','inventory',
           f"Scan limité dans {summary['repositories_scan_truncated']} dépôt(s) : {summary.get('source_files_unselected',0)} fichiers éligibles non sélectionnés",
           recommendation='Consulter scan-gaps.json, puis ajuster précisément la portée avant d’augmenter le plafond.')
-    if summary.get('source_files_oversized') or summary.get('source_files_unreadable'):
+    if summary.get('source_files_oversized'):
+        _emit(report,'collection.files.oversized','PARTIAL','inventory',
+              f"{summary['source_files_oversized']} fichier(s) trop volumineux.",
+              recommendation='Identifier les fichiers concernés dans scan-gaps.json avant toute décision de portée.')
+    if summary.get('source_files_unreadable'):
         _emit(report,'collection.files.unreadable','PARTIAL','inventory',
-              f"Collecte incomplète : {summary.get('source_files_oversized',0)} fichiers trop volumineux, {summary.get('source_files_unreadable',0)} illisibles")
+              f"{summary['source_files_unreadable']} fichier(s) illisible(s).")
     if summary.get('source_repositories_empty'):
         _emit(report,'collection.empty_surfaces','WARN','inventory',
               f"{summary['source_repositories_empty']} dépôt(s) sans fichiers de code/configuration dans les surfaces analysées")

@@ -106,30 +106,39 @@ def summarize(ports_result: dict, links: list, health: list, mode: str, *, campa
     services = ports_result['services']
     essential = [row for row in services if row['id'] in ESSENTIALS]
     reachable = sum(bool(row.get('tcp')) for row in services)
-    reachable_essential = sum(bool(row.get('tcp')) for row in essential)
+    # Compare identifiers, not counts of rows. A missing service cannot
+    # shrink the denominator or be replaced by a second positive observation.
+    registered = Counter(row['id'] for row in essential)
+    reachable_ids = {row['id'] for row in essential if row.get('tcp') and registered[row['id']] == 1}
+    reachable_essential = len(reachable_ids)
+    missing = sorted(ESSENTIALS - reachable_ids)
+    observed = Counter(h['id'] for h in health if h['id'] in ESSENTIALS)
+    health_required = mode != 'rapide' or bool(health)
+    http_complete = (not missing and all(observed[sid] == 1 for sid in ESSENTIALS)
+                     and all(h['status'] == 'HTTP_OK' for h in health if h['id'] in ESSENTIALS))
     incorrect = [r for r in services if r['status'] in ('WRONG_SERVICE', 'SCAN_ERROR')]
     health_errors = [h for h in health if h['status'] in ('HTTP_NON_OK', 'ERREUR_HTTP')]
     link_err = sum(x['status'] == 'IDENTITE_INCORRECTE' for x in links)
     issues = len(incorrect) + len(health_errors) + link_err
     if issues:
         verdict = 'ECART'
-    elif reachable_essential < len(essential):
+    elif missing or (health_required and not http_complete):
         verdict = 'PARTIEL'
     else:
         verdict = 'CONDITIONNEL'
     if campaign is not None:
         if campaign.get('verdict') in ('FAIL', 'ERROR', 'BLOCKED', 'INFRA_ERROR', 'CONFIG_ERROR'):
             verdict = 'ECART'
-        elif campaign.get('verdict') in ('WARN', 'PARTIAL') and verdict == 'CONDITIONNEL':
+        elif campaign.get('verdict') != 'PASS' and verdict == 'CONDITIONNEL':
             verdict = 'PARTIEL'
+    elif mode != 'rapide' and verdict == 'CONDITIONNEL':
+        verdict = 'PARTIEL'
     domains = {
-        'services_essentiels': ('TCP_CONFIRME' if reachable_essential == len(essential) and all(
+        'services_essentiels': ('TCP_CONFIRME' if not missing and all(
             row.get('status') == 'IDENTITY_CONFIRMED' for row in essential) else
-            'TCP_ACCESSIBLE_IDENTITE_PARTIELLE' if reachable_essential == len(essential) and not incorrect else 'PARTIAL'),
-        'sante_http': ('NON_EXECUTEE' if mode == 'rapide' else
-                       ('ECART' if health_errors else 'PASS' if all(
-                           h['status'] == 'HTTP_OK' for h in health if h['id'] in ESSENTIALS
-                       ) and len([h for h in health if h['id'] in ESSENTIALS]) == len(essential) else 'PARTIAL')),
+            'TCP_ACCESSIBLE_IDENTITE_PARTIELLE' if not missing and not incorrect else 'PARTIAL'),
+        'sante_http': ('NON_EXECUTEE' if not health_required else
+                       'ECART' if health_errors else 'PASS' if http_complete else 'PARTIAL'),
         'connexions': ('PARTIAL' if not all(x['status'] == 'EXTREMITES_ACCESSIBLES'
                          for x in links if x['source'] != x['target']) else 'TCP_SEULEMENT'),
         'preuves_levelup': 'NON_EXECUTEES' if campaign is None else campaign.get('verdict','INCONNU'),
@@ -139,7 +148,11 @@ def summarize(ports_result: dict, links: list, health: list, mode: str, *, campa
         'domaines': domains,
         'mode': mode, 'verdict': verdict, 'port_count': len(services),
         'services_accessibles': reachable, 'services_essentiels_accessibles': reachable_essential,
-        'services_essentiels_total': len(essential),
+        'services_essentiels_total': len(ESSENTIALS),
+        'services_essentiels_absents_registre': sorted(ESSENTIALS - registered.keys()),
+        'services_essentiels_indisponibles': missing,
+        'sondes_essentielles_incompletes': sorted(sid for sid in ESSENTIALS
+                                                if observed[sid] != 1) if health_required else [],
         'services_non_demarras': sum(not r.get('tcp') for r in services),
         'anomalies_identite': len(incorrect), 'erreurs_sante': len(health_errors),
         'liaisons_declarees': len(links),
@@ -205,6 +218,47 @@ def _developer_evidence(run_root, runs_dir, expected_levels, campaign):
     return evidence
 
 
+def _verify_passive_success(data, path, root, tool, started):
+    """A positive summary must match this invocation and its original levels."""
+    runs = Path(load_config(tool, root)['_control']) / 'runs'
+    if (path.parent.resolve().parent != runs.resolve()
+            or path.parent.is_symlink()
+            or not re.fullmatch(r'[A-Za-z0-9_-]{1,90}', data['run_id'])):
+        raise ValueError("Unexpected passive report directory")
+    first = datetime.fromisoformat(data['started_at'].replace("Z", "+00:00"))
+    last = datetime.fromisoformat(data['ended_at'].replace("Z", "+00:00"))
+    if not started <= first <= last <= datetime.now(timezone.utc):
+        raise ValueError("Stale passive report")
+    planned = resolve_campaign(load_manifest(tool), data['selection'])
+    ids = [step['id'] for step in planned]
+    required = {step['id'] for step in planned if step.get('required')}
+    if (not ids or ids != data['expected_levels'] or ids != [row['id'] for row in data['levels']]
+            or set(data['required_levels']) != required):
+        raise ValueError("Unexpected passive coverage")
+    for row in data['levels']:
+        key = row['id']
+        if (not re.fullmatch(r'N[0-9]+', key) or row['result'] != f'levels/{key}/result.json'
+                or row['verdict'] not in (('PASS',) if key in required else ('PASS', 'SKIP'))):
+            raise ValueError("Unexpected level status")
+        result = path.parent / row['result']
+        if result.resolve() != path.parent.resolve() / row['result']:
+            raise ValueError("Unexpected level link")
+        with result.open('rb') as stream:
+            raw = stream.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise ValueError("Level report exceeds limit")
+        level = json.loads(raw.decode("utf-8-sig"))
+        if (level.get("schema") != "levelupdiag.report.v2" or level.get("run_id") != data["run_id"]
+                or level.get("level_id") != key or level.get("verdict") != row["verdict"]):
+            raise ValueError("Mismatched level report")
+    if data["selection"] == "validation-integrale":
+        details = data["validation_integrale"]
+        if (type(details['required_total']) is not int or details['required_total'] <= 0
+                or details['required_total'] != details['required_pass']
+                or data['cloture']['status'] != 'PRET_POUR_REVUE_FINALE'):
+            raise ValueError("Unresolved mandatory evidence")
+
+
 def _passive_campaign(root: Path, tool: Path, *, progress=None, python=None, timeout=1800, selection='validation-integrale',
                       evidence_context=None) -> dict:
     # No runtime-local, network, remote, start-test-stack or --audit flags.
@@ -212,6 +266,7 @@ def _passive_campaign(root: Path, tool: Path, *, progress=None, python=None, tim
     command = [str(executable), '-X', 'utf8', '-u', str(tool/'Diagnostic-kOA-Digital-Ecosystem-CLI.py'),
                'run', selection, '--root', str(root)]
     last_run_root = None
+    started = datetime.now(timezone.utc).replace(microsecond=0)
 
     def outcome(data):
         if evidence_context is not None:
@@ -239,6 +294,16 @@ def _passive_campaign(root: Path, tool: Path, *, progress=None, python=None, tim
                     report_path.is_file() and not report_path.is_symlink() and
                     report_path.stat().st_size <= MAX_BYTES):
                 data = json.loads(report_path.read_text(encoding='utf-8'))
+                if (not isinstance(data, dict) or data.get('schema') != 'levelupdiag.campaign-summary.v2'
+                        or data.get('run_id') != report_path.parent.name
+                        or data.get('selection') != selection
+                        or data.get('target_repo_root') != str(Path(root).resolve())
+                        or data.get('verdict') not in VERDICTS
+                        or (data.get('verdict') == 'PASS' and exit_code != 0)):
+                    return outcome({'verdict': 'ERROR', 'exit_code': exit_code,
+                                    'detail': 'Résumé passif incohérent avec la campagne demandée.'})
+                if data['verdict'] == 'PASS':
+                    _verify_passive_success(data, report_path, root, tool, started)
                 triage = None
                 try:
                     triage = interpret_report(report_path, trusted_reports_root=(trusted if evidence_context else tool/'reports'))
@@ -258,7 +323,7 @@ def _passive_campaign(root: Path, tool: Path, *, progress=None, python=None, tim
     except subprocess.TimeoutExpired:
         return outcome({'verdict': 'PARTIAL' if evidence_context else 'ERROR',
                         'timed_out': True, 'detail': 'Délai maximal LevelUpDiag dépassé'})
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
+    except (OSError, json.JSONDecodeError, ValueError, KeyError, TypeError, AttributeError) as exc:
         return outcome({'verdict': 'ERROR', 'detail': 'Échec LevelUpDiag : '+type(exc).__name__})
 
 

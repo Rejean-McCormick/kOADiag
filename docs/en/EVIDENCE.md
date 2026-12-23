@@ -36,3 +36,60 @@ Private root-scoped archives have integrity manifests; the latest archive is dat
 A17 supports authenticated signed owner statements with separate explicit local review. Only the statement provenance and checked bytes/revision are verified; execution and compatibility are not independently proven. See [signed owner evidence](OWNER_EVIDENCE.md).
 
 A18 requires exact directed flow context binding for native claims from the owner and both endpoints. READY_FOR_E2E is not independently verified execution; [readiness gate](QUALIFICATION_READINESS.md).
+
+## Checking a new passive campaign against its obligations
+
+Run the existing `run validation-integrale` command on an authorized local
+tree. Read the original run folder printed by that command. Check the local
+review and documentary scope before interpreting `validation-integrale.json`
+and `cloture.json`. Each expected directed boundary needs exactly one row for
+each of `autonome` and `integre`. A different boundary, duplicate or missing
+row leaves work outstanding. Both modes must be corroborated for
+`required_scope_complete`. A complete review candidate still needs human
+judgement. Global certification remains false.
+
+Strict API evidence requires an independently sourced terminal reply even
+when a journey declaration disables responses. HTTP 202 or “accepted” alone
+cannot verify processing. A genuine one-way event retains event semantics.
+Use approved references for both repositories, the original dated source
+and destination exports, a common correlation and mode, the attempt identity
+and verified digests. Each observed revision pair must match the references.
+A conflict between checkout and configured revision remains unresolved.
+The ordered send, receive and reply times must meet the configured age limit
+(default 168 hours). An old PASS, a kit marker or an HTTP health probe cannot
+replace these observations.
+
+For a positive passive verdict, the validation hub checks the current run
+folder, declared root, profile, times, selected and required levels, original
+level IDs and verdicts. Full validation additionally checks mandatory counts
+and closure status. Missing summaries, unexpected statuses and timed-out
+runs never establish success. Preserve historical reports separately.
+
+## Locating incomplete work
+
+Read `summary.json` for the same run and target. Under `coverage.inventory`,
+`missing_repositories` lists absent roots and `partial_repositories` identifies
+present roots with an incomplete traversal, no scanned files or skipped
+eligible files. A file omitted when preparing a copy is invisible to this
+scanner. Compare the copy inventory separately before drawing a conclusion.
+
+N01 reports `collection.files.oversized` separately from
+`collection.files.unreadable`. The first indicates the size policy applied
+before reading. The second indicates a failed read or file status check.
+`scan-gaps.json` retains up to twelve relative examples per project in
+`repos[].file_gap_examples`, including ordinary data files. `TAILLE` includes
+`bytes` and `limit_bytes`. `LECTURE` carries no exception text. The counts
+include examples omitted for length, unusual characters or the sample limit.
+Treat relative names as private. Review any size or scope exception with the
+owner and keep the original evidence.
+
+For full campaigns, `summary.json` also reports `cloture.expected_boundary_ids`,
+`remaining_counts` and `human_review_pending_count`. Read `cloture.json`
+for individual blockers. Each remaining repository row includes
+`collection_gaps.examples` and `omitted_examples` for size and read failures.
+Unselected files have their own count. For remaining boundary rows, compare
+the directed source, target, declared contract and mode. An identity mismatch
+can leave an obligation without a result row. The register remains the
+authority for its intended scope. Each mode still needs independent evidence.
+Older reports may lack these fields. Missing fields do not establish complete
+coverage.

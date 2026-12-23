@@ -15,7 +15,7 @@ import traceback
 import uuid
 from .framework import (Report,read_json,write_json,now,load_config,load_manifest,
                        resolve_campaign,campaign_verdict,VERDICTS)
-from .coverage import from_snapshot,priorities,get_previous,delta,export_relations_matrix
+from .coverage import from_snapshot,priorities,get_previous,delta,export_relations_matrix,repository_status
 from .audit_export import publish_private_bundle
 from .boundary_review import write_review_register
 from .boundary_registry import metrics as registry_metrics, export_csv as registry_csv
@@ -255,9 +255,11 @@ def campaign(tool,selection='complet',root_override=None,config_override=None,*,
             writer.writeheader()
             for repo in snapshot.get('repositories',[]):
                 writer.writerow({k:repo.get(k,'') for k in writer.fieldnames})
-        # Paths are directory names relative to each repo, not code snippets.
+        # Only repository-relative names, counts and sizes. No file contents.
         gaps=[{'repo':repo.get('repo'), 'truncated':repo.get('truncated',False),
                'traversal_limited':repo.get('traversal_limited',False),
+               'file_gap_examples':repo.get('file_gap_examples',[])[:12],
+               'status':repository_status(repo),
                'boundary_scan_gaps':repo.get('boundary_scan_gaps',[]),
                'boundary_scan_gap_count':repo.get('boundary_scan_gap_count',0),
                'unreadable_files':repo.get('unreadable_files',0),
@@ -266,8 +268,7 @@ def campaign(tool,selection='complet',root_override=None,config_override=None,*,
                'top_unselected_directories':repo.get('unselected_by_root',[]),
                'top_oversized_directories':repo.get('oversized_by_root',[])}
               for repo in snapshot.get('repositories',[])
-              if any(repo.get(key,0) for key in ('unselected_files','oversized_files',
-                                                  'unreadable_files','boundary_scan_gap_count'))]
+              if repository_status(repo) != 'COLLECTE_OK' or repo.get('boundary_scan_gap_count')]
         write_json(run_root/'scan-gaps.json',{'schema':'koa.scan-gaps/v1','repos':gaps})
         if registry_data:registry_csv(registry_data,run_root/'exports'/'registre-frontieres.csv')
         write_review_register(snapshot,run_root/'exports'/'frontieres-a-qualifier.csv')
@@ -299,7 +300,10 @@ def campaign(tool,selection='complet',root_override=None,config_override=None,*,
         closure_report = assess(summary, validation, alignment)
         write_report(run_root, closure_report)
         summary['cloture'] = {'status': closure_report['status'], 'report': 'cloture.json',
-                              'mandatory_boundaries_by_mode': closure_report['mandatory_boundaries_by_mode']}
+                              'mandatory_boundaries_by_mode': closure_report['mandatory_boundaries_by_mode'],
+                              'expected_boundary_ids': closure_report['expected_boundary_ids'],
+                              'remaining_counts': closure_report['remaining_counts'],
+                              'human_review_pending_count': len(closure_report['human_review_pending'])}
         notify('CLOTURE='+str(run_root/'cloture.json'))
     write_json(run_root/'summary.json',summary)
     txt=['Diagnostic du kOA Digital Ecosystem - '+selection,'Run: '+uid,'Verdict: '+verdict,
