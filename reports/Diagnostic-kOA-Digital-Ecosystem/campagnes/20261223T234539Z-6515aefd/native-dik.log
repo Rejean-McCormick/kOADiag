@@ -1,0 +1,110 @@
+.................s.............................................. [ 12%]
+.................................F..F................................... [ 25%]
+........................................................................ [ 39%]
+...........................F........................ [ 49%]
+....................................................... [ 59%]
+........................................................................ [ 73%]
+........................................................................ [ 86%]
+......s...............................................................   [100%]
+================================== FAILURES ===================================
+______________________ Tests.test_duplicate_yaml_refused ______________________
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+>           import yaml
+E           ModuleNotFoundError: No module named 'yaml'
+
+src\dik\cygnet_bridge.py:103: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_cygnet_bridge.Tests testMethod=test_duplicate_yaml_refused>
+
+    def test_duplicate_yaml_refused(self):
+        repo,_=self.git_fixture('00000001-n:\n  ili: i1\n  wikidata: Q5\n  wikidata: Q6\n')
+>       with self.assertRaises(ValueError): b.oewn_links(repo)
+                                            ^^^^^^^^^^^^^^^^^^
+
+tests\test_cygnet_bridge.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+            import yaml
+        except ImportError as exc:
+>           raise RuntimeError('PyYAML required for OEWN YAML (install explicitly)') from exc
+E           RuntimeError: PyYAML required for OEWN YAML (install explicitly)
+
+src\dik\cygnet_bridge.py:105: RuntimeError
+_______________________ Tests.test_pinned_git_and_cili ________________________
+
+repo = WindowsPath('C:/Users/rejea/AppData/Local/Temp/tmpsr6hzddp/repo')
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+>           import yaml
+E           ModuleNotFoundError: No module named 'yaml'
+
+src\dik\cygnet_bridge.py:103: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+self = <test_cygnet_bridge.Tests testMethod=test_pinned_git_and_cili>
+
+    def test_pinned_git_and_cili(self):
+        repo,path=self.git_fixture('00000001-n:\n  ili: i1\n  wikidata: Q5\n00000002-n:\n  ili: in\n  wikidata: Q8\n')
+        path.write_text('uncommitted change')
+>       data=b.oewn_links(repo);self.assertEqual(len(data['links']),1);self.assertEqual(data['issues'],{'NO_VALID_ILI':1})
+             ^^^^^^^^^^^^^^^^^^
+
+tests\test_cygnet_bridge.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/rejea/AppData/Local/Temp/tmpsr6hzddp/repo')
+
+    def oewn_links(repo):
+        """Read exact Git commit blobs, not uncommitted files nor upstream scripts."""
+        try:
+            import yaml
+        except ImportError as exc:
+>           raise RuntimeError('PyYAML required for OEWN YAML (install explicitly)') from exc
+E           RuntimeError: PyYAML required for OEWN YAML (install explicitly)
+
+src\dik\cygnet_bridge.py:105: RuntimeError
+__________________________ R1.test_pinned_exceptions __________________________
+
+self = <test_local_federation_r1.R1 testMethod=test_pinned_exceptions>
+
+    def test_pinned_exceptions(self):
+        repo=self.root/'repo';repo.mkdir();subprocess.run(['git','init','-q',str(repo)],check=True)
+        (repo/'.gitattributes').write_bytes(b'*.yaml text eol=lf\n')
+        name='src/yaml/noun.test.yaml'; f=repo/name;f.parent.mkdir(parents=True);f.write_bytes(b'00000001-n:\r\n  wikidata: [Q5, Q6]\r\n  ili: i1\r\n00000002-n:\r\n  wikidata: Q7\r\n  ili: null\r\n')
+        b.git(repo,'add','.');b.git(repo,'-c','user.name=T','-c','user.email=t@x.test','commit','-qm','fixture');commit=b.git(repo,'rev-parse','HEAD').decode().strip()
+        blob=b.git(repo,'show',commit+':'+name)
+        self.assertNotEqual(f.read_bytes(),blob)  # CRLF worktree vs normalized Git blob
+        ref={'oewn_commit':commit,'source_files':{name:hashlib.sha256(blob).hexdigest()},'parse_issues':{'INVALID_OR_UNSUPPORTED_WIKIDATA_FIELD':1,'NO_VALID_ILI':1}}
+>       out=r.exceptions(repo,ref);self.assertEqual(len(out['rows']),2);self.assertEqual(len(out['additional_explicit_candidates']),2);self.assertFalse(out['additional_explicit_candidates'][0]['publication_authorized'])
+            ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_local_federation_r1.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+repo = WindowsPath('C:/Users/rejea/AppData/Local/Temp/tmpmxu4zrr0/repo')
+reference = {'oewn_commit': 'bedbc7bf1bed6a149eca753d520625ca84a65e68', 'source_files': {'src/yaml/noun.test.yaml': 'c65e348c9cfb3...65ecb3ddb5bc0a20de043eb1effa10d3bb1'}, 'parse_issues': {'INVALID_OR_UNSUPPORTED_WIKIDATA_FIELD': 1, 'NO_VALID_ILI': 1}}
+
+    def exceptions(repo,reference):
+>       import yaml
+E       ModuleNotFoundError: No module named 'yaml'
+
+src\dik\local_federation_r1.py:113: ModuleNotFoundError
+---------------------------- Captured stderr call -----------------------------
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/yaml/noun.test.yaml', CRLF will be replaced by LF the next time Git touches it
+=========================== short test summary info ===========================
+FAILED tests/test_cygnet_bridge.py::Tests::test_duplicate_yaml_refused - Runt...
+FAILED tests/test_cygnet_bridge.py::Tests::test_pinned_git_and_cili - Runtime...
+FAILED tests/test_local_federation_r1.py::R1::test_pinned_exceptions - Module...
+3 failed, 524 passed, 2 skipped, 45 subtests passed in 90.49s (0:01:30)

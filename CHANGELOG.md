@@ -1,5 +1,10 @@
 # Change log — current reading layer
 
+## Unreleased — active inventory lifecycle
+
+- Exclude explicitly retired catalogue rows from active cross-repository obligations while keeping historical references and missing active repositories visible.
+- Add regression coverage for retired, missing active and legacy rows. Keep passive evidence and qualification requirements unchanged.
+
 ## Unreleased — inventory gaps and passive report identity
 
 - Name missing and partially scanned projects in inventory coverage. Report oversized and unreadable files separately with bounded relative examples.

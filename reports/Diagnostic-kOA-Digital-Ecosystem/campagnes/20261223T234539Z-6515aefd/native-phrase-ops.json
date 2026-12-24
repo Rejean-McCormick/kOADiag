@@ -1,0 +1,30 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-phrase-ops",
+  "owner": "Phrase Ops",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-23T23:46:17.533470+00:00",
+  "ended_at_utc": "2026-12-23T23:46:18.234930+00:00",
+  "cwd": "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 5,
+      "passed": 5
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261223T234539Z-6515aefd\\native-phrase-ops.log"
+}

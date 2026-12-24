@@ -65,6 +65,17 @@ level IDs and verdicts. Full validation additionally checks mandatory counts
 and closure status. Missing summaries, unexpected statuses and timed-out
 runs never establish success. Preserve historical reports separately.
 
+## Active inventory and retired history
+
+The cross-repository inventory excludes rows whose current C0 lifecycle is
+explicitly `retired`. The dated reference and the row itself remain historical
+evidence. Missing directories, unknown lifecycle values and legacy rows without
+a lifecycle still require review as before. The selection does not reconcile
+N00's dated Audit snapshot with the current catalogue and does not waive
+collection limits, owner reviews or either execution mode of a mandatory boundary.
+Recalculate the obligation denominator from the selected current registry;
+never amend a previous campaign's counts.
+
 ## Locating incomplete work
 
 Read `summary.json` for the same run and target. Under `coverage.inventory`,

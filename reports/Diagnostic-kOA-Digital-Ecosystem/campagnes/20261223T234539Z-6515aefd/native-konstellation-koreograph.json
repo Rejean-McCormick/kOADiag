@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-konstellation-koreograph",
+  "owner": "Konstellation",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-23T23:46:36.810559+00:00",
+  "ended_at_utc": "2026-12-23T23:46:38.564452+00:00",
+  "cwd": "C:\\mycode\\Konstellation\\Konstellation",
+  "python_executable": null,
+  "node_executable": "C:\\Program Files\\Volta\\node.EXE",
+  "arguments": [
+    "--test",
+    "--test-reporter=tap",
+    "tests/koreograph.test.mjs"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite Node locale; les tests ignorés restent explicites.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261223T234539Z-6515aefd\\native-konstellation-koreograph.log"
+}

@@ -156,6 +156,10 @@ def inventory(repo_entries, root):
     for entry in repo_entries:
         if not isinstance(entry, dict) or not entry.get('github_repo'):
             continue
+        # The current C0 inventory may retain a retired row as history.
+        # Never infer retirement from an absent local directory.
+        if entry.get('lifecycle') == 'retired':
+            continue
         slug = entry['github_repo'].split('/')[-1]
         rel = relative_repo_path(entry.get('local_root', ''))
         out[slug.casefold()] = {'name': slug, 'github_repo': entry['github_repo'],

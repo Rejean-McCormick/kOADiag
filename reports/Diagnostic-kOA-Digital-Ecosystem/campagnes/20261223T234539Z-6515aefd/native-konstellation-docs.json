@@ -1,0 +1,26 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-konstellation-docs",
+  "owner": "Konstellation",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-23T23:46:40.869986+00:00",
+  "ended_at_utc": "2026-12-23T23:46:41.577784+00:00",
+  "cwd": "C:\\mycode\\Konstellation\\Konstellation",
+  "python_executable": null,
+  "node_executable": "C:\\Program Files\\Volta\\node.EXE",
+  "arguments": [
+    "scripts/check-docs.mjs"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Contrôle propriétaire local.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "problems": 0,
+      "markdownFiles": 138,
+      "checkedLocalLinks": 308
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261223T234539Z-6515aefd\\native-konstellation-docs.log"
+}
