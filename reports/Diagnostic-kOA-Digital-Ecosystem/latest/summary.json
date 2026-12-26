@@ -4,11 +4,11 @@
   "standard_version": "1.0.0",
   "suite": "Diagnostic du kOA Digital Ecosystem",
   "suite_version": "6.0.3",
-  "run_id": "20261212T155926Z-1f058996",
+  "run_id": "20261224T125019Z-a56233ce",
   "selection": "validation-integrale",
   "target_repo_root": "C:\\mycode",
-  "started_at": "2026-12-12T15:59:26+00:00",
-  "ended_at": "2026-12-12T16:00:16+00:00",
+  "started_at": "2026-12-24T12:50:19+00:00",
+  "ended_at": "2026-12-24T12:51:36+00:00",
   "verdict": "PARTIAL",
   "counts": {
     "PASS": 0,
@@ -23,29 +23,37 @@
   },
   "coverage": {
     "inventory": {
-      "present": 55,
-      "declared": 55,
+      "present": 54,
+      "declared": 54,
       "truncated": 0,
+      "missing_repositories": [],
+      "partial_repositories": [
+        "Ekole-Quebec",
+        "EncyKlopedia",
+        "Iconik",
+        "Kristal-Manager",
+        "diK"
+      ],
       "complete": false,
-      "eligible_files": 20782,
-      "scanned_files": 20759,
+      "eligible_files": 23453,
+      "scanned_files": 23430,
       "unselected_files": 0,
       "oversized_files": 23,
       "unreadable_files": 0,
       "empty_repo_surfaces": 0,
       "scan_scope": "code/configuration (hors dossiers exclus)"
     },
-    "relations": 69,
+    "relations": 84,
     "api": {
-      "static_calls": 5,
+      "static_calls": 6,
       "routes_matched": 0,
-      "routes_inbound": 520,
+      "routes_inbound": 598,
       "declared": 0,
       "declared_matched": 0,
       "live_checks_ok": 0
     },
     "traces": {
-      "correlated_pairs": 4,
+      "correlated_pairs": 0,
       "ik_receipts": 0
     },
     "journeys": {
@@ -58,9 +66,9 @@
       "explanation": "La validation A à Z exige un référentiel exhaustif de parcours et des preuves indépendantes de chaque frontière; les exports restent des observations, pas une preuve universelle."
     },
     "boundary_registry": {
-      "registered": 70,
-      "observed": 69,
-      "new_or_unreviewed": 28,
+      "registered": 85,
+      "observed": 84,
+      "new_or_unreviewed": 43,
       "approved": 9,
       "required": 2,
       "optional": 7,
@@ -72,7 +80,7 @@
       "global_e2e_certified": false
     },
     "boundary_evidence": {
-      "registered": 70,
+      "registered": 85,
       "required": 2,
       "required_in_journey": 2,
       "required_without_journey": 0,
@@ -85,8 +93,8 @@
       "required_integrated_proven": 0,
       "documentary_aligned": false,
       "required_scope_complete": false,
-      "review_pending": 55,
-      "attested_not_e2e": 2,
+      "review_pending": 70,
+      "attested_not_e2e": 0,
       "global_certified": false
     },
     "inventory_alignment": {
@@ -101,7 +109,7 @@
   },
   "comparison": {
     "available": true,
-    "previous_run_id": "20261212T150833Z-f7164ec1",
+    "previous_run_id": "20261212T155926Z-1f058996",
     "report": "delta.json"
   },
   "expected_levels": [
@@ -232,11 +240,11 @@
   "validation_integrale": {
     "counts": {
       "SKIP": 66,
-      "PASS": 50,
-      "PARTIAL": 83
+      "PASS": 49,
+      "PARTIAL": 113
     },
-    "required_total": 61,
-    "required_pass": 50,
+    "required_total": 60,
+    "required_pass": 49,
     "global_certified": false,
     "report": "validation-integrale.json"
   },
@@ -245,13 +253,23 @@
     "report": "cloture.json",
     "mandatory_boundaries_by_mode": {
       "autonome": {
-        "pass": 0,
-        "total": 2
+        "total": 2,
+        "pass": 0
       },
       "integre": {
-        "pass": 0,
-        "total": 2
+        "total": 2,
+        "pass": 0
       }
-    }
+    },
+    "expected_boundary_ids": [
+      "5ccf0084e563d648f67b",
+      "b269e34addc74b408fac"
+    ],
+    "remaining_counts": {
+      "depot": 5,
+      "parcours": 2,
+      "frontiere": 4
+    },
+    "human_review_pending_count": 44
   }
 }

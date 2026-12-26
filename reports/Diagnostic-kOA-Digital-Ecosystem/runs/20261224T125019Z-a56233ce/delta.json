@@ -1,0 +1,146 @@
+{
+  "comparison_available": true,
+  "previous_run_id": "20261212T155926Z-1f058996",
+  "previous_verdict": "PARTIAL",
+  "metrics": {
+    "inventory.present": {
+      "before": 55,
+      "after": 54,
+      "delta": -1
+    },
+    "inventory.truncated": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "api.static_calls": {
+      "before": 5,
+      "after": 6,
+      "delta": 1
+    },
+    "api.routes_matched": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "traces.correlated_pairs": {
+      "before": 4,
+      "after": 0,
+      "delta": -4
+    },
+    "journeys.evidence_complete": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    }
+  },
+  "relations_added": [
+    {
+      "source": "Ekole",
+      "target": "Orgo",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Interaction-Kernel",
+      "target": "Konnaxion",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Koali-Scenario-Mosaic",
+      "target": "Konnaxion",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Koali-Spaces",
+      "target": "Mediatheque",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Konnaxion-Capsule-Manager",
+      "target": "Kristal-Manager",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Konnaxion-Capsule-Manager",
+      "target": "KristalDiag",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Konnaxion-Capsule-Manager",
+      "target": "Kristalizer",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Konstellation",
+      "target": "Kristal-Manager",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Konstellation-Light",
+      "target": "Kristal-Manager",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Konstellation-Light",
+      "target": "Kristalizer",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Orgo",
+      "target": "Kristal-Manager",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "Orgo",
+      "target": "KristalDiag",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "SenTient",
+      "target": "diK",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "SenTient",
+      "target": "Kristalizer",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    },
+    {
+      "source": "SenTient",
+      "target": "SemantiK-Architect",
+      "contract": "",
+      "qualification": "INDICES_STATIQUES"
+    }
+  ],
+  "relations_not_observed": [],
+  "relations_changed": [
+    {
+      "source": "Orgo",
+      "target": "Konnaxion",
+      "contract": "accountability.impact.publish/1.0.0",
+      "before": "ECHANGE_CORRELE",
+      "after": "CONTRAT_OU_ROUTE"
+    },
+    {
+      "source": "Konnaxion",
+      "target": "Orgo",
+      "contract": "governance.decision.execute/1.0.0",
+      "before": "ECHANGE_CORRELE",
+      "after": "CONTRAT_OU_ROUTE"
+    }
+  ]
+}

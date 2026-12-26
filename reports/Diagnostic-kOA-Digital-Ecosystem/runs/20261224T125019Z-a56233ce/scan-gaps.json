@@ -1,0 +1,231 @@
+{
+  "schema": "koa.scan-gaps/v1",
+  "repos": [
+    {
+      "repo": "diK",
+      "truncated": false,
+      "traversal_limited": false,
+      "file_gap_examples": [
+        {
+          "path": "reports/federation-r1/20261201_234055_174dfbbd/report.json",
+          "reason": "TAILLE",
+          "bytes": 1044771,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/federation-r2/20261202_002511_69bf81e3/generation.json",
+          "reason": "TAILLE",
+          "bytes": 14250962,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/federation-r3/20261202_011917_ac97a685/report.json",
+          "reason": "TAILLE",
+          "bytes": 1736036,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T125157Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T134048Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T143236Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T153255Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T154746Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T155605Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T163339Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T170410Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "reports/resources/DISCOVERY_20261123T183143Z/resource-registry.json",
+          "reason": "TAILLE",
+          "bytes": 2890729,
+          "limit_bytes": 1000000
+        }
+      ],
+      "status": "COLLECTE_PARTIELLE",
+      "boundary_scan_gaps": [],
+      "boundary_scan_gap_count": 0,
+      "unreadable_files": 0,
+      "unselected_files": 0,
+      "oversized_files": 14,
+      "top_unselected_directories": [],
+      "top_oversized_directories": [
+        {
+          "directory": "reports",
+          "files": 14
+        }
+      ]
+    },
+    {
+      "repo": "Ekole-Quebec",
+      "truncated": false,
+      "traversal_limited": false,
+      "file_gap_examples": [
+        {
+          "path": "personnages/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 1550051,
+          "limit_bytes": 1000000
+        }
+      ],
+      "status": "COLLECTE_PARTIELLE",
+      "boundary_scan_gaps": [],
+      "boundary_scan_gap_count": 0,
+      "unreadable_files": 0,
+      "unselected_files": 0,
+      "oversized_files": 1,
+      "top_unselected_directories": [],
+      "top_oversized_directories": [
+        {
+          "directory": "personnages",
+          "files": 1
+        }
+      ]
+    },
+    {
+      "repo": "EncyKlopedia",
+      "truncated": false,
+      "traversal_limited": false,
+      "file_gap_examples": [
+        {
+          "path": "references/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 2665806,
+          "limit_bytes": 1000000
+        }
+      ],
+      "status": "COLLECTE_PARTIELLE",
+      "boundary_scan_gaps": [],
+      "boundary_scan_gap_count": 0,
+      "unreadable_files": 0,
+      "unselected_files": 0,
+      "oversized_files": 1,
+      "top_unselected_directories": [],
+      "top_oversized_directories": [
+        {
+          "directory": "references",
+          "files": 1
+        }
+      ]
+    },
+    {
+      "repo": "Iconik",
+      "truncated": false,
+      "traversal_limited": false,
+      "file_gap_examples": [
+        {
+          "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-214907-954361/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 1417743,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-225128-537374/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 1537527,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-230735-111414/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 1544922,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-230940-007515/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 1547494,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-231025-074512/catalogue.json",
+          "reason": "TAILLE",
+          "bytes": 1549621,
+          "limit_bytes": 1000000
+        }
+      ],
+      "status": "COLLECTE_PARTIELLE",
+      "boundary_scan_gaps": [],
+      "boundary_scan_gap_count": 0,
+      "unreadable_files": 0,
+      "unselected_files": 0,
+      "oversized_files": 5,
+      "top_unselected_directories": [],
+      "top_oversized_directories": [
+        {
+          "directory": "compat",
+          "files": 5
+        }
+      ]
+    },
+    {
+      "repo": "Kristal-Manager",
+      "truncated": false,
+      "traversal_limited": false,
+      "file_gap_examples": [
+        {
+          "path": "koa_upgrade_runs/runs/run-20261120T012750607983Z/staging/Kristal-kOA-Ecosystem/knowledge-base/corpus/koa-ecosystem.kristal-state.json",
+          "reason": "TAILLE",
+          "bytes": 6742543,
+          "limit_bytes": 1000000
+        },
+        {
+          "path": "koa_upgrade_runs/runs/run-20261120T012750607983Z/staging/Kristal-kOA-Ecosystem/knowledge-base/sources/relations.json",
+          "reason": "TAILLE",
+          "bytes": 1021779,
+          "limit_bytes": 1000000
+        }
+      ],
+      "status": "COLLECTE_PARTIELLE",
+      "boundary_scan_gaps": [],
+      "boundary_scan_gap_count": 0,
+      "unreadable_files": 0,
+      "unselected_files": 0,
+      "oversized_files": 2,
+      "top_unselected_directories": [],
+      "top_oversized_directories": [
+        {
+          "directory": "koa_upgrade_runs",
+          "files": 2
+        }
+      ]
+    }
+  ]
+}

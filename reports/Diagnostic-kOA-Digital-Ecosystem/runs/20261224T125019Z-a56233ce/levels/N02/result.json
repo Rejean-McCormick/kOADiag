@@ -1,0 +1,74 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20261224T125019Z-a56233ce",
+  "level_id": "N02",
+  "level_name": "Topologie et propriété des liaisons",
+  "purpose": "Relier les producteurs et consommateurs aux dépôts effectivement présents",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2026-12-24T12:51:34+00:00",
+  "ended_at": "2026-12-24T12:51:35+00:00",
+  "verdict": "PARTIAL",
+  "required": true,
+  "findings": [
+    {
+      "id": "topology.map.readable",
+      "verdict": "PASS",
+      "category": "topology",
+      "message": "84 liaisons inventoriées"
+    },
+    {
+      "id": "topology.registry.pending",
+      "verdict": "PARTIAL",
+      "category": "governance",
+      "message": "Registre : 43 frontières non revues et 26 reportées",
+      "evidence": {
+        "required_confirmed": 2,
+        "approved_optional": 7
+      },
+      "recommendation": "Qualifier les frontières dans l’onglet Registre des frontières avant de certifier un périmètre."
+    },
+    {
+      "id": "topology.registry.not_observed",
+      "verdict": "WARN",
+      "category": "governance",
+      "message": "1 frontières historiques non observées cette campagne; décisions conservées."
+    },
+    {
+      "id": "evidence.upstream.partial",
+      "verdict": "PARTIAL",
+      "category": "coverage",
+      "message": "Résultat fondé sur une collecte partielle; les constats restent utilisables, pas exhaustifs.",
+      "evidence": {
+        "upstream": {
+          "N01": "PARTIAL"
+        }
+      }
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "declared": 54,
+    "present": 54,
+    "relations": 84,
+    "registry_registered": 85,
+    "registry_observed": 84,
+    "registry_new_or_unreviewed": 43,
+    "registry_approved": 9,
+    "registry_required": 2,
+    "registry_optional": 7,
+    "registry_rejected": 6,
+    "registry_deferred": 26,
+    "registry_not_seen": 1,
+    "registry_approved_without_audit_mapping": 0,
+    "registry_review_complete": false,
+    "registry_global_e2e_certified": false,
+    "upstream_quality": {
+      "N01": "PARTIAL"
+    },
+    "worker_duration_seconds": 0.33
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "inventory_alignment": {
+    "source": "local_audit_initial_inventory",
+    "aligned": false,
+    "diag_only": [
+      "Rejean-McCormick/Karacter",
+      "Rejean-McCormick/Katalyse",
+      "Rejean-McCormick/Kolor",
+      "Rejean-McCormick/Kristalizer",
+      "Rejean-McCormick/diK"
+    ],
+    "audit_only": []
+  },
+  "schema": "koa.cloture/v1",
+  "run_id": "20261224T125019Z-a56233ce",
+  "suite_version": "6.0.3",
+  "status": "VALIDATIONS_RESTANTES",
+  "campaign_verdict": "PARTIAL",
+  "all_levels_reported": true,
+  "collection_available": true,
+  "documentary_aligned": false,
+  "required_by_kind": {
+    "depot": {
+      "pass": 49,
+      "total": 54
+    },
+    "frontiere": {
+      "pass": 0,
+      "total": 4
+    },
+    "parcours": {
+      "pass": 0,
+      "total": 2
+    }
+  },
+  "mandatory_boundaries_by_mode": {
+    "autonome": {
+      "total": 2,
+      "pass": 0
+    },
+    "integre": {
+      "total": 2,
+      "pass": 0
+    }
+  },
+  "expected_boundary_ids": [
+    "5ccf0084e563d648f67b",
+    "b269e34addc74b408fac"
+  ],
+  "remaining_counts": {
+    "depot": 5,
+    "parcours": 2,
+    "frontiere": 4
+  },
+  "remaining": [
+    {
+      "kind": "depot",
+      "id": "diK",
+      "mode": "",
+      "status": "COLLECTE_PARTIELLE",
+      "verdict": "PARTIAL",
+      "collection_gaps": {
+        "unselected_files": 0,
+        "oversized_files": 14,
+        "unreadable_files": 0,
+        "examples": [
+          {
+            "path": "reports/federation-r1/20261201_234055_174dfbbd/report.json",
+            "reason": "TAILLE",
+            "bytes": 1044771,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/federation-r2/20261202_002511_69bf81e3/generation.json",
+            "reason": "TAILLE",
+            "bytes": 14250962,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/federation-r3/20261202_011917_ac97a685/report.json",
+            "reason": "TAILLE",
+            "bytes": 1736036,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T125157Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T134048Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T143236Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T153255Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T154746Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T155605Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T163339Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T170410Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "reports/resources/DISCOVERY_20261123T183143Z/resource-registry.json",
+            "reason": "TAILLE",
+            "bytes": 2890729,
+            "limit_bytes": 1000000
+          }
+        ],
+        "omitted_examples": 2
+      },
+      "next_actions": [
+        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
+      ]
+    },
+    {
+      "kind": "depot",
+      "id": "Ekole-Quebec",
+      "mode": "",
+      "status": "COLLECTE_PARTIELLE",
+      "verdict": "PARTIAL",
+      "collection_gaps": {
+        "unselected_files": 0,
+        "oversized_files": 1,
+        "unreadable_files": 0,
+        "examples": [
+          {
+            "path": "personnages/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 1550051,
+            "limit_bytes": 1000000
+          }
+        ],
+        "omitted_examples": 0
+      },
+      "next_actions": [
+        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
+      ]
+    },
+    {
+      "kind": "depot",
+      "id": "EncyKlopedia",
+      "mode": "",
+      "status": "COLLECTE_PARTIELLE",
+      "verdict": "PARTIAL",
+      "collection_gaps": {
+        "unselected_files": 0,
+        "oversized_files": 1,
+        "unreadable_files": 0,
+        "examples": [
+          {
+            "path": "references/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 2665806,
+            "limit_bytes": 1000000
+          }
+        ],
+        "omitted_examples": 0
+      },
+      "next_actions": [
+        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
+      ]
+    },
+    {
+      "kind": "depot",
+      "id": "Iconik",
+      "mode": "",
+      "status": "COLLECTE_PARTIELLE",
+      "verdict": "PARTIAL",
+      "collection_gaps": {
+        "unselected_files": 0,
+        "oversized_files": 5,
+        "unreadable_files": 0,
+        "examples": [
+          {
+            "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-214907-954361/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 1417743,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-225128-537374/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 1537527,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-230735-111414/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 1544922,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-230940-007515/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 1547494,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "compat/ekole/donnees/personnages/sauvegardes-publication/libres-20261117-231025-074512/catalogue.json",
+            "reason": "TAILLE",
+            "bytes": 1549621,
+            "limit_bytes": 1000000
+          }
+        ],
+        "omitted_examples": 0
+      },
+      "next_actions": [
+        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
+      ]
+    },
+    {
+      "kind": "depot",
+      "id": "Kristal-Manager",
+      "mode": "",
+      "status": "COLLECTE_PARTIELLE",
+      "verdict": "PARTIAL",
+      "collection_gaps": {
+        "unselected_files": 0,
+        "oversized_files": 2,
+        "unreadable_files": 0,
+        "examples": [
+          {
+            "path": "koa_upgrade_runs/runs/run-20261120T012750607983Z/staging/Kristal-kOA-Ecosystem/knowledge-base/corpus/koa-ecosystem.kristal-state.json",
+            "reason": "TAILLE",
+            "bytes": 6742543,
+            "limit_bytes": 1000000
+          },
+          {
+            "path": "koa_upgrade_runs/runs/run-20261120T012750607983Z/staging/Kristal-kOA-Ecosystem/knowledge-base/sources/relations.json",
+            "reason": "TAILLE",
+            "bytes": 1021779,
+            "limit_bytes": 1000000
+          }
+        ],
+        "omitted_examples": 0
+      },
+      "next_actions": [
+        "Vérifier le périmètre du dépôt et les fichiers signalés dans scan-gaps.json."
+      ]
+    },
+    {
+      "kind": "parcours",
+      "id": "konnaxion-orgo-decision-impact",
+      "mode": "autonome",
+      "status": "PREUVES_INSUFFISANTES",
+      "verdict": "PARTIAL",
+      "hops_remaining": [
+        {
+          "source": "Konnaxion",
+          "target": "Orgo",
+          "contract": "governance.decision.execute/1.0.0",
+          "status": "PREUVE_MANQUANTE"
+        },
+        {
+          "source": "Orgo",
+          "target": "Konnaxion",
+          "contract": "accountability.impact.publish/1.0.0",
+          "status": "PREUVE_MANQUANTE"
+        }
+      ],
+      "next_actions": [
+        "Consulter les motifs de chaque saut dans validation-integrale.json."
+      ]
+    },
+    {
+      "kind": "frontiere",
+      "id": "5ccf0084e563d648f67b",
+      "mode": "autonome",
+      "source": "Konnaxion",
+      "target": "Orgo",
+      "contract": "governance.decision.execute/1.0.0",
+      "status": "PARCOURS_DECLARE_NON_PROUVE",
+      "verdict": "PARTIAL",
+      "declared_journeys": 1,
+      "next_actions": [
+        "Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut."
+      ]
+    },
+    {
+      "kind": "frontiere",
+      "id": "b269e34addc74b408fac",
+      "mode": "autonome",
+      "source": "Orgo",
+      "target": "Konnaxion",
+      "contract": "accountability.impact.publish/1.0.0",
+      "status": "PARCOURS_DECLARE_NON_PROUVE",
+      "verdict": "PARTIAL",
+      "declared_journeys": 1,
+      "next_actions": [
+        "Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut."
+      ]
+    },
+    {
+      "kind": "parcours",
+      "id": "konnaxion-orgo-decision-impact",
+      "mode": "integre",
+      "status": "PREUVES_INSUFFISANTES",
+      "verdict": "PARTIAL",
+      "hops_remaining": [
+        {
+          "source": "Konnaxion",
+          "target": "Orgo",
+          "contract": "governance.decision.execute/1.0.0",
+          "status": "PREUVE_MANQUANTE"
+        },
+        {
+          "source": "Orgo",
+          "target": "Konnaxion",
+          "contract": "accountability.impact.publish/1.0.0",
+          "status": "PREUVE_MANQUANTE"
+        }
+      ],
+      "next_actions": [
+        "Consulter les motifs de chaque saut dans validation-integrale.json."
+      ]
+    },
+    {
+      "kind": "frontiere",
+      "id": "5ccf0084e563d648f67b",
+      "mode": "integre",
+      "source": "Konnaxion",
+      "target": "Orgo",
+      "contract": "governance.decision.execute/1.0.0",
+      "status": "PARCOURS_DECLARE_NON_PROUVE",
+      "verdict": "PARTIAL",
+      "declared_journeys": 1,
+      "next_actions": [
+        "Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut."
+      ]
+    },
+    {
+      "kind": "frontiere",
+      "id": "b269e34addc74b408fac",
+      "mode": "integre",
+      "source": "Orgo",
+      "target": "Konnaxion",
+      "contract": "accountability.impact.publish/1.0.0",
+      "status": "PARCOURS_DECLARE_NON_PROUVE",
+      "verdict": "PARTIAL",
+      "declared_journeys": 1,
+      "next_actions": [
+        "Exécuter ce parcours dans le mode indiqué et fournir les preuves de chaque saut."
+      ]
+    }
+  ],
+  "level_errors": [
+    {
+      "id": "N00",
+      "verdict": "WARN"
+    },
+    {
+      "id": "N01",
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "N02",
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "N03",
+      "verdict": "PARTIAL"
+    },
+    {
+      "id": "N13",
+      "verdict": "PARTIAL"
+    }
+  ],
+  "human_review_pending": [
+    "10b171df90fe717575c0",
+    "17d220a58ca47ec916df",
+    "1e6c331ff01a82847edf",
+    "2085c103563c2718b51f",
+    "253f6bce5ee3193e0bdd",
+    "264a46c2a2ac59c79d06",
+    "2887765582f2eac62c9a",
+    "29b354d5c5f6a8785e56",
+    "34fae96c5dcadd8d0d49",
+    "4d27ea2851d632d11a07",
+    "5494d355f8adf8101a44",
+    "59829c1daaba382a6406",
+    "5ba0949a98d70924677d",
+    "5f0c47c6834c298536ab",
+    "61589c3f4c66289e005c",
+    "6373df042e9603e48e90",
+    "660132d690c3f5be8e2c",
+    "68fea128f615b0be541c",
+    "71fcae612638be2d0c44",
+    "7a158ce8c1f179f078e1",
+    "8191ff0e471e4317a590",
+    "832d6ce0c440d4f7c483",
+    "8eb7d9836d26e43cc5f0",
+    "9638ddb61673d365403c",
+    "9ae0b1879dcf5ef7f6ad",
+    "a26ee56598e71cd88d89",
+    "a2b3537e924188337e24",
+    "a3afa53e563907b0621b",
+    "aae6f2b0b2c90037fbf2",
+    "ab9e5b7e3b62ee88d038",
+    "b1e0f78115af9db7ca80",
+    "bcb7062fc6d0d3f4f409",
+    "c0ae80e086d1f2965e78",
+    "c317947bfe71a40edf52",
+    "c3bfacc56bae55bfd3d8",
+    "c4dd7f084b6d25e6871a",
+    "d29b5f952b023e0a5d63",
+    "d2ccdef972d8e0afb09b",
+    "d5960a505ddb43f74819",
+    "e6f15ac1f251df7abd1b",
+    "f3594b2a61dcc92fa913",
+    "f7e9ec561b78ee415ecf",
+    "f9332599ea163c25d620",
+    "fa193b86d3a463dc1eb0"
+  ],
+  "optional_unproven": [
+    "030dd11b2fae9c0a6b2b",
+    "2c73aeb951b599112fba",
+    "520d48175f3627e9d0b1",
+    "5c69c6802f72c6991f2a",
+    "76d3f17036eac37ca6de",
+    "86db95658f9b73edd9ee",
+    "d841be73970eb4238e54"
+  ],
+  "certification": "DECISION_HUMAINE"
+}
